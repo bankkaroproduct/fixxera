@@ -1,0 +1,287 @@
+﻿"use client";
+import { useEffect, useState, useRef } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { ExternalLink, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
+
+const REDIRECT_ANALYTICS_ENABLED = (process.env.NEXT_PUBLIC_ENABLE_REDIRECT_ANALYTICS || '').toString().toLowerCase() === 'true';
+
+interface RedirectState {
+  bankName: string;
+  bankLogo: string;
+  bankDomain: string;
+  targetUrl: string;
+  cardName: string;
+  countdown: number;
+  status: 'redirecting' | 'error' | 'blocked';
+}
+
+export default function RedirectInterstitial() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [state, setState] = useState<RedirectState>({
+    bankName: '',
+    bankLogo: '',
+    bankDomain: '',
+    targetUrl: '',
+    cardName: '',
+    countdown: 3,
+    status: 'redirecting'
+  });
+  const countdownRef = useRef<NodeJS.Timeout | null>(null);
+  const hasRedirected = useRef(false);
+
+  useEffect(() => {
+    // Parse URL parameters
+    const bankName = searchParams.get('bank') || 'Bank';
+    const bankLogo = searchParams.get('logo') || '';
+    const targetUrl = searchParams.get('url') || '';
+    const cardName = searchParams.get('card') || '';
+
+    // Validate target URL
+    if (!targetUrl || targetUrl === '' || targetUrl === 'null' || targetUrl === 'undefined') {
+      setState(prev => ({
+        ...prev,
+        bankName,
+        bankLogo,
+        cardName,
+        status: 'error'
+      }));
+      return;
+    }
+
+    // Additional HTTPS validation
+    try {
+      const url = new URL(targetUrl);
+      if (url.protocol !== 'https:' && !url.hostname.includes('localhost')) {
+        console.error('Non-HTTPS URL detected');
+        setState(prev => ({ ...prev, status: 'error' }));
+        return;
+      }
+    } catch (e) {
+      console.error('Invalid URL format');
+      setState(prev => ({ ...prev, status: 'error' }));
+      return;
+    }
+
+    // Extract domain from URL
+    let bankDomain = '';
+    try {
+      const urlObj = new URL(targetUrl);
+      bankDomain = urlObj.hostname.replace('www.', '');
+    } catch {
+      bankDomain = 'bank website';
+    }
+
+    setState(prev => ({
+      ...prev,
+      bankName,
+      bankLogo,
+      bankDomain,
+      targetUrl,
+      cardName
+    }));
+
+    // Start countdown
+    let count = 3;
+    countdownRef.current = setInterval(() => {
+      count -= 1;
+      setState(prev => ({ ...prev, countdown: count }));
+
+      if (count <= 0) {
+        if (countdownRef.current) clearInterval(countdownRef.current);
+        performRedirect(targetUrl);
+      }
+    }, 1000);
+
+    // Cleanup
+    return () => {
+      if (countdownRef.current) clearInterval(countdownRef.current);
+    };
+  }, [searchParams]);
+
+  const performRedirect = (url: string) => {
+    if (hasRedirected.current) return;
+    hasRedirected.current = true;
+
+    try {
+      // Track event
+      if (REDIRECT_ANALYTICS_ENABLED && typeof window !== 'undefined' && navigator.sendBeacon) {
+        navigator.sendBeacon('/api/redirect-event', JSON.stringify({
+          event: 'redirect_confirm',
+          bank: state.bankName,
+          card: state.cardName,
+          timestamp: Date.now()
+        }));
+      }
+
+      // Perform redirect — use replace() so the interstitial doesn't stay in history
+      // (back button in the new tab won't loop back to the countdown)
+      window.location.replace(url);
+    } catch (error) {
+      console.error('Redirect failed:', error);
+      setState(prev => ({ ...prev, status: 'error' }));
+    }
+  };
+
+  const handleContinue = () => {
+    if (countdownRef.current) clearInterval(countdownRef.current);
+    performRedirect(state.targetUrl);
+  };
+
+  const handleCancel = () => {
+    if (countdownRef.current) clearInterval(countdownRef.current);
+    router.back();
+  };
+
+  const progressValue = ((3 - state.countdown) / 3) * 100;
+
+  if (state.status === 'error') {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center p-4">
+        <div className="max-w-md w-full text-center sm-card p-6 md:p-8">
+          <div className="w-16 h-16 bg-brand-primary/5 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-2xl">🏦</span>
+          </div>
+          <h2 className="font-serif font-normal text-brand-ink text-xl md:text-2xl mb-2">
+            Apply for {state.cardName || 'this card'}
+          </h2>
+          <p className="text-sm text-brand-text mb-6">
+            The direct application link for this card is not available yet. Please visit{' '}
+            {state.bankName || 'the bank'}&apos;s official website to apply directly.
+          </p>
+          <a
+            href={`https://www.google.com/search?q=${encodeURIComponent((state.cardName || 'credit card') + ' apply online')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sm-btn-primary w-full mb-3"
+          >
+            Search Apply Online →
+          </a>
+          <Link
+            href="/cards"
+            className="sm-btn-secondary w-full"
+          >
+            ← Back to Cards
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen sm-hero-bg flex items-center justify-center p-4">
+      {/* Meta refresh fallback for no-JS users */}
+      <noscript>
+        <meta httpEquiv="refresh" content={`3;url=${state.targetUrl}`} />
+      </noscript>
+
+      <div className="max-w-2xl w-full sm-card p-6 md:p-12 text-center animate-fade-in">
+        {/* Bank Logo */}
+        {state.bankLogo && (
+          <div className="mb-6">
+            <img
+              src={state.bankLogo}
+              alt={`${state.bankName} logo`}
+              className="h-16 md:h-20 object-contain mx-auto"
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+              }}
+            />
+          </div>
+        )}
+
+        {/* Main Heading */}
+        <h1 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl leading-tight tracking-[-0.025em] mb-3">
+          Redirecting you to {state.bankName}
+        </h1>
+
+        <p className="text-sm md:text-base text-brand-text mb-6">
+          You'll be taken to the bank's website to complete your application.
+        </p>
+
+        {/* Countdown Display */}
+        <div className="mb-8">
+          <div className="relative w-32 h-32 mx-auto mb-4">
+            <div className="absolute inset-0 rounded-full bg-brand-primary/5 border border-brand-primary/10 animate-pulse" />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <div className="text-5xl font-serif font-normal text-brand-primary mb-1" role="timer" aria-live="polite">
+                  {state.countdown}
+                </div>
+                <div className="sm-caption">
+                  seconds
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <Progress value={progressValue} className="h-2 mb-3" />
+
+          <p className="text-sm text-brand-primary/70" aria-live="polite">
+            {state.countdown > 0 ? `Redirecting in ${state.countdown}...` : 'Redirecting now...'}
+          </p>
+        </div>
+
+        {/* Domain Information */}
+        <div className="mb-6 p-4 bg-brand-primary/5 rounded-panel border border-brand-primary/10">
+          <div className="flex items-center justify-center gap-2 text-sm">
+            <CheckCircle2 className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+            <span className="text-brand-primary/70">Opening:</span>
+            <span className="font-semibold text-brand-ink break-all">{state.bankDomain}</span>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+          <Button
+            size="lg"
+            onClick={handleContinue}
+          >
+            Continue to {state.bankName}
+            <ExternalLink className="w-4 h-4 ml-2" strokeWidth={1.5} />
+          </Button>
+
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={handleCancel}
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" strokeWidth={1.5} />
+            Cancel & Stay Here
+          </Button>
+        </div>
+
+        {/* Direct Link Fallback */}
+        <div className="mb-6">
+          <a
+            href={state.targetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-brand-primary hover:underline inline-flex items-center gap-1"
+          >
+            Open bank site (no wait)
+            <ExternalLink className="w-3 h-3" strokeWidth={1.5} />
+          </a>
+        </div>
+
+        {/* Footer Disclaimer */}
+        <div className="text-xs text-brand-primary/70 pt-6 border-t border-brand-primary/10">
+          <p>
+            You're leaving our site. We don't send personal data — only a tracking token for analytics.
+            <br />
+            <a href="https://bankkaro.com/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline ml-1">Privacy Policy</a>
+          </p>
+          <noscript>
+            <p className="mt-4 text-brand-warning">
+              JavaScript is disabled. You will be redirected automatically in 3 seconds, or{' '}
+              <a href={state.targetUrl} className="text-brand-primary hover:underline font-semibold">click here</a>.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  );
+}
