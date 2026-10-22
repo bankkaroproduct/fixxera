@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/components/Link";
 import { useMemo, useState, useEffect, useRef } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { brandConfig } from "@/config/brand.config";
 import { analytics } from "@/services/analytics";
 import {
@@ -80,7 +80,19 @@ const Footer = () => {
       content: (
         <div className="space-y-3 text-sm text-brand-primary/70">
           <p>Have questions? We're here to help!</p>
-          <p>  <a href={`mailto:${brandConfig.email}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterEmailClicked(brandConfig.email)}>{brandConfig.email}</a></p>
+          <p>
+            <span className="sm-caption block mb-0.5">Email Support</span>
+            <a href={`mailto:${brandConfig.email}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterEmailClicked(brandConfig.email)}>{brandConfig.email}</a>
+          </p>
+          <p>
+            <span className="sm-caption block mb-0.5">Contact Support</span>
+            <a href={`tel:+91${brandConfig.phone}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterQuickLinkClicked('Contact Support Phone')}>{brandConfig.phone}</a>
+          </p>
+          <p>
+            <a href={brandConfig.contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary font-medium hover:underline underline-offset-4" onClick={() => trackFooterQuickLinkClicked('Contact Us')}>
+              Contact Us <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+            </a>
+          </p>
           <p>Available 24/7 to assist you with your credit card queries.</p>
         </div>
       )

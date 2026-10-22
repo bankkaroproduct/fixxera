@@ -11,6 +11,8 @@ export interface BrandConfig {
   logo: string;
   favicon: string;
   email: string;
+  phone: string;
+  contactUrl: string;
   analyticsId: string;
   headerBgColor: string;
   colors: {
@@ -29,6 +31,8 @@ export const brandConfig: BrandConfig = {
   logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/steadymoney-logo.webp',
   favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/steadymoney-favicon.png',
   email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@steadymoney.in',
+  phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '9203994949',
+  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.steadymoney.in/en/contact-us',
   analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
   headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgba(255, 255, 255, 0.9)',
   colors: {
