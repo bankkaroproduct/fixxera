@@ -6,6 +6,7 @@
 import { toast } from 'sonner';
 import { brandConfig } from '@/config/brand.config';
 import { clickTracker } from '@/services/clickTracker';
+import { getTrackedLink, trackRedirectToUrl } from '@/services/journeyTrack';
 
 /** Matches any unfilled template placeholder like {click_id} or {user_id} */
 const PLACEHOLDER_RE = /\{[^}]+\}/;
@@ -34,6 +35,13 @@ const ALLOWED_DOMAINS = [
 ];
 
 const REDIRECT_ANALYTICS_ENABLED = (process.env.NEXT_PUBLIC_ENABLE_REDIRECT_ANALYTICS || '').toString().toLowerCase() === 'true';
+
+const TRACKED_LINK_TIMEOUT_MS = 3000;
+const TRACK_EVENT_TIMEOUT_MS = 1000;
+
+/** Resolves to null if the promise fails or takes longer than `ms`. */
+const withTimeout = <T,>(promise: Promise<T>, ms: number): Promise<T | null> =>
+  Promise.race([promise.catch(() => null), new Promise<null>((resolve) => setTimeout(() => resolve(null), ms))]);
 
 export interface RedirectParams {
   networkUrl?: string;
@@ -116,7 +124,9 @@ export const openRedirectInterstitial = (params: RedirectParams, targetWindow?: 
   // Open in new tab - NEVER modify the current page
   try {
     if (targetWindow) {
-      targetWindow.location.replace(interstitialUrl);
+      // In the current tab, keep this page in history so Back returns to it
+      if (targetWindow === window) window.location.assign(interstitialUrl);
+      else targetWindow.location.replace(interstitialUrl);
       return targetWindow;
     }
 
@@ -289,26 +299,26 @@ export const redirectToCardApplication = async (card: any, overrides: Partial<Re
 
   // Open the tab now, while the click still counts as a user gesture. Safari blocks
   // window.open() once we have awaited the tracking calls below.
-  const applyWindow = window.open('', '_blank');
-  if (!applyWindow) {
-    toast.error('Please allow pop-ups for this site to continue to the application.');
-    return false;
+  // If pop-ups are blocked, continue in this tab instead of leaving the user stuck.
+  const newTab = window.open('', '_blank');
+  const applyWindow = newTab ?? window;
+  if (newTab) {
+    newTab.opener = null; // same tabnapping protection as 'noopener'
+    try {
+      newTab.document.title = 'Opening application…';
+      newTab.document.body.textContent = 'Opening the application page…';
+    } catch { /* cosmetic only */ }
   }
-  applyWindow.opener = null; // same tabnapping protection as 'noopener'
 
-  // Import here to avoid circular dependency
-  const { getTrackedLink, trackRedirectToUrl } = await import('@/services/journeyTrack');
-
-  // Get tracked link with exit ID
-  const trackedLinkData = await getTrackedLink(url);
+  // Tracking must never hold up the application: networks and extensions that filter
+  // tracking calls can leave them pending forever, which used to strand users on a blank tab.
+  const trackedLinkData = await withTimeout(getTrackedLink(url), TRACKED_LINK_TIMEOUT_MS);
   let finalUrl = url;
-  let exitId: string | undefined;
 
   if (trackedLinkData) {
     finalUrl = trackedLinkData.url;
-    exitId = trackedLinkData.exitid;
     // Send redirect event with exit ID
-    await trackRedirectToUrl(exitId, card?.alias || card?.card_alias);
+    await withTimeout(trackRedirectToUrl(trackedLinkData.exitid, card?.alias || card?.card_alias), TRACK_EVENT_TIMEOUT_MS);
   }
 
   const windowRef = openRedirectInterstitial({
@@ -320,7 +330,7 @@ export const redirectToCardApplication = async (card: any, overrides: Partial<Re
   }, applyWindow);
 
   if (!windowRef) {
-    applyWindow.close();
+    newTab?.close();
     toast.error('Application link is not available for this card. Please check back later.');
     return false;
   }
