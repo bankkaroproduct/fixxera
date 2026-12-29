@@ -6,8 +6,10 @@ import { useRouter } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import AdvisorToolsGrid from "@/components/AdvisorToolsGrid";
 import Footer from "@/components/Footer";
+import TopCards from "@/components/TopCards";
 import { Link } from "@/components/Link";
 import { authManager } from "@/services/authManager";
+import { cardService } from "@/services/cardService";
 import {
   trackHomePageView,
   trackPicksSectionViewed,
@@ -279,11 +281,17 @@ function PartnerPicks() {
     if (config.slug) qs.set("slug", config.slug);
     if (config.free_cards) qs.set("free_cards", config.free_cards);
 
-    authManager
-      .makeAuthenticatedRequest(`/api/proxy/cardgenius/cards?${qs}`, { method: "GET" })
-      .then((r) => r.json())
-      .then((data) => {
-        const raw = parseRawCards(data);
+    // The picks tab uses the same full list as the TopCards row, so share that request.
+    const request: Promise<any[]> =
+      tabKey === "picks"
+        ? cardService.getPriorityCards()
+        : authManager
+            .makeAuthenticatedRequest(`/api/proxy/cardgenius/cards?${qs}`, { method: "GET" })
+            .then((r) => r.json())
+            .then(parseRawCards);
+
+    request
+      .then((raw) => {
         const curated = curateCards(raw, CURATED_ALIASES[tabKey]);
         cache.current[tabKey] = curated;
         setCards(curated);
@@ -456,6 +464,9 @@ const HomeLanding = () => {
             </div>
           </div>
         </section>
+
+        {/* ── Top cards row ── */}
+        <TopCards />
 
         {/* ── Partner picks (tabbed) ── */}
         <PartnerPicks />

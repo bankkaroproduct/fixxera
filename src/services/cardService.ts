@@ -29,6 +29,9 @@ export interface SpendingData {
   offline_grocery?: number;
 }
 
+// Shared by the homepage sections so the full card list is only downloaded once.
+let priorityCards: Promise<any[]> | null = null;
+
 export const cardService = {
   // ── READ operations → GET ──────────────────────────────────────────
 
@@ -88,6 +91,23 @@ export const cardService = {
       signal,
     });
     return response.json();
+  },
+
+  /** All cards in priority order. Cached for the page session; a failed request can be retried. */
+  getPriorityCards(): Promise<any[]> {
+    priorityCards ??= authManager
+      .makeAuthenticatedRequest(`${BASE_URL}/cardgenius/cards?sort_by=priority&limit=200`, { method: 'GET' })
+      .then(async (response) => {
+        const body = await response.json();
+        const cards = body?.data?.cards ?? body?.data;
+        if (!Array.isArray(cards)) throw new Error('Unexpected card list response');
+        return cards;
+      })
+      .catch((error) => {
+        priorityCards = null;
+        throw error;
+      });
+    return priorityCards;
   },
 
   // ── WRITE / CALCULATE operations → POST ───────────────────────────
