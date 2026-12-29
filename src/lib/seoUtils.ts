@@ -1,4 +1,5 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000' // set NEXT_PUBLIC_APP_URL before deploying;
+/** The site's one public address, used for canonical URLs on every deployment. Update this when moving to a custom domain. */
+export const SITE_URL = 'https://fixerra-creditcards.vercel.app';
 
 export const isWhitelabelDomain = (): boolean => {
   if (typeof window === 'undefined') return false;
