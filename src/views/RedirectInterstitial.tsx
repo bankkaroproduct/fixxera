@@ -142,10 +142,10 @@ export default function RedirectInterstitial() {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center sm-card p-6 md:p-8">
-          <div className="w-16 h-16 bg-brand-primary/5 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-brand-surface rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="text-2xl">🏦</span>
           </div>
-          <h2 className="font-serif font-normal text-brand-ink text-xl md:text-2xl mb-2">
+          <h2 className="font-serif font-semibold text-brand-ink text-xl md:text-2xl mb-2">
             Apply for {state.cardName || 'this card'}
           </h2>
           <p className="text-sm text-brand-text mb-6">
@@ -194,7 +194,7 @@ export default function RedirectInterstitial() {
         )}
 
         {/* Main Heading */}
-        <h1 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl leading-tight tracking-[-0.025em] mb-3">
+        <h1 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl leading-tight tracking-[-0.025em] mb-3">
           Redirecting you to {state.bankName}
         </h1>
 
@@ -205,10 +205,10 @@ export default function RedirectInterstitial() {
         {/* Countdown Display */}
         <div className="mb-8">
           <div className="relative w-32 h-32 mx-auto mb-4">
-            <div className="absolute inset-0 rounded-full bg-brand-primary/5 border border-brand-primary/10 animate-pulse" />
+            <div className="absolute inset-0 rounded-full bg-brand-surface border border-brand-line animate-pulse" />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <div className="text-5xl font-serif font-normal text-brand-primary mb-1" role="timer" aria-live="polite">
+                <div className="text-5xl font-serif font-semibold text-brand-ink mb-1" role="timer" aria-live="polite">
                   {state.countdown}
                 </div>
                 <div className="sm-caption">
@@ -220,16 +220,16 @@ export default function RedirectInterstitial() {
 
           <Progress value={progressValue} className="h-2 mb-3" />
 
-          <p className="text-sm text-brand-primary/70" aria-live="polite">
+          <p className="text-sm text-brand-muted" aria-live="polite">
             {state.countdown > 0 ? `Redirecting in ${state.countdown}...` : 'Redirecting now...'}
           </p>
         </div>
 
         {/* Domain Information */}
-        <div className="mb-6 p-4 bg-brand-primary/5 rounded-panel border border-brand-primary/10">
+        <div className="mb-6 p-4 bg-brand-surface rounded-panel border border-brand-line">
           <div className="flex items-center justify-center gap-2 text-sm">
-            <CheckCircle2 className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
-            <span className="text-brand-primary/70">Opening:</span>
+            <CheckCircle2 className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
+            <span className="text-brand-muted">Opening:</span>
             <span className="font-semibold text-brand-ink break-all">{state.bankDomain}</span>
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function RedirectInterstitial() {
         </div>
 
         {/* Footer Disclaimer */}
-        <div className="text-xs text-brand-primary/70 pt-6 border-t border-brand-primary/10">
+        <div className="text-xs text-brand-muted pt-6 border-t border-brand-line">
           <p>
             You're leaving our site. We don't send personal data — only a tracking token for analytics.
             <br />

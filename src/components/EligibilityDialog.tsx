@@ -294,7 +294,7 @@ export default function EligibilityDialog({
       <Dialog open={open && !showResult} onOpenChange={handleDialogOpenChange}>
         <DialogContent className="sm:max-w-[500px] sm:rounded-card" aria-labelledby="eligibility-dialog-title">
           <DialogHeader>
-            <DialogTitle id="eligibility-dialog-title" className="font-serif font-normal text-brand-ink text-xl md:text-2xl leading-snug tracking-normal">Quick Eligibility Check - No Docs</DialogTitle>
+            <DialogTitle id="eligibility-dialog-title" className="font-serif font-semibold text-brand-ink text-xl md:text-2xl leading-snug tracking-normal">Quick Eligibility Check - No Docs</DialogTitle>
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -360,14 +360,14 @@ export default function EligibilityDialog({
                 aria-invalid={!!errors.empStatus}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
-                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-primary/20 hover:bg-brand-primary/5 transition-colors">
-                  <RadioGroupItem value="salaried" id="salaried" className="border-brand-primary/30 text-brand-primary" />
+                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-line hover:bg-brand-surface transition-colors">
+                  <RadioGroupItem value="salaried" id="salaried" className="border-brand-line-strong text-brand-primary" />
                   <Label htmlFor="salaried" className="font-normal text-sm text-brand-text cursor-pointer flex-1">
                     Salaried
                   </Label>
                 </div>
-                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-primary/20 hover:bg-brand-primary/5 transition-colors">
-                  <RadioGroupItem value="self_employed" id="self-employed" className="border-brand-primary/30 text-brand-primary" />
+                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-line hover:bg-brand-surface transition-colors">
+                  <RadioGroupItem value="self_employed" id="self-employed" className="border-brand-line-strong text-brand-primary" />
                   <Label htmlFor="self-employed" className="font-normal text-sm text-brand-text cursor-pointer flex-1">
                     Self-employed
                   </Label>
@@ -381,7 +381,7 @@ export default function EligibilityDialog({
             </div>
 
             {/* Privacy Notice */}
-            <p className="text-xs text-brand-primary/70">
+            <p className="text-xs text-brand-muted">
               We only use this info to check eligibility. No documents required.
             </p>
 

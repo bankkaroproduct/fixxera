@@ -1,3 +1,4 @@
+import { brandConfig } from "@/config/brand.config";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seoUtils";
 import { notFound } from "next/navigation";
@@ -17,11 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const blog = blogs.find((b) => b.slug === slug);
 
   if (!blog) {
-    return { title: "Article Not Found | Steady Money" };
+    return { title: `Article Not Found | ${brandConfig.name}` };
   }
 
   return {
-    title: `${blog.title} | Steady Money Blog`,
+    title: `${blog.title} | ${brandConfig.name} Blog`,
     description: blog.excerpt,
     robots: 'noindex, follow',
     alternates: { canonical: `${SITE_URL}/blogs/${slug}` },

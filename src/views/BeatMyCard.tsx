@@ -624,7 +624,7 @@ const BeatMyCard = () => {
 
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8 sm:mb-10 px-4">
-              <h1 className="text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] font-serif font-normal text-brand-ink mb-4 sm:mb-5">
+              <h1 className="text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] font-serif font-semibold text-brand-ink mb-4 sm:mb-5">
                 Beat My Card
               </h1>
               <p className="text-base sm:text-lg text-brand-text mb-6 sm:mb-8 max-w-2xl mx-auto">
@@ -633,15 +633,15 @@ const BeatMyCard = () => {
 
               {/* Trust Indicators */}
               <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-primary/5 text-brand-primary border-brand-primary/15 hover:bg-brand-primary/10 transition-colors">
+                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
                   <Sparkles className="w-4 h-4 mr-2" strokeWidth={1.5} />
                   AI-Powered
                 </Badge>
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-primary/5 text-brand-primary border-brand-primary/15 hover:bg-brand-primary/10 transition-colors">
+                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
                   <Shield className="w-4 h-4 mr-2" strokeWidth={1.5} />
                   Unbiased Results
                 </Badge>
-                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-primary/5 text-brand-primary border-brand-primary/15 hover:bg-brand-primary/10 transition-colors">
+                <Badge variant="secondary" className="rounded-full px-4 py-2 text-sm font-medium bg-brand-surface text-brand-ink border-brand-line hover:bg-brand-surface transition-colors">
                   <Zap className="w-4 h-4 mr-2" strokeWidth={1.5} />
                   Instant Comparison
                 </Badge>
@@ -680,11 +680,11 @@ const BeatMyCard = () => {
           <div className="max-w-2xl mx-auto">
             {/* Progress bar */}
             <div className="mb-8">
-              <div className="flex justify-between text-sm text-brand-primary/70 mb-2">
+              <div className="flex justify-between text-sm text-brand-muted mb-2">
                 <span>Question {currentStep + 1} of {questions.length}</span>
                 <span>{Math.round(progress)}% Complete</span>
               </div>
-              <div className="h-2 bg-brand-primary/10 rounded-full overflow-hidden">
+              <div className="h-2 bg-brand-surface rounded-full overflow-hidden">
                 <div className="h-full bg-brand-primary rounded-full transition-all duration-300" style={{
                   width: `${progress}%`
                 }} />
@@ -725,7 +725,7 @@ const BeatMyCard = () => {
                 </Button>
               </div>
 
-              <Button variant="ghost" onClick={handleSkip} className="text-sm text-brand-primary/70 hover:text-brand-primary hover:bg-transparent px-0 h-auto">
+              <Button variant="ghost" onClick={handleSkip} className="text-sm text-brand-muted hover:text-brand-primary hover:bg-transparent px-0 h-auto">
                 Skip this question →
               </Button>
             </div>
@@ -744,7 +744,7 @@ const BeatMyCard = () => {
     const userAnnualText = userCardData.annual_saving?.toLocaleString('en-IN') || '0';
     const geniusAnnualText = geniusCardData.annual_saving?.toLocaleString('en-IN') || '0';
     const savingsPercent = userCardData.annual_saving > 0 ? ((geniusCardData.annual_saving - userCardData.annual_saving) / userCardData.annual_saving) * 100 : 100;
-    const heroGradient = isUserWinner ? 'bg-brand-primary/5' : 'bg-white';
+    const heroGradient = isUserWinner ? 'bg-brand-surface' : 'bg-white';
     const heroTitle = isUserWinner ? 'You’re already winning!' : 'We Found Your Upgrade!';
     const heroSubtitle = isUserWinner
       ? `Your ${userCardData.name} already earns ₹${userAnnualText} every year.`
@@ -753,7 +753,7 @@ const BeatMyCard = () => {
       {
         label: 'Your Card',
         value: userCardData.annual_saving || 0,
-        accent: 'bg-brand-primary/20 text-brand-ink'
+        accent: 'bg-brand-surface text-brand-ink'
       },
       {
         label: 'Recommended Card',
@@ -837,17 +837,17 @@ const BeatMyCard = () => {
     ].filter(row => row.user !== 'Not available' || row.genius !== 'Not available');
     const trustSignals = [
       {
-        icon: <Shield className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />,
+        icon: <Shield className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
         title: '100% Secure',
         subtitle: 'Your data stays encrypted'
       },
       {
-        icon: <Zap className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />,
+        icon: <Zap className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
         title: 'Instant Approval',
         subtitle: 'Decision in 60 seconds'
       },
       {
-        icon: <CheckCircle2 className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />,
+        icon: <CheckCircle2 className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
         title: 'Zero Joining Fee',
         subtitle: 'Free application & cancellation'
       }
@@ -876,33 +876,33 @@ const BeatMyCard = () => {
             </div>
 
             {/* Celebration Hero */}
-            <section className={`relative overflow-hidden rounded-card border border-brand-primary/15 ${heroGradient} text-brand-ink p-6 sm:p-10`}>
+            <section className={`relative overflow-hidden rounded-card border border-brand-line ${heroGradient} text-brand-ink p-6 sm:p-10`}>
               <div className="hidden" />
               <div className="hidden" />
               <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center">
                 <div className="flex-1 space-y-4">
-                  <div className="inline-flex items-center gap-2 bg-brand-primary/5 border border-brand-primary/15 text-brand-primary rounded-full px-4 py-2 text-xs font-semibold">
-                    <Trophy className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+                  <div className="inline-flex items-center gap-2 bg-brand-surface border border-brand-line text-brand-ink rounded-full px-4 py-2 text-xs font-semibold">
+                    <Trophy className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
                     {isUserWinner ? 'Perfect Match' : 'Card Genius Recommendation'}
                   </div>
-                  <h1 className="text-4xl md:text-5xl leading-tight tracking-[-0.025em] font-serif font-normal text-brand-ink">{heroTitle}</h1>
+                  <h1 className="text-4xl md:text-5xl leading-tight tracking-[-0.025em] font-serif font-semibold text-brand-ink">{heroTitle}</h1>
                   <p className="text-base text-brand-text max-w-2xl">{heroSubtitle}</p>
                 </div>
-                <div className="flex-1 bg-white border border-brand-primary/15 rounded-panel p-6">
+                <div className="flex-1 bg-white border border-brand-line rounded-panel p-6">
                   <p className="sm-eyebrow mb-2">
                     {isUserWinner ? 'Your yearly rewards' : 'Extra savings this year'}
                   </p>
                   <div className="flex items-end gap-4">
-                    <p className="text-3xl md:text-4xl font-serif font-normal text-brand-ink">
+                    <p className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">
                       ₹{(isUserWinner ? userCardData.annual_saving : savingsDifference).toLocaleString('en-IN')}
                     </p>
                     {!isUserWinner && (
-                      <span className="text-brand-primary/70 text-sm mb-2">≈ ₹{monthlySavings.toLocaleString('en-IN')}/mo</span>
+                      <span className="text-brand-muted text-sm mb-2">≈ ₹{monthlySavings.toLocaleString('en-IN')}/mo</span>
                     )}
                   </div>
                   {!isUserWinner && (
-                    <div className="mt-4 inline-flex items-center gap-2 bg-brand-primary/5 text-brand-light px-4 py-2 rounded-full text-sm font-semibold">
-                      <TrendingUp className="w-4 h-4" strokeWidth={1.5} />
+                    <div className="mt-4 inline-flex items-center gap-2 bg-brand-surface text-brand-ink px-4 py-2 rounded-full text-sm font-semibold">
+                      <TrendingUp className="w-4 h-4 text-brand-positive" strokeWidth={1.5} />
                       {savingsPercent.toFixed(1)}% higher than your current card
                     </div>
                   )}
@@ -912,7 +912,7 @@ const BeatMyCard = () => {
 
             {/* Comparison */}
             <section className="sm-card p-6 space-y-6">
-              <h2 className="text-3xl md:text-4xl font-serif font-normal text-brand-ink">Annual Savings Comparison</h2>
+              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">Annual Savings Comparison</h2>
               <div className="space-y-6">
                 {comparisonBars.map((bar, idx) => {
                   const percent = maxSavings > 0 ? Math.max((bar.value / maxSavings) * 100, 12) : 12;
@@ -920,9 +920,9 @@ const BeatMyCard = () => {
                     <div key={bar.label} className="space-y-2">
                       <div className="flex items-center justify-between text-sm font-semibold text-brand-text">
                         <span>{bar.label}</span>
-                        <span className="text-xl font-serif font-normal text-brand-ink">₹{bar.value.toLocaleString('en-IN')}</span>
+                        <span className="text-xl font-serif font-semibold text-brand-ink">₹{bar.value.toLocaleString('en-IN')}</span>
                       </div>
-                      <div className="h-12 bg-brand-primary/5 rounded-full overflow-hidden">
+                      <div className="h-12 bg-brand-surface rounded-full overflow-hidden">
                         <div
                           className={`h-full rounded-full ${bar.accent} flex items-center justify-end pr-4 text-sm font-semibold`}
                           style={{ width: `${percent}%` }}
@@ -944,16 +944,16 @@ const BeatMyCard = () => {
                   <div
                     key={card.id || index}
                     onClick={index === 1 ? () => trackBmcResultCardClicked(card.seo_card_alias, card.name) : undefined}
-                    className={`relative bg-white border rounded-card p-6 transition-all ${isWinnerCard ? 'border-brand-primary' : 'border-brand-primary/15'
+                    className={`relative bg-white border rounded-card p-6 transition-all ${isWinnerCard ? 'border-brand-primary' : 'border-brand-line'
                       }`}
                   >
                     {isWinnerCard && (
-                      <div className="absolute -top-4 left-6 bg-brand-primary text-white px-4 py-1 rounded-full text-xs font-semibold flex items-center gap-2">
+                      <div className="absolute -top-4 left-6 bg-brand-surface text-brand-ink border border-brand-line px-4 py-1 rounded-full text-xs font-semibold flex items-center gap-2">
                         <Sparkles className="w-4 h-4" strokeWidth={1.5} />
                         Winner Choice
                       </div>
                     )}
-                    <div className="bg-brand-primary/5 rounded-panel p-6 mb-5">
+                    <div className="bg-brand-surface rounded-panel p-6 mb-5">
                       <img
                         src={card.image}
                         alt={card.name}
@@ -965,9 +965,9 @@ const BeatMyCard = () => {
                     </div>
                     <div className="space-y-1 text-center mb-6">
                       <p className="sm-caption">{card.banks?.name || 'Credit Card'}</p>
-                      <h3 className="text-xl md:text-2xl font-serif font-normal text-brand-ink">{card.name}</h3>
+                      <h3 className="text-xl md:text-2xl font-serif font-semibold text-brand-ink">{card.name}</h3>
                       {index === 1 && getCardStatus(card) && (
-                        <Badge className="rounded-full bg-brand-primary/5 text-brand-ink border-transparent hover:bg-brand-primary/5 font-semibold">
+                        <Badge className="rounded-full bg-brand-surface text-brand-ink border-transparent hover:bg-brand-surface font-semibold">
                           {CARD_STATUS_LABEL[getCardStatus(card)!]}
                         </Badge>
                       )}
@@ -977,20 +977,20 @@ const BeatMyCard = () => {
                         </span>
                       )}
                     </div>
-                    <div className="rounded-panel bg-brand-primary/5 p-5 text-center space-y-2 mb-6">
+                    <div className="rounded-panel bg-brand-surface p-5 text-center space-y-2 mb-6">
                       <p className="sm-eyebrow">Annual Savings</p>
-                      <p className="text-3xl md:text-4xl font-serif font-normal text-brand-ink">₹{card.annual_saving?.toLocaleString('en-IN') || '0'}</p>
-                      <p className="text-sm text-brand-primary/70">≈ ₹{Math.round((card.annual_saving || 0) / 12).toLocaleString('en-IN')}/month</p>
+                      <p className="text-3xl md:text-4xl font-serif font-semibold text-brand-ink">₹{card.annual_saving?.toLocaleString('en-IN') || '0'}</p>
+                      <p className="text-sm text-brand-muted">≈ ₹{Math.round((card.annual_saving || 0) / 12).toLocaleString('en-IN')}/month</p>
                     </div>
                     <div className="space-y-3 text-sm text-brand-text">
                       {card.joining_fees && (
-                        <div className="flex justify-between border-b border-brand-primary/10 pb-2">
+                        <div className="flex justify-between border-b border-brand-line pb-2">
                           <span>Joining Fee</span>
                           <strong className="font-semibold text-brand-ink">₹{card.joining_fees}</strong>
                         </div>
                       )}
                       {card.annual_fee && (
-                        <div className="flex justify-between border-b border-brand-primary/10 pb-2">
+                        <div className="flex justify-between border-b border-brand-line pb-2">
                           <span>Annual Fee</span>
                           <strong className="font-semibold text-brand-ink">₹{card.annual_fee}</strong>
                         </div>
@@ -1011,20 +1011,20 @@ const BeatMyCard = () => {
             {comparisonRows.length > 0 && (
               <section className="sm-card p-6 space-y-6">
                 <div className="flex flex-col gap-2">
-                  <h3 className="text-xl md:text-2xl font-serif font-normal text-brand-ink">{isUserWinner ? 'How your card stacks up' : 'Why switch to this card'}</h3>
-                  <p className="text-sm text-brand-primary/70">Pulled directly from each card’s actual fees, waivers, and milestone benefits.</p>
+                  <h3 className="text-xl md:text-2xl font-serif font-semibold text-brand-ink">{isUserWinner ? 'How your card stacks up' : 'Why switch to this card'}</h3>
+                  <p className="text-sm text-brand-muted">Pulled directly from each card’s actual fees, waivers, and milestone benefits.</p>
                 </div>
-                <div className="overflow-hidden rounded-panel border border-brand-primary/15">
-                  <div className="grid grid-cols-[1.2fr,1fr,1fr] bg-brand-primary/5 text-[11px] font-semibold text-brand-primary uppercase tracking-[0.1em]">
+                <div className="overflow-hidden rounded-panel border border-brand-line">
+                  <div className="grid grid-cols-[1.2fr,1fr,1fr] bg-brand-surface text-[11px] font-semibold text-brand-accent uppercase tracking-[0.1em]">
                     <div className="px-4 py-3">Metric</div>
                     <div className="px-4 py-3 text-center">Your Card</div>
                     <div className="px-4 py-3 text-center">Recommended Card</div>
                   </div>
                   {comparisonRows.map(row => (
-                    <div key={row.label} className="grid grid-cols-[1.2fr,1fr,1fr] border-t border-brand-primary/10">
+                    <div key={row.label} className="grid grid-cols-[1.2fr,1fr,1fr] border-t border-brand-line">
                       <div className="px-4 py-4">
                         <p className="font-semibold text-brand-ink">{row.label}</p>
-                        {row.helper && <p className="text-xs text-brand-primary/70 mt-1">{row.helper}</p>}
+                        {row.helper && <p className="text-xs text-brand-muted mt-1">{row.helper}</p>}
                       </div>
                       <div className="px-4 py-4 text-center font-medium text-brand-ink">{row.user}</div>
                       <div className="px-4 py-4 text-center font-medium text-brand-ink">{row.genius}</div>
@@ -1037,16 +1037,16 @@ const BeatMyCard = () => {
             {/* Category breakdown */}
             {categorySavings.length > 0 && (
               <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="bg-white border border-brand-primary/15 rounded-card">
+                <Accordion type="single" collapsible className="bg-white border border-brand-line rounded-card">
                   <AccordionItem value="breakdown" className="border-none">
                     <AccordionTrigger className="px-6 py-4 hover:no-underline">
                       <div className="flex items-center gap-3">
                         <div className="sm-icon-chip">
-                          <TrendingUp className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />
+                          <TrendingUp className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
                         </div>
                         <div className="text-left">
-                          <h3 className="text-xl font-serif font-normal text-brand-ink">Category-wise breakdown</h3>
-                          <p className="text-sm text-brand-primary/70">See exactly where the extra savings come from</p>
+                          <h3 className="text-xl font-serif font-semibold text-brand-ink">Category-wise breakdown</h3>
+                          <p className="text-sm text-brand-muted">See exactly where the extra savings come from</p>
                         </div>
                       </div>
                     </AccordionTrigger>
@@ -1055,23 +1055,23 @@ const BeatMyCard = () => {
                         {categorySavings.map((category, idx) => {
                           const difference = category.geniusSaving - category.userSaving;
                           return (
-                            <div key={idx} className="rounded-panel border border-brand-primary/10 bg-brand-primary/5 p-4">
+                            <div key={idx} className="rounded-panel border border-brand-line bg-brand-surface p-4">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                   <span className="text-2xl">{category.emoji}</span>
                                   <p className="font-semibold text-brand-ink">{category.category}</p>
                                 </div>
                                 {difference > 0 && (
-                                  <span className="text-xs font-semibold text-brand-light bg-white border border-brand-primary/15 px-3 py-1 rounded-full">
+                                  <span className="text-xs font-semibold text-brand-ink bg-white border border-brand-positive px-3 py-1 rounded-full">
                                     +₹{difference.toLocaleString('en-IN')} more
                                   </span>
                                 )}
                               </div>
                               <div className="grid sm:grid-cols-2 gap-4 mt-3">
-                                {[{ label: 'Your Card', value: category.userSaving, accent: 'bg-brand-primary/30' }, { label: 'Recommended Card', value: category.geniusSaving, accent: 'bg-brand-primary' }].map(column => (
+                                {[{ label: 'Your Card', value: category.userSaving, accent: 'bg-brand-line-strong' }, { label: 'Recommended Card', value: category.geniusSaving, accent: 'bg-brand-positive' }].map(column => (
                                   <div key={column.label} className="space-y-2">
                                     <p className="sm-caption">{column.label}</p>
-                                    <p className="text-xl font-serif font-normal text-brand-ink">₹{column.value.toLocaleString('en-IN')}</p>
+                                    <p className="text-xl font-serif font-semibold text-brand-ink">₹{column.value.toLocaleString('en-IN')}</p>
                                     <div className="h-2 bg-white rounded-full overflow-hidden">
                                       <div className={`h-full rounded-full ${column.accent}`} style={{ width: category.geniusSaving > 0 ? `${(column.value / Math.max(category.geniusSaving, 1)) * 100}%` : '100%' }} />
                                     </div>
@@ -1095,7 +1095,7 @@ const BeatMyCard = () => {
                   <Button
                     size="lg"
                     disabled
-                    className="w-full md:flex-1 bg-none bg-brand-primary/5 text-brand-ink"
+                    className="w-full md:flex-1 bg-none bg-brand-surface text-brand-ink"
                   >
                     {CARD_STATUS_LABEL[getCardStatus(isUserWinner ? userCardData : geniusCardData)!]}
                   </Button>
@@ -1155,7 +1155,7 @@ const BeatMyCard = () => {
   if (step === 'results' && (!userCardData || !geniusCardData)) {
     return <div className="min-h-screen bg-white flex items-center justify-center">
       <div className="text-center">
-        <Loader2 className="w-16 h-16 animate-spin text-brand-primary mx-auto mb-4" strokeWidth={1.5} />
+        <Loader2 className="w-16 h-16 animate-spin text-brand-accent mx-auto mb-4" strokeWidth={1.5} />
         <p className="text-lg text-brand-text">Loading comparison results...</p>
       </div>
     </div>;

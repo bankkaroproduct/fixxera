@@ -2,33 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Definition of the design system. All colours, gradients and fonts are defined here.
+   Partner colours live in the --pp-* tokens below; components must not hardcode colour values.
 */
 
 @layer base {
   :root {
-    /* ── Steady Money design tokens (source of truth: brand guidelines §8) ── */
-    --sm-primary: #135343;
-    --sm-primary-light: #047857;
-    --sm-ink: #1D1333;
-    --sm-text: #505856;
-    --sm-bg: #FFFFFF;
-    --sm-primary-rgb: 19, 83, 67;
-    --sm-ink-rgb: 29, 19, 51;
-    --sm-tint-05: rgba(var(--sm-primary-rgb), .05);
-    --sm-tint-10: rgba(var(--sm-primary-rgb), .10);
-    --sm-tint-15: rgba(var(--sm-primary-rgb), .15);
-    --sm-tint-20: rgba(var(--sm-primary-rgb), .20);
-    --sm-tint-30: rgba(var(--sm-primary-rgb), .30);
-    --sm-tint-50: rgba(var(--sm-primary-rgb), .50);
-    --sm-muted:   rgba(var(--sm-primary-rgb), .70);
-    --sm-success: #047857;
-    --sm-warning: #B45309;
-    --sm-error:   #B91C1C;
-    --sm-cta-gradient: linear-gradient(90deg, var(--sm-primary) 0%, var(--sm-primary-light) 100%);
+    /* ── PiePay theme tokens ───────────────────────────────────────────────
+       The five partner colours. Stored as "R G B" triplets so Tailwind
+       opacity modifiers work (see tailwind.config.ts → colors.brand).
+       Never edit these to fix contrast — flag it instead.                */
+    --pp-primary:    121 71 220;   /* #7947DC  buttons, links, selected filters & tabs */
+    --pp-background: 255 255 255;  /* #FFFFFF  page and cards */
+    --pp-surface:    239 239 255;  /* #EFEFFF  light panels and tags */
+    --pp-ink:        40 35 51;     /* #282333  text; dark header on card detail */
+    --pp-positive:   33 145 81;    /* #219151  savings and "Lifetime Free" only */
 
-    --sm-font-serif: var(--font-serif), "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+    /* Derived shades (all mixed from the five above; listed in the report) */
+    --pp-primary-hover: 109 66 195;  /* #6D42C3  85% primary + 15% ink — hover/pressed on primary */
+    --pp-text:          83 79 92;    /* #534F5C  80% ink on white — body copy (7.95:1) */
+    --pp-muted:         105 101 112; /* #696570  70% ink on white — secondary text (5.68:1) */
+    --pp-line:          229 229 231; /* #E5E5E7  12% ink on white — decorative borders, dividers */
+    --pp-line-strong:   137 134 143; /* #89868F  55% ink on white — input & control borders (3.58:1) */
+
+    /* Accent role for eyebrows, headline accents and decorative icons.
+       Defaults to ink: the brief limits primary to buttons, links, selected
+       filters and tabs. Point at --pp-primary to make them purple.        */
+    --pp-accent: var(--pp-ink);
+
+    /* Existing semantic tokens kept as-is (not partner colours) */
+    --pp-error:   185 28 28;   /* #B91C1C (6.47:1 on white) */
+    --pp-warning: 180 83 9;    /* #B45309 (5.02:1 on white) */
+
+    /* ── Legacy component-primitive aliases (sm-* classes below) ── */
+    --sm-primary: rgb(var(--pp-primary));
+    --sm-ink: rgb(var(--pp-ink));
+    --sm-text: rgb(var(--pp-text));
+    --sm-bg: rgb(var(--pp-background));
+    --sm-muted: rgb(var(--pp-muted));
+    --sm-error: rgb(var(--pp-error));
+    --sm-warning: rgb(var(--pp-warning));
+    --sm-cta-gradient: rgb(var(--pp-primary)); /* flat: PiePay has no second brand colour */
+
+    --sm-font-serif: var(--font-sans), "Noto Sans", system-ui, sans-serif; /* headings: sans */
     --sm-font-sans: var(--font-sans), "Noto Sans", system-ui, sans-serif;
     --sm-tracking-eyebrow: .2em;
     --sm-tracking-button: .12em;
@@ -38,55 +54,51 @@ All colors MUST be HSL.
     --sm-radius-lg: 12px;
     --sm-radius-md: 8px;
     --sm-radius-sm: 4px;
-    --sm-glow: 0 0 24px rgba(var(--sm-ink-rgb), .30);
+    --sm-glow: 0 0 24px rgb(var(--pp-ink) / .30);
 
     --sm-container: 1280px;
     --sm-gutter: 24px;
     --sm-section-y: 80px;
 
-    /* ── shadcn / Tailwind HSL tokens mapped onto the Steady Money palette ── */
-    /* Base Colors */
-    --background: 0 0% 100%;
-    --foreground: 259 46% 14%;           /* ink #1D1333 */
+    /* ── shadcn / Tailwind HSL tokens mapped onto the PiePay palette ── */
+    --background: 0 0% 100%;             /* background #FFFFFF */
+    --foreground: 259 19% 17%;           /* ink #282333 */
 
     --card: 0 0% 100%;
-    --card-foreground: 259 46% 14%;
+    --card-foreground: 259 19% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 259 46% 14%;
+    --popover-foreground: 259 19% 17%;
 
-    /* Primary green scale (legacy "mc-green" names kept for existing classes) */
-    --mc-green-50: 165 18% 96%;          /* tint-05 */
-    --mc-green-100: 165 18% 92%;         /* tint-10 */
-    --mc-green-200: 166 15% 88%;         /* tint-15 */
-    --mc-green-500: 165 63% 20%;         /* #135343 */
-    --mc-green-600: 163 94% 24%;         /* #047857 */
-    --mc-green-700: 165 63% 20%;
-    --mc-green-900: 259 46% 14%;
+    /* "green" scale = positive (#219151). Only for savings / Lifetime Free. */
+    --mc-green-50: 147 33% 95%;          /* 8% positive on white */
+    --mc-green-100: 147 33% 95%;
+    --mc-green-200: 147 33% 95%;
+    --mc-green-500: 146 63% 35%;         /* #219151 */
+    --mc-green-600: 146 63% 35%;
+    --mc-green-700: 146 63% 35%;
+    --mc-green-900: 259 19% 17%;
 
-    /* Primary (Steady Money green) */
-    --primary: 165 63% 20%;              /* #135343 */
+    --primary: 260 68% 57%;              /* #7947DC */
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 163 94% 24%;         /* #047857 */
+    --primary-glow: 260 68% 57%;
 
-    /* Secondary */
-    --secondary: 165 18% 96%;            /* tint-05 */
-    --secondary-foreground: 165 63% 20%;
+    --secondary: 240 100% 97%;           /* surface #EFEFFF */
+    --secondary-foreground: 259 19% 17%;
 
-    /* Charcoal - Text Colors (re-tinted to brand neutrals) */
-    --charcoal-50: 165 18% 98%;
-    --charcoal-100: 165 18% 96%;
-    --charcoal-200: 166 15% 88%;
-    --charcoal-300: 165 16% 84%;
-    --charcoal-500: 165 5% 33%;          /* #505856 */
-    --charcoal-700: 165 5% 28%;
-    --charcoal-800: 259 30% 20%;
-    --charcoal-900: 259 46% 14%;
+    /* Neutrals derived from ink */
+    --charcoal-50: 300 8% 97%;           /* 3% ink */
+    --charcoal-100: 240 100% 97%;        /* surface */
+    --charcoal-200: 240 4% 90%;          /* line */
+    --charcoal-300: 264 4% 77%;          /* 28% ink */
+    --charcoal-500: 262 5% 42%;          /* muted */
+    --charcoal-700: 258 8% 34%;          /* text */
+    --charcoal-800: 257 11% 25%;         /* 90% ink */
+    --charcoal-900: 259 19% 17%;         /* ink */
 
-    /* Semantic Colors */
-    --success-50: 165 18% 96%;
-    --success-500: 163 94% 24%;          /* #047857 */
-    --success-700: 165 63% 20%;
+    --success-50: 147 33% 95%;
+    --success-500: 146 63% 35%;          /* positive #219151 */
+    --success-700: 146 63% 35%;
 
     --warning-50: 26 91% 96%;
     --warning-500: 26 91% 37%;           /* #B45309 */
@@ -96,33 +108,33 @@ All colors MUST be HSL.
     --error-500: 0 74% 42%;              /* #B91C1C */
     --error-700: 0 74% 35%;
 
-    --info-50: 165 18% 96%;
-    --info-500: 165 63% 20%;
-    --info-700: 165 63% 16%;
+    --info-50: 240 100% 97%;
+    --info-500: 260 68% 57%;
+    --info-700: 260 52% 51%;
 
-    /* UI Tokens */
-    --muted: 165 18% 96%;
-    --muted-foreground: 164 20% 44%;     /* tint-70 on white */
+    /* UI tokens */
+    --muted: 240 100% 97%;               /* surface — also skeleton fill */
+    --muted-foreground: 262 5% 42%;      /* muted #696570 */
 
-    --accent: 165 18% 96%;
-    --accent-foreground: 165 63% 20%;
+    --accent: 240 100% 97%;              /* surface — dropdown/menu hover */
+    --accent-foreground: 259 19% 17%;    /* ink */
 
     --destructive: 0 74% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 166 15% 88%;               /* tint-15 */
-    --input: 165 16% 84%;                /* tint-20 */
-    --ring: 165 63% 20%;
+    --border: 240 4% 90%;                /* line #E5E5E7 */
+    --input: 260 4% 54%;                 /* line-strong #89868F */
+    --ring: 260 68% 57%;                 /* primary */
 
     --radius: 0.75rem;
 
-    /* Gradients — flat brand: only the CTA gradient is a real gradient */
-    --gradient-primary: linear-gradient(0deg, #FFFFFF, #FFFFFF);
+    /* Gradients — flat brand */
+    --gradient-primary: linear-gradient(0deg, rgb(var(--pp-background)), rgb(var(--pp-background)));
     --gradient-accent: var(--sm-cta-gradient);
-    --gradient-hero: radial-gradient(ellipse at center, rgba(var(--sm-ink-rgb), .06) 0%, transparent 70%);
-    --gradient-card: linear-gradient(0deg, #FFFFFF, #FFFFFF);
-    --gradient-shimmer: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
-    --gradient-glass: linear-gradient(0deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    --gradient-hero: radial-gradient(ellipse at center, rgb(var(--pp-surface)) 0%, transparent 70%);
+    --gradient-card: linear-gradient(0deg, rgb(var(--pp-background)), rgb(var(--pp-background)));
+    --gradient-shimmer: linear-gradient(90deg, rgb(var(--pp-background) / 0) 0%, rgb(var(--pp-background) / 0.4) 50%, rgb(var(--pp-background) / 0) 100%);
+    --gradient-glass: linear-gradient(0deg, rgb(var(--pp-background) / 0.9), rgb(var(--pp-background) / 0.9));
 
     /* Shadows — flat design: borders instead of shadows; ink glow is the only shadow */
     --shadow-sm: none;
@@ -165,35 +177,6 @@ All colors MUST be HSL.
     :root { --sm-gutter: 40px; --sm-section-y: 112px; }
   }
 
-  .dark {
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
-
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 100% 65%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 60% 25%;
-    --secondary-foreground: 210 100% 95%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 217 33% 17%;
-    --accent-foreground: 210 100% 65%;
-
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 210 100% 65%;
-  }
 }
 
 @layer base {
@@ -211,7 +194,7 @@ All colors MUST be HSL.
 
   h1, h2, h3 {
     font-family: var(--sm-font-serif);
-    font-weight: 400;
+    font-weight: 600;
     color: var(--sm-ink);
   }
 
@@ -332,8 +315,8 @@ All colors MUST be HSL.
   }
   
   .filter-option:hover {
-    border-color: hsl(var(--primary) / 0.6);
-    background: hsl(var(--muted) / 0.4);
+    border-color: rgb(var(--pp-line-strong));
+    background: rgb(var(--pp-surface));
   }
   
   .filter-option input[type="radio"],
@@ -424,6 +407,12 @@ All colors MUST be HSL.
     outline-offset: 2px;
   }
   
+  /* Dark (ink) sections, e.g. card detail header: purple focus ring is 2.72:1 on ink, so use white */
+  .pp-on-dark :focus-visible {
+    outline: 2px solid rgb(var(--pp-background)) !important;
+    outline-offset: 2px;
+  }
+
   /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -591,7 +580,7 @@ All colors MUST be HSL.
   .bottom-sheet-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(var(--pp-ink) / 0.5);
     z-index: 1999;
     animation: fade-in 0.2s ease-out;
   }
@@ -687,13 +676,13 @@ All colors MUST be HSL.
     .cg-prev-btn {
       margin-bottom: 16px;
       border-width: 1px;
-      border-color: var(--sm-tint-50);
-      color: var(--sm-text);
+      border-color: rgb(var(--pp-primary));
+      color: rgb(var(--pp-text));
       background-color: transparent;
     }
 
     .cg-prev-btn:hover {
-      background-color: var(--sm-tint-05);
+      background-color: rgb(var(--pp-surface));
     }
 
     .cg-prev-btn:disabled {
@@ -719,7 +708,7 @@ All colors MUST be HSL.
     .cg-next-btn {
       margin-top: 20px;
       background: var(--sm-cta-gradient);
-      color: #ffffff;
+      color: rgb(var(--pp-background));
       border-color: transparent;
     }
 
@@ -782,8 +771,8 @@ All colors MUST be HSL.
       z-index: var(--z-index-menu);
       display: flex;
       flex-direction: column;
-      background: #FFFFFF;
-      border-left: 1px solid var(--sm-tint-10);
+      background: rgb(var(--pp-background));
+      border-left: 1px solid rgb(var(--pp-line));
       padding-top: env(safe-area-inset-top);
       transform: translateX(100%);
       opacity: 1;
@@ -799,7 +788,7 @@ All colors MUST be HSL.
     .menu-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(29, 19, 51, 0.3);
+      background: rgb(var(--pp-ink) / 0.3);
       z-index: calc(var(--z-index-menu) - 1);
     }
   }
@@ -854,7 +843,7 @@ All colors MUST be HSL.
 }
 
 /* ============================================
-   Steady Money component primitives (brand guidelines §5)
+   Component primitives (sm-* names kept for existing markup; colours from --pp-* tokens)
    ============================================ */
 @layer components {
   .sm-btn-primary {
@@ -864,7 +853,7 @@ All colors MUST be HSL.
     gap: 0.5rem;
     border-radius: var(--sm-radius-pill);
     background: var(--sm-cta-gradient);
-    color: #FFFFFF;
+    color: rgb(var(--pp-background));
     font-family: var(--sm-font-sans);
     font-size: 12px;
     line-height: 16px;
@@ -891,8 +880,8 @@ All colors MUST be HSL.
     gap: 0.5rem;
     border-radius: var(--sm-radius-pill);
     background: transparent;
-    border: 1px solid var(--sm-tint-50);
-    color: var(--sm-text);
+    border: 1px solid rgb(var(--pp-primary));
+    color: rgb(var(--pp-text));
     font-family: var(--sm-font-sans);
     font-size: 14px;
     line-height: 20px;
@@ -901,7 +890,7 @@ All colors MUST be HSL.
     transition: background-color 0.2s ease;
   }
   .sm-btn-secondary:hover {
-    background-color: var(--sm-tint-05);
+    background-color: rgb(var(--pp-surface));
   }
   .sm-btn-secondary:disabled {
     opacity: 0.5;
@@ -915,12 +904,12 @@ All colors MUST be HSL.
     width: 40px;
     height: 40px;
     border-radius: var(--sm-radius-pill);
-    border: 1px solid var(--sm-tint-30);
-    color: var(--sm-primary);
+    border: 1px solid rgb(var(--pp-primary));
+    color: rgb(var(--pp-primary));
     background: transparent;
   }
   .sm-icon-btn:hover {
-    background-color: var(--sm-tint-05);
+    background-color: rgb(var(--pp-surface));
   }
 
   .sm-eyebrow {
@@ -930,7 +919,7 @@ All colors MUST be HSL.
     font-weight: 600;
     letter-spacing: var(--sm-tracking-eyebrow);
     text-transform: uppercase;
-    color: var(--sm-primary);
+    color: rgb(var(--pp-accent));
   }
 
   .sm-chip {
@@ -938,8 +927,8 @@ All colors MUST be HSL.
     align-items: center;
     gap: 0.25rem;
     border-radius: var(--sm-radius-pill);
-    background: var(--sm-tint-05);
-    color: var(--sm-primary);
+    background: rgb(var(--pp-surface));
+    color: rgb(var(--pp-ink));
     font-size: 10px;
     line-height: 16px;
     font-weight: 600;
@@ -955,29 +944,29 @@ All colors MUST be HSL.
     width: 32px;
     height: 32px;
     border-radius: var(--sm-radius-md);
-    background: var(--sm-tint-05);
-    color: var(--sm-primary);
+    background: rgb(var(--pp-surface));
+    color: rgb(var(--pp-accent));
   }
 
   .sm-card {
-    background: #FFFFFF;
-    border: 1px solid var(--sm-tint-15);
+    background: rgb(var(--pp-background));
+    border: 1px solid rgb(var(--pp-line));
     border-radius: var(--sm-radius-xl);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .sm-card-hover:hover {
-    border-color: var(--sm-tint-30);
+    border-color: rgb(var(--pp-line-strong));
     box-shadow: var(--sm-glow);
   }
 
   .sm-section {
-    background: #FFFFFF;
-    border-top: 1px solid var(--sm-tint-10);
+    background: rgb(var(--pp-background));
+    border-top: 1px solid rgb(var(--pp-line));
     padding-block: var(--sm-section-y);
   }
 
   .sm-accent {
-    color: var(--sm-primary);
+    color: rgb(var(--pp-accent));
     font-style: italic;
   }
 
@@ -990,9 +979,9 @@ All colors MUST be HSL.
   }
 
   .sm-hero-bg {
-    background-color: #FFFFFF;
+    background-color: rgb(var(--pp-background));
     background-image:
-      radial-gradient(ellipse at center, rgba(var(--sm-ink-rgb), .06) 0%, transparent 70%),
-      repeating-radial-gradient(circle at center, transparent 0, transparent 79px, var(--sm-tint-05) 80px, transparent 81px);
+      radial-gradient(ellipse at center, rgb(var(--pp-surface)) 0%, transparent 70%),
+      repeating-radial-gradient(circle at center, transparent 0, transparent 79px, rgb(var(--pp-surface)) 80px, transparent 81px);
   }
 }

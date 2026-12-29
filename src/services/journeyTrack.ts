@@ -192,7 +192,7 @@ export const trackFooterSectionViewed = () =>
 export const trackFooterQuickLinkClicked = (linkName: string) =>
   sendJourneyEvent({ event_name: 'footer_quick_link_clicked', metadata: { link_name: linkName } });
 
-export const trackFooterEmailClicked = (email = 'support@steadymoney.in') =>
+export const trackFooterEmailClicked = (email = brandConfig.email) =>
   sendJourneyEvent({ event_name: 'footer_email_clicked', metadata: { email } });
 
 export const trackFooterBankKaroLogoClicked = () =>

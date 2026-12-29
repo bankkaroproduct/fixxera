@@ -599,12 +599,12 @@ const CardGenius = () => {
       return <div className="min-h-screen bg-white">
         <Navigation />
         <main className="section-shell mx-auto pt-24 pb-16 max-w-4xl space-y-6">
-          <button onClick={() => setSelectedCard(null)} className="inline-flex items-center text-sm font-medium text-brand-primary hover:text-brand-light transition-colors gap-2">
+          <button onClick={() => setSelectedCard(null)} className="inline-flex items-center text-sm font-medium text-brand-primary hover:text-brand-primary-hover transition-colors gap-2">
             <ArrowLeft className="w-4 h-4" strokeWidth={1.5} />
             Back to all recommendations
           </button>
 
-          <div className="relative overflow-hidden sm-card bg-brand-primary/5 text-brand-ink p-6 sm:p-8 flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="relative overflow-hidden sm-card bg-brand-surface text-brand-ink p-6 sm:p-8 flex flex-col gap-6 sm:flex-row sm:items-center">
             <button onClick={() => setSelectedCard(null)} className="absolute top-4 right-4 sm-icon-btn bg-white">
               <X className="w-5 h-5" strokeWidth={1.5} />
             </button>
@@ -614,7 +614,7 @@ const CardGenius = () => {
                   {bankLabel}
                 </p>
               )}
-              <h1 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl leading-tight flex flex-wrap items-center gap-2">
+              <h1 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl leading-tight flex flex-wrap items-center gap-2">
                 {selectedCard.card_name}
                 {getCardStatus(selectedCard) && (
                   <span className="sm-chip align-middle font-sans">
@@ -640,36 +640,36 @@ const CardGenius = () => {
             <p className="sm-caption">On the spends of ₹{(totalAnnualSpend / 100000).toFixed(2)}L Annually</p>
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
-                <p className="text-xs text-brand-primary/70 mb-1">Total Savings</p>
-                <p className="font-serif font-normal text-2xl text-brand-ink">₹{Math.round(selectedCard.total_savings_yearly).toLocaleString()}</p>
+                <p className="text-xs text-brand-muted mb-1">Total Savings</p>
+                <p className="font-serif font-semibold text-2xl text-brand-ink">₹{Math.round(selectedCard.total_savings_yearly).toLocaleString()}</p>
               </div>
               <div>
-                <p className="text-xs text-brand-primary/70 mb-1">Milestone Benefits</p>
-                <p className="font-serif font-normal text-2xl text-brand-ink">{milestoneValue > 0 ? `₹${milestoneValue.toLocaleString()}` : '—'}</p>
+                <p className="text-xs text-brand-muted mb-1">Milestone Benefits</p>
+                <p className="font-serif font-semibold text-2xl text-brand-ink">{milestoneValue > 0 ? `₹${milestoneValue.toLocaleString()}` : '—'}</p>
               </div>
               <div>
-                <p className="text-xs text-brand-primary/70 mb-1">Joining Fees</p>
-                <p className={`font-serif font-normal text-2xl ${joiningFeeValue > 0 ? 'text-brand-ink' : 'text-brand-ink'}`}>
+                <p className="text-xs text-brand-muted mb-1">Joining Fees</p>
+                <p className={`font-serif font-semibold text-2xl ${joiningFeeValue > 0 ? 'text-brand-ink' : 'text-brand-ink'}`}>
                   {joiningFeeValue > 0 ? `-₹${joiningFeeValue.toLocaleString()}` : '₹0'}
                 </p>
               </div>
             </div>
             {totalLoungeValue > 0 && <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs text-brand-primary/70 mb-1">Airport Lounge Value</p>
-                <p className="font-serif font-normal text-2xl text-brand-ink">₹{totalLoungeValue.toLocaleString()}</p>
+                <p className="text-xs text-brand-muted mb-1">Airport Lounge Value</p>
+                <p className="font-serif font-semibold text-2xl text-brand-ink">₹{totalLoungeValue.toLocaleString()}</p>
               </div>
               <div>
-                <p className="text-xs text-brand-primary/70 mb-1">Estimated lounge visits</p>
-                <p className="font-serif font-normal text-2xl text-brand-ink">{userDomesticLoungeVisits + userInternationalLoungeVisits}</p>
+                <p className="text-xs text-brand-muted mb-1">Estimated lounge visits</p>
+                <p className="font-serif font-semibold text-2xl text-brand-ink">{userDomesticLoungeVisits + userInternationalLoungeVisits}</p>
               </div>
             </div>}
-            <div className="rounded-panel bg-brand-primary/5 border border-brand-primary/30 px-4 py-3 flex items-center justify-between">
+            <div className="rounded-panel bg-brand-surface border border-brand-line px-4 py-3 flex items-center justify-between">
               <div>
                 <p className="sm-eyebrow">Your Net Savings</p>
-                <p className="font-serif font-normal text-3xl text-brand-primary">₹{Math.round(selectedCard.net_savings).toLocaleString()}</p>
+                <p className="font-serif font-semibold text-3xl text-brand-positive">₹{Math.round(selectedCard.net_savings).toLocaleString()}</p>
               </div>
-              <span className="text-xs text-brand-primary/70">per year</span>
+              <span className="text-xs text-brand-muted">per year</span>
             </div>
           </div>
 
@@ -685,15 +685,15 @@ const CardGenius = () => {
             return <div className="sm-card p-6 space-y-4">
               <div>
                 <p className="sm-eyebrow">Extra benefits</p>
-                <h2 className="font-serif font-normal text-xl md:text-2xl text-brand-ink">Welcome bonuses curated for you</h2>
+                <h2 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink">Welcome bonuses curated for you</h2>
               </div>
               <div className="space-y-3">
-                {display.map((benefit: any, idx: number) => <div key={idx} className="flex items-start gap-3 rounded-panel border border-brand-primary/10 bg-brand-primary/5 p-4">
-                  <Check className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" strokeWidth={1.5} />
+                {display.map((benefit: any, idx: number) => <div key={idx} className="flex items-start gap-3 rounded-panel border border-brand-line bg-brand-surface p-4">
+                  <Check className="w-5 h-5 text-brand-accent flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                   <p className="text-sm text-brand-text">
                     On card activation you get a {benefit.voucher_of || 'benefit'}
                     {benefit.voucher_bonus && ` worth ₹${parseInt(benefit.voucher_bonus).toLocaleString()}`}
-                    {benefit.minimum_spend && benefit.minimum_spend !== "0" && <span className="text-brand-primary/70">{' '} (Min spend ₹{parseInt(benefit.minimum_spend).toLocaleString()})</span>}
+                    {benefit.minimum_spend && benefit.minimum_spend !== "0" && <span className="text-brand-muted">{' '} (Min spend ₹{parseInt(benefit.minimum_spend).toLocaleString()})</span>}
                   </p>
                 </div>)}
               </div>
@@ -703,7 +703,7 @@ const CardGenius = () => {
           <section className="sm-card p-6 space-y-6">
             <div className="space-y-1">
               <p className="sm-eyebrow">Your Total Savings Breakdown</p>
-              <h2 className="font-serif font-normal text-xl md:text-2xl text-brand-ink">See how each category contributes</h2>
+              <h2 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink">See how each category contributes</h2>
             </div>
 
             <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide">
@@ -715,7 +715,7 @@ const CardGenius = () => {
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-colors border inline-flex items-center justify-center whitespace-nowrap ${isActive ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-text border-brand-primary/20 hover:border-brand-primary/50 hover:bg-brand-primary/5'}`}
+                    className={`px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-colors border inline-flex items-center justify-center whitespace-nowrap ${isActive ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-text border-brand-line hover:border-brand-line-strong hover:bg-brand-surface'}`}
                   >
                     {label}
                   </button>
@@ -724,12 +724,12 @@ const CardGenius = () => {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-serif font-normal text-xl text-brand-ink">Savings Breakdown</h3>
-              <div className="flex gap-2 bg-brand-primary/5 border border-brand-primary/10 rounded-full p-1">
-                <button onClick={() => setBreakdownView('yearly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'yearly' ? 'bg-white border border-brand-primary/30 text-brand-primary' : 'border border-transparent text-brand-primary/70'}`}>
+              <h3 className="font-serif font-semibold text-xl text-brand-ink">Savings Breakdown</h3>
+              <div className="flex gap-2 bg-brand-surface border border-brand-line rounded-full p-1">
+                <button onClick={() => setBreakdownView('yearly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'yearly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
                   Yearly
                 </button>
-                <button onClick={() => setBreakdownView('monthly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'monthly' ? 'bg-white border border-brand-primary/30 text-brand-primary' : 'border border-transparent text-brand-primary/70'}`}>
+                <button onClick={() => setBreakdownView('monthly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'monthly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
                   Monthly
                 </button>
               </div>
@@ -746,7 +746,7 @@ const CardGenius = () => {
               const pointsEarned = (details.points_earned || 0) * multiplier;
               const convRate = details.conv_rate || 0;
               const savings = (details.savings || 0) * multiplier;
-              return <div className="rounded-panel border border-brand-primary/10 bg-brand-primary/5 p-6 space-y-4">
+              return <div className="rounded-panel border border-brand-line bg-brand-surface p-6 space-y-4">
                 <div className="flex justify-between text-sm text-brand-text">
                   <span>Total Spends</span>
                   <span className="font-semibold text-brand-ink">₹{spend.toLocaleString()}</span>
@@ -759,14 +759,14 @@ const CardGenius = () => {
                   <span>Value of 1 Point</span>
                   <span className="font-semibold text-brand-ink">₹{convRate.toFixed(2)}</span>
                 </div>
-                {pointsEarned > 0 && convRate > 0 && <div className="text-xs text-brand-primary/70 text-center">
+                {pointsEarned > 0 && convRate > 0 && <div className="text-xs text-brand-muted text-center">
                   ₹{pointsEarned.toLocaleString()} × {convRate.toFixed(2)}
                 </div>}
-                <div className="flex justify-between items-center pt-3 border-t border-brand-primary/10">
+                <div className="flex justify-between items-center pt-3 border-t border-brand-line">
                   <span className="font-semibold text-brand-ink">Total Savings</span>
-                  <span className="font-serif font-normal text-3xl text-brand-primary">₹{Math.round(savings).toLocaleString()}</span>
+                  <span className="font-serif font-semibold text-3xl text-brand-positive">₹{Math.round(savings).toLocaleString()}</span>
                 </div>
-                {details.explanation && details.explanation.length > 0 && <div className="rounded-panel bg-white border border-brand-primary/15 p-4 space-y-2">
+                {details.explanation && details.explanation.length > 0 && <div className="rounded-panel bg-white border border-brand-line p-4 space-y-2">
                   <p className="sm-eyebrow">How it's calculated</p>
                   {details.explanation.map((exp: any, idx: number) => {
                     const text = typeof exp === 'string' ? exp : (exp?.explanation ?? exp?.text ?? exp?.description ?? '');
@@ -815,7 +815,7 @@ const CardGenius = () => {
       return <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 text-center">
         <Navigation />
         <div className="max-w-xl mt-16">
-          <h1 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl leading-tight mb-4">We couldn't find matching cards</h1>
+          <h1 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl leading-tight mb-4">We couldn't find matching cards</h1>
           <p className="text-brand-text mb-6">
             Try adjusting your spending amounts or running Card Genius again with different inputs to discover cards that maximize your rewards.
           </p>
@@ -868,18 +868,18 @@ const CardGenius = () => {
 
       <main className="section-shell max-w-6xl mx-auto pt-24 pb-16 space-y-8">
         <div className="text-center space-y-2">
-          <h1 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl leading-tight">The Best Cards Sorted By Annual Savings!</h1>
+          <h1 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl leading-tight">The Best Cards Sorted By Annual Savings!</h1>
           <p className="text-sm text-brand-text">Personalized to your spending profile</p>
         </div>
 
         <div className="sm-card p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p className="sm-caption mb-1">Your Total Spends</p>
-            <div className="font-serif font-normal text-brand-ink text-xl sm:text-2xl">
+            <div className="font-serif font-semibold text-brand-ink text-xl sm:text-2xl">
               <p className="flex items-center gap-2 whitespace-nowrap justify-center sm:justify-start text-base sm:text-[1.35rem]">
                 <span>₹{(displayMonthlySpend / 100000).toFixed(2)}L Monthly</span>
-                <span className="text-brand-primary/30 text-sm sm:text-base">|</span>
-                <span className="text-brand-primary">₹{(totalAnnualSpend / 100000).toFixed(2)}L Annually</span>
+                <span className="text-brand-muted text-sm sm:text-base">|</span>
+                <span className="text-brand-ink">₹{(totalAnnualSpend / 100000).toFixed(2)}L Annually</span>
               </p>
             </div>
           </div>
@@ -904,8 +904,8 @@ const CardGenius = () => {
                 {eligibilityApplied ? "Eligibility Applied" : "Check Eligibility"}
               </Button>
             </PopoverTrigger>
-            <PopoverContent className="w-80 p-6 bg-white rounded-panel border border-brand-primary/15 z-50" align="start" sideOffset={8}>
-              <h3 className="font-serif font-normal text-xl text-brand-ink mb-4">Check Your Eligibility</h3>
+            <PopoverContent className="w-80 p-6 bg-white rounded-panel border border-brand-line z-50" align="start" sideOffset={8}>
+              <h3 className="font-serif font-semibold text-xl text-brand-ink mb-4">Check Your Eligibility</h3>
               <div className="space-y-4">
                 <div>
                   <Label htmlFor="pincode">Pincode</Label>
@@ -930,7 +930,7 @@ const CardGenius = () => {
                     ...eligibilityData,
                     empStatus: value
                   })}>
-                    <SelectTrigger id="empStatus" className="rounded-[8px] border-brand-primary/20 h-11">
+                    <SelectTrigger id="empStatus" className="rounded-[8px] border-brand-line-strong h-11">
                       <SelectValue placeholder="Select employment status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -949,26 +949,26 @@ const CardGenius = () => {
           <div className="ml-auto flex items-center gap-2">
             <button
               onClick={() => setSortDir(d => d === 'desc' ? 'asc' : 'desc')}
-              className="text-xs font-medium bg-white text-brand-text border border-brand-primary/20 px-3 py-1.5 rounded-full hover:border-brand-primary hover:text-brand-primary transition-colors"
+              className="text-xs font-medium bg-white text-brand-text border border-brand-line px-3 py-1.5 rounded-full hover:border-brand-primary hover:text-brand-primary transition-colors"
             >
               {sortDir === 'desc' ? '↓ High to Low' : '↑ Low to High'}
             </button>
-            <div className="text-xs text-brand-primary/70 hidden lg:flex items-center gap-1.5 bg-white border border-brand-primary/15 px-3 py-1.5 rounded-full">
+            <div className="text-xs text-brand-muted hidden lg:flex items-center gap-1.5 bg-white border border-brand-line px-3 py-1.5 rounded-full">
               <span>Scroll table:</span>
-              <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-brand-primary/5 border border-brand-primary/15 rounded text-brand-primary">←</kbd>
-              <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-brand-primary/5 border border-brand-primary/15 rounded text-brand-primary">→</kbd>
+              <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-brand-surface border border-brand-line rounded text-brand-ink">←</kbd>
+              <kbd className="px-1.5 py-0.5 text-xs font-semibold bg-brand-surface border border-brand-line rounded text-brand-ink">→</kbd>
             </div>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-brand-primary/10">
+        <div className="border-b border-brand-line">
           <div className="flex gap-6 overflow-x-auto pb-1 scrollbar-hide">
-            <button onClick={() => setActiveTab('quick')} className={`pb-3 text-sm font-semibold relative transition-colors whitespace-nowrap ${activeTab === 'quick' ? 'text-brand-primary' : 'text-brand-primary/70 hover:text-brand-ink'}`}>
+            <button onClick={() => setActiveTab('quick')} className={`pb-3 text-sm font-semibold relative transition-colors whitespace-nowrap ${activeTab === 'quick' ? 'text-brand-primary' : 'text-brand-muted hover:text-brand-ink'}`}>
               Quick Insights
               {activeTab === 'quick' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-primary rounded-full"></span>}
             </button>
-            <button onClick={() => setActiveTab('detailed')} className={`pb-3 text-sm font-semibold relative transition-colors whitespace-nowrap ${activeTab === 'detailed' ? 'text-brand-primary' : 'text-brand-primary/70 hover:text-brand-ink'}`}>
+            <button onClick={() => setActiveTab('detailed')} className={`pb-3 text-sm font-semibold relative transition-colors whitespace-nowrap ${activeTab === 'detailed' ? 'text-brand-primary' : 'text-brand-muted hover:text-brand-ink'}`}>
               Detailed Breakdown
               {activeTab === 'detailed' && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand-primary rounded-full"></span>}
             </button>
@@ -1007,7 +1007,7 @@ const CardGenius = () => {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-serif font-normal text-xl text-brand-ink leading-tight flex flex-wrap items-center gap-2">
+                    <p className="font-serif font-semibold text-xl text-brand-ink leading-tight flex flex-wrap items-center gap-2">
                       {card.card_name}
                       {getCardStatus(card) && (
                         <span className="sm-chip font-sans">
@@ -1015,9 +1015,9 @@ const CardGenius = () => {
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-brand-primary/70 mt-1 flex items-center gap-1">
+                    <p className="text-xs text-brand-muted mt-1 flex items-center gap-1">
                       Net Savings
-                      <span className="font-semibold text-brand-primary text-sm">
+                      <span className="font-semibold text-brand-ink text-sm">
                         ₹{Math.round(card.net_savings).toLocaleString()}
                       </span>
                     </p>
@@ -1032,33 +1032,33 @@ const CardGenius = () => {
 
                 {activeTab === 'quick' && (
                   <div className="grid grid-cols-2 gap-3 text-sm">
-                    <div className="bg-brand-primary/5 rounded-panel p-3">
-                      <p className="text-xs text-brand-primary/70">Total Savings</p>
-                      <p className="font-serif font-normal text-lg text-brand-primary">
+                    <div className="bg-brand-surface rounded-panel p-3">
+                      <p className="text-xs text-brand-muted">Total Savings</p>
+                      <p className="font-serif font-semibold text-lg text-brand-ink">
                         ₹{Math.round(card.total_savings_yearly).toLocaleString()}
                       </p>
                     </div>
-                    <div className="bg-brand-primary/5 rounded-panel p-3">
-                      <p className="text-xs text-brand-primary/70">Milestones</p>
-                      <p className="font-serif font-normal text-lg text-brand-primary">
+                    <div className="bg-brand-surface rounded-panel p-3">
+                      <p className="text-xs text-brand-muted">Milestones</p>
+                      <p className="font-serif font-semibold text-lg text-brand-ink">
                         ₹{Math.round(card.total_extra_benefits).toLocaleString()}
                       </p>
                     </div>
-                    <div className="bg-brand-primary/5 rounded-panel p-3">
-                      <p className="text-xs text-brand-primary/70">Lounge Value</p>
-                      <p className="font-serif font-normal text-lg text-brand-primary">
+                    <div className="bg-brand-surface rounded-panel p-3">
+                      <p className="text-xs text-brand-muted">Lounge Value</p>
+                      <p className="font-serif font-semibold text-lg text-brand-ink">
                         {card.airport_lounge_value > 0
                           ? `₹${Math.round(card.airport_lounge_value).toLocaleString()}`
                           : '—'}
                       </p>
                     </div>
-                    <div className="bg-brand-primary/5 rounded-panel p-3 relative group cursor-default">
-                      <p className="text-xs text-brand-primary/70">Joining Fee</p>
-                      <p className="font-serif font-normal text-lg text-brand-ink">
+                    <div className="bg-brand-surface rounded-panel p-3 relative group cursor-default">
+                      <p className="text-xs text-brand-muted">Joining Fee</p>
+                      <p className="font-serif font-semibold text-lg text-brand-ink">
                         {feeCalc(card.joining_fee_text).display}
                       </p>
                       {feeCalc(card.joining_fee_text).tooltip && (
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-primary/15 text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
+                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-line text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
                           {feeCalc(card.joining_fee_text).tooltip}
                         </div>
                       )}
@@ -1067,9 +1067,9 @@ const CardGenius = () => {
                 )}
 
                 {activeTab === 'detailed' && (
-                  <div className="rounded-panel border border-brand-primary/10 p-3 space-y-2 bg-brand-primary/5">
+                  <div className="rounded-panel border border-brand-line p-3 space-y-2 bg-brand-surface">
                     {hasDetailed ? detailedItems : (
-                      <p className="text-sm text-brand-primary/70">No category savings captured for your inputs.</p>
+                      <p className="text-sm text-brand-muted">No category savings captured for your inputs.</p>
                     )}
                   </div>
                 )}
@@ -1116,7 +1116,7 @@ const CardGenius = () => {
         <div className="block w-full overflow-x-auto">
           <div className="mx-auto w-full max-w-full">
             <TooltipProvider>
-              <div className="relative bg-white rounded-card border border-brand-primary/15 overflow-hidden">
+              <div className="relative bg-white rounded-card border border-brand-line overflow-hidden">
                 {/* Scroll hint indicator */}
                 <div className="h-1 bg-white"></div>
 
@@ -1132,10 +1132,10 @@ const CardGenius = () => {
 
                 <div ref={scrollContainerRef} className="overflow-x-auto pb-3 scroll-smooth" onScroll={checkScrollButtons}>
                   <table className="w-full table-auto">
-                    <thead className="bg-brand-primary/5">
+                    <thead className="bg-brand-surface">
                       <tr>
-                        <th className="text-center p-3 font-semibold text-xs uppercase tracking-wide text-brand-primary/70 w-10">#</th>
-                        <th className="text-left p-3 font-semibold text-xs uppercase tracking-wide text-brand-primary/70 sticky left-0 bg-white z-20 min-w-[260px]">Credit Cards</th>
+                        <th className="text-center p-3 font-semibold text-xs uppercase tracking-wide text-brand-muted w-10">#</th>
+                        <th className="text-left p-3 font-semibold text-xs uppercase tracking-wide text-brand-muted sticky left-0 bg-white z-20 min-w-[260px]">Credit Cards</th>
 
                         {/* Quick Insights Tab - Show summary columns */}
                         {activeTab === 'quick' && <>
@@ -1144,7 +1144,7 @@ const CardGenius = () => {
                               Total Savings
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Total savings earned across all spending categories combined</p>
@@ -1152,7 +1152,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-primary/70 w-6 sm:w-8">
+                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-muted w-6 sm:w-8">
                             <span className="text-2xl">+</span>
                           </th>
                           <th className="text-center p-3 font-semibold text-xs sm:text-sm text-brand-ink min-w-[120px] sm:min-w-[140px]">
@@ -1160,7 +1160,7 @@ const CardGenius = () => {
                               Milestones
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Additional benefits like vouchers, reward points, or perks earned by achieving spending milestones</p>
@@ -1168,7 +1168,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-primary/70 w-6 sm:w-8">
+                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-muted w-6 sm:w-8">
                             <span className="text-2xl">+</span>
                           </th>
                           <th className="text-center p-3 font-semibold text-xs sm:text-sm text-brand-ink min-w-[120px] sm:min-w-[140px]">
@@ -1176,7 +1176,7 @@ const CardGenius = () => {
                               Airport Lounges
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Estimated value of domestic and international lounge access (₹750 per domestic, ₹1250 per international)</p>
@@ -1184,7 +1184,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-primary/70 w-6 sm:w-8">
+                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-muted w-6 sm:w-8">
                             <span className="text-2xl">-</span>
                           </th>
                           <th className="text-center p-3 font-semibold text-xs sm:text-sm text-brand-ink min-w-[110px] sm:min-w-[120px]">
@@ -1192,7 +1192,7 @@ const CardGenius = () => {
                               Joining Fee
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Annual or one-time fees charged by the bank for this credit card</p>
@@ -1200,7 +1200,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-primary/70 w-6 sm:w-8">
+                          <th className="text-center p-2 font-semibold text-xs sm:text-sm text-brand-muted w-6 sm:w-8">
                             <span className="text-2xl">=</span>
                           </th>
                           <th className="text-center p-3 font-semibold text-xs sm:text-sm text-brand-ink min-w-[130px] sm:w-36">
@@ -1208,7 +1208,7 @@ const CardGenius = () => {
                               Net Savings
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Your actual profit calculated as: Total Savings + Milestones + Airport Lounges - Joining Fees</p>
@@ -1302,7 +1302,7 @@ const CardGenius = () => {
                                   {info.name}
                                   <Tooltip>
                                     <TooltipTrigger asChild>
-                                      <Info className="w-3.5 h-3.5 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                      <Info className="w-3.5 h-3.5 text-brand-muted cursor-help" strokeWidth={1.5} />
                                     </TooltipTrigger>
                                     <TooltipContent className="max-w-xs">
                                       <p>{info.tooltip}</p>
@@ -1310,7 +1310,7 @@ const CardGenius = () => {
                                   </Tooltip>
                                 </div>
                               </th>
-                              {idx < spendingCategories.length - 1 && <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                              {idx < spendingCategories.length - 1 && <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                                 <span className="text-2xl">+</span>
                               </th>}
                             </React.Fragment>;
@@ -1319,7 +1319,7 @@ const CardGenius = () => {
                           {/* Add Domestic and Intl Lounge columns if user entered lounge usage */}
                           {(domesticLoungeValue > 0 || internationalLoungeValue > 0) && <>
                             {domesticLoungeValue > 0 && <>
-                              <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                              <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                                 <span className="text-2xl">+</span>
                               </th>
                               <th className="text-center p-4 font-semibold text-sm text-brand-ink w-32">
@@ -1327,7 +1327,7 @@ const CardGenius = () => {
                                   Domestic Lounge
                                   <Tooltip>
                                     <TooltipTrigger asChild>
-                                      <Info className="w-3.5 h-3.5 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                      <Info className="w-3.5 h-3.5 text-brand-muted cursor-help" strokeWidth={1.5} />
                                     </TooltipTrigger>
                                     <TooltipContent className="max-w-xs">
                                       <p>Value from domestic airport lounge access (₹750 per visit)</p>
@@ -1337,7 +1337,7 @@ const CardGenius = () => {
                               </th>
                             </>}
                             {internationalLoungeValue > 0 && <>
-                              <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                              <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                                 <span className="text-2xl">+</span>
                               </th>
                               <th className="text-center p-4 font-semibold text-sm text-brand-ink w-32">
@@ -1345,7 +1345,7 @@ const CardGenius = () => {
                                   Intl Lounge
                                   <Tooltip>
                                     <TooltipTrigger asChild>
-                                      <Info className="w-3.5 h-3.5 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                      <Info className="w-3.5 h-3.5 text-brand-muted cursor-help" strokeWidth={1.5} />
                                     </TooltipTrigger>
                                     <TooltipContent className="max-w-xs">
                                       <p>Value from international airport lounge access (₹1250 per visit)</p>
@@ -1356,7 +1356,7 @@ const CardGenius = () => {
                             </>}
                           </>}
 
-                          <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                          <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                             <span className="text-2xl">=</span>
                           </th>
                           <th className="text-center p-4 font-semibold text-sm text-brand-ink w-36">
@@ -1364,7 +1364,7 @@ const CardGenius = () => {
                               Total Savings
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Total savings earned across all spending categories combined</p>
@@ -1372,7 +1372,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                          <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                             <span className="text-2xl">+</span>
                           </th>
                           <th className="text-center p-4 font-semibold text-sm text-brand-ink w-40">
@@ -1380,7 +1380,7 @@ const CardGenius = () => {
                               Milestones
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Additional benefits like vouchers, reward points, or perks earned by achieving spending milestones</p>
@@ -1388,7 +1388,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                          <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                             <span className="text-2xl">+</span>
                           </th>
                           <th className="text-center p-4 font-semibold text-sm text-brand-ink min-w-[140px]">
@@ -1396,7 +1396,7 @@ const CardGenius = () => {
                               Airport Lounges
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Estimated value of domestic and international lounge access (₹750 per domestic, ₹1250 per international)</p>
@@ -1404,7 +1404,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                          <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                             <span className="text-2xl">-</span>
                           </th>
                           <th className="text-center p-4 font-semibold text-sm text-brand-ink w-36">
@@ -1412,7 +1412,7 @@ const CardGenius = () => {
                               Joining Fee
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Annual or one-time fees charged by the bank for this credit card</p>
@@ -1420,7 +1420,7 @@ const CardGenius = () => {
                               </Tooltip>
                             </div>
                           </th>
-                          <th className="text-center p-4 font-semibold text-sm text-brand-primary/70 w-12">
+                          <th className="text-center p-4 font-semibold text-sm text-brand-muted w-12">
                             <span className="text-2xl">=</span>
                           </th>
                           <th className="text-center p-4 font-semibold text-sm text-brand-ink w-36">
@@ -1428,7 +1428,7 @@ const CardGenius = () => {
                               Net Savings
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <Info className="w-4 h-4 text-brand-primary/70 cursor-help" strokeWidth={1.5} />
+                                  <Info className="w-4 h-4 text-brand-muted cursor-help" strokeWidth={1.5} />
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
                                   <p>Your actual profit calculated as: Total Savings + Milestones + Airport Lounges - Joining Fees</p>
@@ -1441,15 +1441,15 @@ const CardGenius = () => {
                     </thead>
                     <tbody>
                       {sortedResults.map((card, index) => {
-                        return <tr key={index} className={`border-t border-brand-primary/10 hover:bg-brand-primary/5 transition-colors cursor-pointer ${index === 0 ? 'bg-brand-primary/5' : 'bg-white'}`} onClick={() => handleCardSelect(card, index + 1)}>
-                          <td className="p-3 text-center font-serif text-base text-brand-primary/70 w-10">{index + 1}</td>
-                          <td className="p-3 sticky left-0 bg-white z-20 min-w-[260px] border-r border-brand-primary/10">
+                        return <tr key={index} className={`border-t border-brand-line hover:bg-brand-surface transition-colors cursor-pointer ${index === 0 ? 'bg-brand-surface' : 'bg-white'}`} onClick={() => handleCardSelect(card, index + 1)}>
+                          <td className="p-3 text-center font-serif text-base text-brand-muted w-10">{index + 1}</td>
+                          <td className="p-3 sticky left-0 bg-white z-20 min-w-[260px] border-r border-brand-line">
                             <div className="flex items-center gap-4">
-                              <img src={card.card_bg_image} alt={card.card_name} className="w-16 h-12 object-contain flex-shrink-0 rounded-md border border-brand-primary/10" onError={e => {
+                              <img src={card.card_bg_image} alt={card.card_name} className="w-16 h-12 object-contain flex-shrink-0 rounded-md border border-brand-line" onError={e => {
                                 e.currentTarget.src = "/placeholder.svg";
                               }} />
                               <div className="min-w-0">
-                                <p className="font-serif font-normal text-brand-ink text-base leading-tight break-words flex flex-wrap items-center gap-1.5">
+                                <p className="font-serif font-semibold text-brand-ink text-base leading-tight break-words flex flex-wrap items-center gap-1.5">
                                   {card.card_name}
                                   {getCardStatus(card) && (
                                     <span className="sm-chip font-sans">
@@ -1457,22 +1457,22 @@ const CardGenius = () => {
                                     </span>
                                   )}
                                 </p>
-                                <p className="text-[11px] text-brand-primary/70">Net Savings ₹{Math.round(card.net_savings).toLocaleString()}</p>
+                                <p className="text-[11px] text-brand-muted">Net Savings ₹{Math.round(card.net_savings).toLocaleString()}</p>
                               </div>
                             </div>
                           </td>
 
                           {/* Quick Insights Tab - Show summary data */}
                           {activeTab === 'quick' && <>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               ₹{card.total_savings_yearly.toLocaleString()}
                             </td>
                             <td className="p-4"></td>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               ₹{card.total_extra_benefits.toLocaleString()}
                             </td>
                             <td className="p-4"></td>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               {card.airport_lounge_value && card.airport_lounge_value > 0
                                 ? `₹${card.airport_lounge_value.toLocaleString()}`
                                 : '—'}
@@ -1481,14 +1481,14 @@ const CardGenius = () => {
                             <td className="p-4 text-center font-semibold text-brand-ink relative group cursor-default">
                               {feeCalc(card.joining_fee_text).display}
                               {feeCalc(card.joining_fee_text).tooltip && (
-                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-primary/15 text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
+                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-line text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
                                   {feeCalc(card.joining_fee_text).tooltip}
                                 </div>
                               )}
                             </td>
                             <td className="p-4"></td>
                             <td className="p-4 text-center">
-                              <span className="font-serif font-normal text-xl text-brand-primary">
+                              <span className="font-serif font-semibold text-xl text-brand-ink">
                                 ₹{card.net_savings.toLocaleString()}
                               </span>
                             </td>
@@ -1500,7 +1500,7 @@ const CardGenius = () => {
                               const breakdown = card.spending_breakdown[category];
                               const yearlySavings = breakdown?.savings ? breakdown.savings * 12 : 0;
                               return <React.Fragment key={category}>
-                                <td className="p-4 text-center font-semibold text-brand-primary">
+                                <td className="p-4 text-center font-semibold text-brand-ink">
                                   ₹{yearlySavings.toLocaleString()}
                                 </td>
                                 {idx < spendingCategories.length - 1 && <td className="p-4"></td>}
@@ -1511,28 +1511,28 @@ const CardGenius = () => {
                             {(domesticLoungeValue > 0 || internationalLoungeValue > 0) && <>
                               {domesticLoungeValue > 0 && <>
                                 <td className="p-4"></td>
-                                <td className="p-4 text-center font-semibold text-brand-primary">
+                                <td className="p-4 text-center font-semibold text-brand-ink">
                                   ₹{(card.domestic_lounge_value || 0).toLocaleString()}
                                 </td>
                               </>}
                               {internationalLoungeValue > 0 && <>
                                 <td className="p-4"></td>
-                                <td className="p-4 text-center font-semibold text-brand-primary">
+                                <td className="p-4 text-center font-semibold text-brand-ink">
                                   ₹{(card.international_lounge_value || 0).toLocaleString()}
                                 </td>
                               </>}
                             </>}
 
                             <td className="p-4"></td>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               ₹{card.total_savings_yearly.toLocaleString()}
                             </td>
                             <td className="p-4"></td>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               ₹{card.total_extra_benefits.toLocaleString()}
                             </td>
                             <td className="p-4"></td>
-                            <td className="p-4 text-center font-semibold text-brand-primary">
+                            <td className="p-4 text-center font-semibold text-brand-ink">
                               {card.airport_lounge_value && card.airport_lounge_value > 0
                                 ? `₹${card.airport_lounge_value.toLocaleString()}`
                                 : '—'}
@@ -1541,14 +1541,14 @@ const CardGenius = () => {
                             <td className="p-4 text-center font-semibold text-brand-ink relative group cursor-default">
                               {feeCalc(card.joining_fee_text).display}
                               {feeCalc(card.joining_fee_text).tooltip && (
-                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-primary/15 text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
+                                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 hidden group-hover:block z-50 bg-white border border-brand-line text-brand-text text-xs rounded px-2 py-1 whitespace-nowrap pointer-events-none">
                                   {feeCalc(card.joining_fee_text).tooltip}
                                 </div>
                               )}
                             </td>
                             <td className="p-4"></td>
                             <td className="p-4 text-center">
-                              <span className="font-serif font-normal text-xl text-brand-primary">
+                              <span className="font-serif font-semibold text-xl text-brand-ink">
                                 ₹{card.net_savings.toLocaleString()}
                               </span>
                             </td>
@@ -1560,7 +1560,7 @@ const CardGenius = () => {
                 </div>
               </div>
             </TooltipProvider>
-            <p className="text-xs text-brand-primary/70 text-center mt-2 lg:hidden">Swipe horizontally to view all columns</p>
+            <p className="text-xs text-brand-muted text-center mt-2 lg:hidden">Swipe horizontally to view all columns</p>
           </div>
         </div>
 
@@ -1589,46 +1589,46 @@ const CardGenius = () => {
         <DialogContent className="sm:max-w-lg w-[92vw] sm:w-auto max-h-[90vh] overflow-y-auto rounded-card p-6 sm:p-8">
 
           <div className="flex flex-col items-center text-center space-y-4 pt-10">
-            {/* <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-brand-primary/5 flex items-center justify-center mb-2">
+            {/* <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-brand-surface flex items-center justify-center mb-2">
               <img src={logo} alt="Card Genius 360" className="w-16 h-16 sm:w-24 sm:h-24 object-contain" />
             </div> */}
 
             <DialogHeader className="space-y-3">
-              <DialogTitle className="font-serif font-normal text-3xl text-brand-ink">
+              <DialogTitle className="font-serif font-semibold text-3xl text-brand-ink">
                 Welcome to Super Card Genius
               </DialogTitle>
               <DialogDescription className="text-sm sm:text-base text-brand-text leading-relaxed">
-                We help you find the <span className="font-semibold text-brand-primary">best credit card</span> tailored to your unique spending habits.
+                We help you find the <span className="font-semibold text-brand-ink">best credit card</span> tailored to your unique spending habits.
               </DialogDescription>
             </DialogHeader>
 
-            <div className="w-full bg-brand-primary/5 border border-brand-primary/10 rounded-panel p-6 space-y-3 text-left">
+            <div className="w-full bg-brand-surface border border-brand-line rounded-panel p-6 space-y-3 text-left">
               <div className="flex items-start gap-3">
                 <div className="sm-icon-chip bg-white flex-shrink-0 mt-0.5">
-                  <Sparkles className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+                  <Sparkles className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="font-serif font-normal text-lg text-brand-ink">Personalized Recommendations</h4>
+                  <h4 className="font-serif font-semibold text-lg text-brand-ink">Personalized Recommendations</h4>
                   <p className="text-sm text-brand-text">Answer a few quick questions about your spending</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <div className="sm-icon-chip bg-white flex-shrink-0 mt-0.5">
-                  <Check className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+                  <Check className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="font-serif font-normal text-lg text-brand-ink">Smart Analysis</h4>
+                  <h4 className="font-serif font-semibold text-lg text-brand-ink">Smart Analysis</h4>
                   <p className="text-sm text-brand-text">Get cards ranked by maximum savings and benefits</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
                 <div className="sm-icon-chip bg-white flex-shrink-0 mt-0.5">
-                  <TrendingUp className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+                  <TrendingUp className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
                 </div>
                 <div>
-                  <h4 className="font-serif font-normal text-lg text-brand-ink">Maximize Your Savings</h4>
+                  <h4 className="font-serif font-semibold text-lg text-brand-ink">Maximize Your Savings</h4>
                   <p className="text-sm text-brand-text">Discover how much you can save annually</p>
                 </div>
               </div>
@@ -1644,15 +1644,15 @@ const CardGenius = () => {
 
       {/* Loading State */}
       {isCalculating && <div className="fixed inset-0 bg-brand-ink/50 backdrop-blur-sm z-50 flex items-center justify-center">
-        <div className="bg-white rounded-card border border-brand-primary/15 p-8 max-w-md mx-4 text-center">
+        <div className="bg-white rounded-card border border-brand-line p-8 max-w-md mx-4 text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-brand-primary mx-auto mb-4"></div>
-          <h3 className="font-serif font-normal text-2xl text-brand-ink mb-2">
+          <h3 className="font-serif font-semibold text-2xl text-brand-ink mb-2">
             Finding Your Perfect Cards...
           </h3>
           <p className="text-brand-text mb-4">
             This will just take a moment
           </p>
-          <div className="bg-brand-primary/5 p-4 rounded-panel">
+          <div className="bg-brand-surface p-4 rounded-panel">
             <p className="text-sm text-brand-text italic">
               💡 {funFacts[currentFactIndex]}
             </p>
@@ -1665,7 +1665,7 @@ const CardGenius = () => {
         <div className="max-w-2xl mx-auto">
           {/* Welcome Message */}
           {currentStep === 0 && <div className="mb-8 text-center animate-fade-in px-4">
-            <h1 className="font-serif font-normal text-brand-ink text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] mb-4">
+            <h1 className="font-serif font-semibold text-brand-ink text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em] mb-4">
               Let's Find Your Perfect Card
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-brand-text">
@@ -1674,19 +1674,19 @@ const CardGenius = () => {
           </div>}
 
           {/* Step Indicator */}
-          <div className="mb-4 rounded-panel border border-brand-primary/15 bg-white p-4 flex items-center justify-between flex-wrap gap-3">
+          <div className="mb-4 rounded-panel border border-brand-line bg-white p-4 flex items-center justify-between flex-wrap gap-3">
             <div>
               <p className="sm-eyebrow flex items-center gap-1">
-                <span className="w-6 h-6 rounded-full bg-brand-primary/5 flex items-center justify-center text-brand-primary text-sm font-semibold">
+                <span className="w-6 h-6 rounded-full bg-brand-surface flex items-center justify-center text-brand-accent text-sm font-semibold">
                   {currentStep + 1}
                 </span>
                 of {questions.length}
               </p>
-              <p className="text-sm text-brand-primary/70">Swipe the slider or tap amount to answer</p>
+              <p className="text-sm text-brand-muted">Swipe the slider or tap amount to answer</p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-brand-primary/70">Progress</p>
-              <p className="font-serif font-normal text-2xl text-brand-ink">{Math.round(progress)}%</p>
+              <p className="text-xs text-brand-muted">Progress</p>
+              <p className="font-serif font-semibold text-2xl text-brand-ink">{Math.round(progress)}%</p>
             </div>
           </div>
 
@@ -1755,7 +1755,7 @@ const CardGenius = () => {
           <div className="text-center mt-6">
             <button
               onClick={handleNext}
-              className="text-brand-primary/70 hover:text-brand-primary font-medium transition-colors cg-skip-question-link"
+              className="text-brand-muted hover:text-brand-primary font-medium transition-colors cg-skip-question-link"
               aria-label="Skip this question"
             >
               Skip this question →

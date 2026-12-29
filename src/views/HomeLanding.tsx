@@ -1,5 +1,6 @@
 "use client";
-import { Search, Star, CreditCard, Users, TrendingUp } from "lucide-react";
+import { brandConfig } from "@/config/brand.config";
+import { Search } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Navigation from "@/components/Navigation";
@@ -121,14 +122,6 @@ function curateCards(raw: any[], aliases: string[]): CardItem[] {
   return result.slice(0, 9);
 }
 
-// ── Stats ────────────────────────────────────────────────────────────────────
-const STATS = [
-  { value: "130+",  label: "Cards Listed",   icon: CreditCard },
-  { value: "50K+",  label: "Users Helped",   icon: Users },
-  { value: "₹12K",  label: "Avg. Savings/yr",icon: TrendingUp },
-  { value: "4.9★",  label: "User Rating",    icon: Star },
-];
-
 // ── Card component ───────────────────────────────────────────────────────────
 function CardTile({ card }: { card: CardItem }) {
   const networkList = card.networks
@@ -169,7 +162,7 @@ function CardTile({ card }: { card: CardItem }) {
           </div>
         )}
 
-        <h3 className="font-serif font-normal text-xl text-brand-ink leading-snug line-clamp-2 mb-4">{card.name}</h3>
+        <h3 className="font-serif font-semibold text-xl text-brand-ink leading-snug line-clamp-2 mb-4">{card.name}</h3>
 
         {/* Button */}
         <div className="mt-auto">
@@ -190,14 +183,14 @@ function CardTile({ card }: { card: CardItem }) {
 function SkeletonCard() {
   return (
     <div className="sm-card overflow-hidden animate-pulse">
-      <div className="h-44 bg-brand-primary/5" />
+      <div className="h-44 bg-brand-surface" />
       <div className="px-4 pt-3 pb-4 space-y-2">
-        <div className="h-3 bg-brand-primary/5 rounded-full w-1/4" />
-        <div className="h-4 bg-brand-primary/5 rounded w-3/4" />
-        <div className="h-12 bg-brand-primary/5 rounded-panel mt-2" />
+        <div className="h-3 bg-brand-surface rounded-full w-1/4" />
+        <div className="h-4 bg-brand-surface rounded w-3/4" />
+        <div className="h-12 bg-brand-surface rounded-panel mt-2" />
         <div className="flex gap-2 mt-2">
-          <div className="h-9 bg-brand-primary/5 rounded-full flex-1" />
-          <div className="h-9 bg-brand-primary/5 rounded-full flex-1" />
+          <div className="h-9 bg-brand-surface rounded-full flex-1" />
+          <div className="h-9 bg-brand-surface rounded-full flex-1" />
         </div>
       </div>
     </div>
@@ -254,14 +247,14 @@ const CURATED_ALIASES: Record<TabKey, string[]> = {
 
 // ── Tab config with fetch params ─────────────────────────────────────────────
 const TAB_CONFIG: Record<TabKey, { label: string; slug: string; free_cards: string; sort_by: string }> = {
-  picks:    { label: "Steady Money's Picks", slug: "",                          free_cards: "",     sort_by: "priority" },
+  picks:    { label: `${brandConfig.name}'s Picks`, slug: "",                          free_cards: "",     sort_by: "priority" },
   best:     { label: "Best Cards",         slug: "best-travel-credit-card",   free_cards: "",     sort_by: "priority" },
   beginner: { label: "Beginner Cards",     slug: "",                          free_cards: "true", sort_by: "priority" },
   cashback: { label: "Best Cashback",      slug: "best-shopping-credit-card", free_cards: "",     sort_by: "priority" },
 };
 
 // ── Tabbed picks section ─────────────────────────────────────────────────────
-function ShubhamPicks() {
+function PartnerPicks() {
   const [activeTab, setActiveTab] = useState<TabKey>("picks");
   const [cards, setCards] = useState<CardItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -320,10 +313,10 @@ function ShubhamPicks() {
         {/* Section header */}
         <div className="mb-10 text-center">
           <p className="sm-eyebrow mb-3">
-            Curated by Steady Money
+            Curated by {brandConfig.name}
           </p>
-          <h2 className="font-serif font-normal text-3xl md:text-4xl text-brand-ink">
-            Explore Steady Money's Picks
+          <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
+            Explore {brandConfig.name}'s Picks
           </h2>
         </div>
 
@@ -335,8 +328,8 @@ function ShubhamPicks() {
               onClick={() => handleTabClick(key)}
               className={`flex-shrink-0 px-5 py-2.5 rounded-full border text-sm font-medium transition-colors whitespace-nowrap ${
                 activeTab === key
-                  ? "bg-brand-primary/15 border-brand-primary/30 text-brand-primary"
-                  : "bg-white border-brand-primary/15 text-brand-text hover:bg-brand-primary/5 hover:text-brand-primary"
+                  ? "bg-brand-primary border-brand-primary text-white"
+                  : "bg-white border-brand-line text-brand-text hover:bg-brand-surface hover:text-brand-primary"
               }`}
             >
               {TAB_CONFIG[key].label}
@@ -375,7 +368,7 @@ function ShubhamPicks() {
 
         {/* Empty state */}
         {!loading && !error && cards.length === 0 && (
-          <div className="text-center py-16 text-brand-primary/70 text-sm">
+          <div className="text-center py-16 text-brand-muted text-sm">
             No cards found for this category.
           </div>
         )}
@@ -410,7 +403,7 @@ const HomeLanding = () => {
               India's Trusted Card Advisor
             </p>
 
-            <h1 className="font-serif font-normal text-4xl leading-[45px] md:text-5xl md:leading-tight lg:text-[56px] tracking-[-0.025em] text-brand-ink mb-6">
+            <h1 className="font-serif font-semibold text-4xl leading-[45px] md:text-5xl md:leading-tight lg:text-[56px] tracking-[-0.025em] text-brand-ink mb-6">
               Build Wealth Through{" "}
               <em className="sm-accent">Smarter</em> Credit Cards
             </h1>
@@ -426,21 +419,21 @@ const HomeLanding = () => {
                 document.getElementById('picks-section')?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              ↓ Explore Steady Money's Picks Below
+              ↓ Explore {brandConfig.name}'s Picks Below
             </p>
 
             {/* Search bar */}
             <div className="w-full max-w-lg">
-              <div className="flex items-center gap-2 bg-white rounded-full p-1.5 border border-brand-primary/20 focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-colors">
+              <div className="flex items-center gap-2 bg-white rounded-full p-1.5 border border-brand-line-strong focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-colors">
                 <div className="relative flex-1">
-                  <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-primary" />
+                  <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-accent" />
                   <input
                     value={query}
                     onChange={(e) => { setQuery(e.target.value); trackSearchQueryTyped(e.target.value); }}
                     onFocus={() => trackHeroSearchBarFocused()}
                     onKeyDown={handleKeyDown}
                     placeholder="Search by card name or bank…"
-                    className="w-full pl-11 pr-2 h-11 text-sm text-brand-ink bg-transparent outline-none placeholder:text-brand-primary/50"
+                    className="w-full pl-11 pr-2 h-11 text-sm text-brand-ink bg-transparent outline-none placeholder:text-brand-muted"
                   />
                 </div>
                 <button
@@ -464,22 +457,8 @@ const HomeLanding = () => {
           </div>
         </section>
 
-        {/* ── Stat Strip ── */}
-        <section className="bg-white border-t border-brand-primary/10">
-          <div className="container max-w-4xl mx-auto py-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x md:divide-brand-primary/10">
-              {STATS.map((s) => (
-                <div key={s.label} className="flex flex-col items-center text-center py-1">
-                  <span className="font-serif font-normal text-3xl leading-9 text-brand-ink">{s.value}</span>
-                  <span className="sm-caption mt-2">{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Shubham's Picks (tabbed) ── */}
-        <ShubhamPicks />
+        {/* ── Partner picks (tabbed) ── */}
+        <PartnerPicks />
 
         {/* ── Tools ── */}
         <AdvisorToolsGrid />

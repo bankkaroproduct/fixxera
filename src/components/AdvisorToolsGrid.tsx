@@ -1,4 +1,5 @@
 "use client";
+import { brandConfig } from "@/config/brand.config";
 import { ArrowRight, Sparkles, Swords, LayoutGrid } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "@/components/Link";
@@ -61,9 +62,9 @@ const AdvisorToolsGrid = () => {
       <div className="container">
         <div className="text-center mb-12">
           <p className="sm-eyebrow mb-3">
-            Steady Money Toolkit
+            {brandConfig.name} Toolkit
           </p>
-          <h2 className="font-serif font-normal text-3xl md:text-4xl text-brand-ink">
+          <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
             Powerful Financial Tools
           </h2>
           <p className="mt-4 text-base text-brand-text max-w-[672px] mx-auto">
@@ -84,7 +85,7 @@ const AdvisorToolsGrid = () => {
                 <tool.icon className="h-5 w-5" strokeWidth={1.5} />
               </div>
 
-              <h3 className="font-serif font-normal text-2xl text-brand-ink mb-2">
+              <h3 className="font-serif font-semibold text-2xl text-brand-ink mb-2">
                 {tool.title}
               </h3>
 

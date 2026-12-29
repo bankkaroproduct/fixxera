@@ -9,6 +9,7 @@ import confetti from 'canvas-confetti';
 import { openRedirectInterstitial } from '@/utils/redirectHandler';
 import { useRouter } from 'next/navigation';
 import { Link } from "@/components/Link";
+import { themeHex } from '@/lib/themeColors';
 
 interface EligibilityResultDialogProps {
   open: boolean;
@@ -51,6 +52,7 @@ export default function EligibilityResultDialog({
     if (open && isEligible) {
       // Trigger confetti for eligible result
       const duration = 2000;
+      const confettiColors = ['--pp-primary', '--pp-ink'].map(themeHex).filter(Boolean);
       const end = Date.now() + duration;
 
       const frame = () => {
@@ -59,14 +61,14 @@ export default function EligibilityResultDialog({
           angle: 60,
           spread: 55,
           origin: { x: 0 },
-          colors: ['#135343', '#047857', '#1D1333']
+          colors: confettiColors
         });
         confetti({
           particleCount: 2,
           angle: 120,
           spread: 55,
           origin: { x: 1 },
-          colors: ['#135343', '#047857', '#1D1333']
+          colors: confettiColors
         });
 
         if (Date.now() < end) {
@@ -164,10 +166,10 @@ export default function EligibilityResultDialog({
         <DialogContent className="sm:max-w-[500px] sm:rounded-card">
           <DialogHeader>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 rounded-full bg-brand-success/5 flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-6 h-6 text-brand-success" strokeWidth={1.5} />
+              <div className="w-12 h-12 rounded-full bg-brand-surface flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-6 h-6 text-brand-accent" strokeWidth={1.5} />
               </div>
-              <DialogTitle className="font-serif font-normal tracking-normal leading-snug text-2xl text-brand-ink">
+              <DialogTitle className="font-serif font-semibold tracking-normal leading-snug text-2xl text-brand-ink">
                 You're eligible! 🎉
               </DialogTitle>
             </div>
@@ -177,23 +179,23 @@ export default function EligibilityResultDialog({
           </DialogHeader>
 
           <div className="space-y-4 my-4">
-            <div className="bg-white border border-brand-primary/15 rounded-panel p-4">
-              <h3 className="font-serif font-normal text-lg text-brand-ink mb-3">Matched Criteria</h3>
+            <div className="bg-white border border-brand-line rounded-panel p-4">
+              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">Matched Criteria</h3>
               <div className="space-y-2">
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-brand-success mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                  <CheckCircle className="w-4 h-4 text-brand-accent mt-0.5 flex-shrink-0" strokeWidth={1.5} />
                   <p className="text-sm text-brand-text">
                     <span className="font-medium text-brand-ink">Location:</span> Your pincode is supported
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-brand-success mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                  <CheckCircle className="w-4 h-4 text-brand-accent mt-0.5 flex-shrink-0" strokeWidth={1.5} />
                   <p className="text-sm text-brand-text">
                     <span className="font-medium text-brand-ink">Income:</span> Meets minimum requirement
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <CheckCircle className="w-4 h-4 text-brand-success mt-0.5 flex-shrink-0" strokeWidth={1.5} />
+                  <CheckCircle className="w-4 h-4 text-brand-accent mt-0.5 flex-shrink-0" strokeWidth={1.5} />
                   <p className="text-sm text-brand-text">
                     <span className="font-medium text-brand-ink">Employment:</span> Eligible status
                   </p>
@@ -243,7 +245,7 @@ export default function EligibilityResultDialog({
               <div className="w-12 h-12 rounded-full bg-brand-warning/5 flex items-center justify-center flex-shrink-0">
                 <AlertCircle className="w-6 h-6 text-brand-warning" strokeWidth={1.5} />
               </div>
-              <DialogTitle className="font-serif font-normal tracking-normal leading-snug text-2xl text-brand-ink">
+              <DialogTitle className="font-serif font-semibold tracking-normal leading-snug text-2xl text-brand-ink">
                 Sorry — you're not eligible right now
               </DialogTitle>
             </div>
@@ -253,23 +255,23 @@ export default function EligibilityResultDialog({
           </DialogHeader>
 
           <div className="space-y-4 my-4">
-            <div className="bg-white border border-brand-primary/15 rounded-panel p-4">
-              <h3 className="font-serif font-normal text-lg text-brand-ink mb-3">What You Can Do</h3>
+            <div className="bg-white border border-brand-line rounded-panel p-4">
+              <h3 className="font-serif font-semibold text-lg text-brand-ink mb-3">What You Can Do</h3>
               <div className="space-y-2">
                 <div className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 flex-shrink-0" />
                   <p className="text-sm text-brand-text">
                     Check if your income meets the card's minimum requirement
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 flex-shrink-0" />
                   <p className="text-sm text-brand-text">
                     Verify your pincode is in the serviceable area
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 flex-shrink-0" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-brand-accent mt-2 flex-shrink-0" />
                   <p className="text-sm text-brand-text">
                     Explore other cards that match your profile
                   </p>

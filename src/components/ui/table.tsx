@@ -12,7 +12,7 @@ const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableE
 Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => <thead ref={ref} className={cn("bg-brand-primary/5 [&_tr]:border-b [&_tr]:border-brand-primary/10", className)} {...props} />,
+  ({ className, ...props }, ref) => <thead ref={ref} className={cn("bg-brand-surface [&_tr]:border-b [&_tr]:border-brand-line", className)} {...props} />,
 );
 TableHeader.displayName = "TableHeader";
 
@@ -34,7 +34,7 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTML
   ({ className, ...props }, ref) => (
     <tr
       ref={ref}
-      className={cn("border-b border-brand-primary/10 transition-colors data-[state=selected]:bg-brand-primary/5 hover:bg-brand-primary/5", className)}
+      className={cn("border-b border-brand-line transition-colors data-[state=selected]:bg-brand-surface hover:bg-brand-surface", className)}
       {...props}
     />
   ),
@@ -46,7 +46,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<
     <th
       ref={ref}
       className={cn(
-        "h-12 px-4 text-left align-middle text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-primary [&:has([role=checkbox])]:pr-0",
+        "h-12 px-4 text-left align-middle text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent [&:has([role=checkbox])]:pr-0",
         className,
       )}
       {...props}

@@ -199,15 +199,15 @@ export default function GeniusDialog({
   return <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent className="max-w-2xl max-h-[85vh] sm:max-h-[80vh] overflow-hidden flex flex-col p-0">
       {/* Header - Fixed */}
-      <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-brand-primary/10 bg-white">
+      <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-brand-line bg-white">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3 text-lg sm:text-xl md:text-2xl">
             <div className="sm-icon-chip flex-shrink-0">
-              <Sparkles className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+              <Sparkles className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
             </div>
             <div className="flex-1">
-              <div className="font-serif font-normal text-brand-ink">Calculate {categoryLabels[category]} Savings</div>
-              <p className="font-sans text-xs sm:text-sm text-brand-primary/70 font-normal mt-0.5">
+              <div className="font-serif font-semibold text-brand-ink">Calculate {categoryLabels[category]} Savings</div>
+              <p className="font-sans text-xs sm:text-sm text-brand-muted font-normal mt-0.5">
                 Get yearly savings for each card
               </p>
             </div>
@@ -226,7 +226,7 @@ export default function GeniusDialog({
             questions.map((question, index) => (
               <div key={question.key} className="space-y-2">
                 <label className="text-xs sm:text-sm font-medium text-brand-ink flex items-center gap-2">
-                  <span className="flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-primary/5 text-brand-primary text-xs font-semibold flex-shrink-0">
+                  <span className="flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-brand-surface text-brand-accent text-xs font-semibold flex-shrink-0">
                     {index + 1}
                   </span>
                   {question.label}
@@ -249,7 +249,7 @@ export default function GeniusDialog({
       </div>
 
       {/* Footer - Fixed */}
-      <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-brand-primary/10 bg-white">
+      <div className="px-4 sm:px-6 py-3 sm:py-4 border-t border-brand-line bg-white">
         <div className="flex gap-2 sm:gap-3">
           <Button
             variant="outline"

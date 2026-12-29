@@ -287,16 +287,16 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
         const commentValue = getNestedValue(card, commentKey);
         // Only show "Not Available" if both value and comment are empty
         if ((!value || value === 'N/A' || value === '') && (!commentValue || commentValue === 'N/A' || commentValue === '')) {
-          return <span className="text-brand-primary/70 italic">Not Available</span>;
+          return <span className="text-brand-muted italic">Not Available</span>;
         }
       }
     } else {
       // For non-fee-structure fields, use original logic
-      if (!value || value === 'N/A' || value === '') return <span className="text-brand-primary/70 italic">Not Available</span>;
+      if (!value || value === 'N/A' || value === '') return <span className="text-brand-muted italic">Not Available</span>;
     }
     
-    if (row.type === 'rating') return <div className="flex items-center gap-1"><Star className="w-4 h-4 text-brand-primary fill-brand-primary" strokeWidth={1.5} /><span className="font-semibold text-brand-ink">{value}</span></div>;
-    if (row.type === 'usps') return <div className="space-y-2">{(Array.isArray(value) ? value : []).sort((a: any, b: any) => a.priority - b.priority).map((usp: any, idx: number) => (<div key={idx} className="p-2 bg-brand-primary/5 rounded-[8px]"><div className="font-semibold text-sm mb-1 text-brand-ink">{usp.header}</div><div className="text-xs text-brand-text">{usp.description}</div></div>))}</div>;
+    if (row.type === 'rating') return <div className="flex items-center gap-1"><Star className="w-4 h-4 text-brand-accent fill-brand-accent" strokeWidth={1.5} /><span className="font-semibold text-brand-ink">{value}</span></div>;
+    if (row.type === 'usps') return <div className="space-y-2">{(Array.isArray(value) ? value : []).sort((a: any, b: any) => a.priority - b.priority).map((usp: any, idx: number) => (<div key={idx} className="p-2 bg-brand-surface rounded-[8px]"><div className="font-semibold text-sm mb-1 text-brand-ink">{usp.header}</div><div className="text-xs text-brand-text">{usp.description}</div></div>))}</div>;
     if (row.type === 'tags') return <div className="flex flex-wrap gap-2">{(Array.isArray(value) ? value : []).map((t: any) => <span key={t.id || t.name} className="sm-chip">{t.name}</span>)}</div>;
     if (row.type === 'list') return <ul className="list-disc list-inside space-y-1 text-sm text-brand-text">{value.split(',').map((item: string) => item.trim()).filter(Boolean).map((item: string, idx: number) => <li key={idx}>{item}</li>)}</ul>;
     if (row.type === 'link') return <a href={value} target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:underline flex items-center gap-1">View Catalogue <ExternalLink className="w-3 h-3" strokeWidth={1.5} /></a>;
@@ -312,8 +312,8 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
     <>
       <Dialog open={open} onOpenChange={onOpenChange} modal={false}>
         <DialogContent className="max-w-[98vw] sm:max-w-[95vw] h-[92vh] sm:h-[90vh] p-0 bg-white">
-          <DialogHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-brand-primary/10">
-            <DialogTitle className="font-serif font-normal text-brand-ink text-xl md:text-2xl">Compare Credit Cards</DialogTitle>
+          <DialogHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-3 sm:pb-4 border-b border-brand-line">
+            <DialogTitle className="font-serif font-semibold text-brand-ink text-xl md:text-2xl">Compare Credit Cards</DialogTitle>
           </DialogHeader>
           <ScrollArea className="h-full px-4 sm:px-6 pb-4 sm:pb-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8">
@@ -325,12 +325,12 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                         <img
                           src={card.image || '/placeholder.svg'}
                           alt={card.name}
-                          className="w-full h-40 object-contain rounded-panel bg-brand-primary/5"
+                          className="w-full h-40 object-contain rounded-panel bg-brand-surface"
                           onError={e => { e.currentTarget.src = '/placeholder.svg'; }}
                         />
                         <button
                           type="button"
-                          className="absolute top-2 right-2 z-10 flex items-center justify-center h-7 w-7 rounded-full bg-white text-brand-primary hover:bg-brand-error/5 hover:text-brand-error border border-brand-primary/30"
+                          className="absolute top-2 right-2 z-10 flex items-center justify-center h-7 w-7 rounded-full bg-white text-brand-primary hover:bg-brand-error/5 hover:text-brand-error border border-brand-primary"
                           onClick={(e) => { e.stopPropagation(); e.preventDefault(); removeCard(getCardKey(slots[index])); }}
                           aria-label={`Remove ${card.name} from comparison`}
                         >
@@ -338,8 +338,8 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                         </button>
                       </div>
                       <div>
-                        <h3 className="font-serif font-normal text-lg text-brand-ink line-clamp-2">{card.name}</h3>
-                        <p className="text-sm text-brand-primary/70">{card.banks?.name}</p>
+                        <h3 className="font-serif font-semibold text-lg text-brand-ink line-clamp-2">{card.name}</h3>
+                        <p className="text-sm text-brand-muted">{card.banks?.name}</p>
                       </div>
                       <Button
                         variant="outline"
@@ -356,22 +356,22 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      <div className="relative w-full h-32 sm:h-40 flex items-center justify-center bg-brand-primary/5 rounded-panel border border-dashed border-brand-primary/30">
-                        <Plus className="w-10 h-10 sm:w-12 sm:h-12 text-brand-primary/70" strokeWidth={1.5} />
+                      <div className="relative w-full h-32 sm:h-40 flex items-center justify-center bg-brand-surface rounded-panel border border-dashed border-brand-line-strong">
+                        <Plus className="w-10 h-10 sm:w-12 sm:h-12 text-brand-muted" strokeWidth={1.5} />
                       </div>
                       <div className="space-y-2 relative">
                         <Input
                           placeholder="Search for a card..."
                           value={searchQueries[index]}
                           onChange={(e) => handleSearchChange(index, e.target.value)}
-                          className="w-full h-11 text-sm sm:text-base touch-target rounded-[8px] border-brand-primary/20 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+                          className="w-full h-11 text-sm sm:text-base touch-target rounded-[8px] border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
                         />
                         {searchResults[index].length > 0 && (
-                          <div className="absolute z-10 w-full bg-white border border-brand-primary/15 rounded-panel mt-1 max-h-60 overflow-auto">
+                          <div className="absolute z-10 w-full bg-white border border-brand-line rounded-panel mt-1 max-h-60 overflow-auto">
                             {searchResults[index].map((searchCard: any) => (
                               <button
                                 key={searchCard.id}
-                                className="w-full text-left px-3 py-2 hover:bg-brand-primary/5 flex items-center gap-2"
+                                className="w-full text-left px-3 py-2 hover:bg-brand-surface flex items-center gap-2"
                                 onClick={() => handleSelectCard(index, searchCard)}
                               >
                                 <img
@@ -382,7 +382,7 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                                 />
                                 <div className="flex-1">
                                   <div className="font-medium text-sm line-clamp-1 text-brand-ink">{searchCard.name}</div>
-                                  <div className="text-xs text-brand-primary/70">{searchCard.banks?.name}</div>
+                                  <div className="text-xs text-brand-muted">{searchCard.banks?.name}</div>
                                 </div>
                               </button>
                             ))}
@@ -397,10 +397,10 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
 
             {selectedCards.length === 0 && (
               <div className="text-center py-16">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand-primary/5 mb-4">
-                  <Search className="w-10 h-10 text-brand-primary" strokeWidth={1.5} />
+                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand-surface mb-4">
+                  <Search className="w-10 h-10 text-brand-accent" strokeWidth={1.5} />
                 </div>
-                <h3 className="font-serif font-normal text-xl md:text-2xl text-brand-ink mb-2">No Cards Selected</h3>
+                <h3 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-2">No Cards Selected</h3>
                 <p className="text-brand-text mb-6 max-w-md mx-auto">
                   Search and select at least 2 cards above to start comparing their features, fees, and benefits
                   side-by-side.
@@ -413,14 +413,14 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                 {/* Mobile-friendly stacked comparison */}
                 <div className="space-y-4 sm:hidden">
                   {comparisonSections.map((section) => (
-                    <div key={section.id} className="bg-white border border-brand-primary/10 rounded-panel overflow-hidden">
-                      <div className="bg-brand-primary/5 px-4 py-3 border-b border-brand-primary/10">
+                    <div key={section.id} className="bg-white border border-brand-line rounded-panel overflow-hidden">
+                      <div className="bg-brand-surface px-4 py-3 border-b border-brand-line">
                         <h3 className="sm-eyebrow">{section.title}</h3>
                       </div>
-                      <div className="divide-y divide-brand-primary/10">
+                      <div className="divide-y divide-brand-line">
                         {section.rows.map((row) => (
                           <div key={row.key} className="px-4 py-3">
-                            <div className="text-[11px] font-semibold text-brand-primary/70 mb-2">
+                            <div className="text-[11px] font-semibold text-brand-muted mb-2">
                               {row.label}
                             </div>
                             <div
@@ -434,12 +434,12 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                               {activeCards.map((card, idx) => (
                                 <div
                                   key={idx}
-                                  className="border border-brand-primary/10 rounded-[8px] bg-white px-2.5 py-2 space-y-1"
+                                  className="border border-brand-line rounded-[8px] bg-white px-2.5 py-2 space-y-1"
                                 >
                                   <div className="text-[10px] font-semibold text-brand-ink line-clamp-2 min-h-[1.5rem]">
                                     {card?.name || 'Card'}
                                   </div>
-                                  <div className={cn("text-[10px] leading-snug text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-light font-semibold")}>
+                                  <div className={cn("text-[10px] leading-snug text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-ink font-semibold")}>
                                     {renderCellValue(card, row)}
                                   </div>
                                 </div>
@@ -455,16 +455,16 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                 {/* Tablet / Desktop table view */}
                 <div className="hidden sm:block space-y-6">
                   {comparisonSections.map((section) => (
-                    <div key={section.id} className="bg-white border border-brand-primary/10 rounded-panel overflow-hidden">
-                      <div className="bg-white px-4 py-4 border-b border-brand-primary/10">
-                        <h3 className="font-serif font-normal text-xl text-brand-ink">{section.title}</h3>
+                    <div key={section.id} className="bg-white border border-brand-line rounded-panel overflow-hidden">
+                      <div className="bg-white px-4 py-4 border-b border-brand-line">
+                        <h3 className="font-serif font-semibold text-xl text-brand-ink">{section.title}</h3>
                       </div>
                       {/* Make the comparison table horizontally scrollable on small tablet widths */}
                       <div className="w-full overflow-x-auto">
                         <Table className="min-w-[680px] sm:min-w-full">
                           <TableHeader>
-                            <TableRow className="bg-brand-primary/5 border-b border-brand-primary/10 hover:bg-brand-primary/5">
-                              <TableHead className="w-[160px] min-w-[160px] sm:w-[200px] sm:min-w-[200px] sm-eyebrow sticky left-0 bg-[#F3F6F6] z-10">
+                            <TableRow className="bg-brand-surface border-b border-brand-line hover:bg-brand-surface">
+                              <TableHead className="w-[160px] min-w-[160px] sm:w-[200px] sm:min-w-[200px] sm-eyebrow sticky left-0 bg-brand-surface z-10">
                                 Attribute
                               </TableHead>
                               {activeCards.map((card, idx) => (
@@ -479,14 +479,14 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                           </TableHeader>
                           <TableBody>
                             {section.rows.map((row) => (
-                              <TableRow key={row.key} className="border-b border-brand-primary/10 hover:bg-brand-primary/5">
+                              <TableRow key={row.key} className="border-b border-brand-line hover:bg-brand-surface">
                                 <TableCell className="font-medium text-brand-ink align-top w-[160px] min-w-[160px] sm:w-[200px] sm:min-w-[200px] sticky left-0 bg-white z-10 text-xs sm:text-sm">
                                   {row.label}
                                 </TableCell>
                                 {activeCards.map((card, idx) => (
                                   <TableCell
                                     key={idx}
-                                    className={cn("align-top min-w-[220px] w-[220px] sm:min-w-[260px] sm:w-[260px] text-xs sm:text-sm text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-light font-semibold")}
+                                    className={cn("align-top min-w-[220px] w-[220px] sm:min-w-[260px] sm:w-[260px] text-xs sm:text-sm text-brand-text", getBestIndex(activeCards, row.key) === idx && "text-brand-ink font-semibold")}
                                   >
                                     {renderCellValue(card, row)}
                                   </TableCell>
@@ -514,36 +514,36 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
       </Dialog>
 
       <Sheet open={detailViewOpen} onOpenChange={setDetailViewOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto bg-white border-l border-brand-primary/10">
+        <SheetContent side="right" className="w-full sm:max-w-2xl overflow-y-auto bg-white border-l border-brand-line">
           {detailViewCard && (
             <>
               <SheetHeader>
-                <SheetTitle className="font-serif font-normal text-xl md:text-2xl text-brand-ink">{detailViewCard.name}</SheetTitle>
+                <SheetTitle className="font-serif font-semibold text-xl md:text-2xl text-brand-ink">{detailViewCard.name}</SheetTitle>
               </SheetHeader>
               <div className="mt-6 space-y-6">
                 <div className="relative w-full">
                   <img
                     src={detailViewCard.image || '/placeholder.svg'}
                     alt={detailViewCard.name}
-                    className="w-full h-56 object-contain rounded-panel bg-brand-primary/5"
+                    className="w-full h-56 object-contain rounded-panel bg-brand-surface"
                     onError={e => { e.currentTarget.src = '/placeholder.svg'; }}
                   />
                 </div>
                 <div>
-                  <h3 className="font-serif font-normal text-xl text-brand-ink mb-3">Overview</h3>
+                  <h3 className="font-serif font-semibold text-xl text-brand-ink mb-3">Overview</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-brand-primary/70">Bank:</span>
+                      <span className="text-brand-muted">Bank:</span>
                       <span className="font-medium text-brand-ink">{detailViewCard.banks?.name}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-brand-primary/70">Card Type:</span>
+                      <span className="text-brand-muted">Card Type:</span>
                       <span className="font-medium text-brand-ink">{detailViewCard.card_type}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-brand-primary/70">Rating:</span>
+                      <span className="text-brand-muted">Rating:</span>
                       <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-brand-primary fill-brand-primary" strokeWidth={1.5} />
+                        <Star className="w-4 h-4 text-brand-accent fill-brand-accent" strokeWidth={1.5} />
                         <span className="font-semibold text-brand-ink">{detailViewCard.rating}</span>
                       </div>
                     </div>
@@ -558,14 +558,14 @@ export function ComparePanel({ open, onOpenChange, preSelectedCard }: ComparePan
                   if (!hasData) return null;
                   return (
                     <div key={section.id}>
-                      <h3 className="font-serif font-normal text-xl text-brand-ink mb-3">{section.title}</h3>
+                      <h3 className="font-serif font-semibold text-xl text-brand-ink mb-3">{section.title}</h3>
                       <div className="space-y-4">
                         {section.rows.map((row) => {
                           const value = getNestedValue(detailViewCard, row.key);
                           if (!value || value === 'N/A' || value === '') return null;
                           return (
-                            <div key={row.key} className="border-b border-brand-primary/10 pb-3 last:border-0">
-                              <div className="text-sm font-medium text-brand-primary/70 mb-1">{row.label}</div>
+                            <div key={row.key} className="border-b border-brand-line pb-3 last:border-0">
+                              <div className="text-sm font-medium text-brand-muted mb-1">{row.label}</div>
                               <div className="text-sm text-brand-text">{renderCellValue(detailViewCard, row)}</div>
                             </div>
                           );

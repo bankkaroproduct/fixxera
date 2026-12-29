@@ -45,7 +45,7 @@ export function ComparePill() {
           isVisible && !isPanelOpen ? "animate-slide-in-right" : "opacity-0 pointer-events-none"
         )}
       >
-        <div className="bg-white rounded-card px-4 py-3 border border-brand-primary/15">
+        <div className="bg-white rounded-card px-4 py-3 border border-brand-line">
           {/* Header */}
           <div className="flex items-center justify-between mb-3">
             <span className="sm-eyebrow flex items-center gap-1.5 sm:gap-2">
@@ -57,7 +57,7 @@ export function ComparePill() {
               size="sm"
               variant="ghost"
               onClick={clearAll}
-              className="h-7 w-7 p-0 rounded-full border border-brand-primary/30 bg-white hover:bg-brand-primary/5 text-brand-primary touch-target"
+              className="h-7 w-7 p-0 rounded-full border border-brand-primary bg-white hover:bg-brand-surface text-brand-primary touch-target"
             >
               <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
             </Button>
@@ -71,7 +71,7 @@ export function ComparePill() {
                 className="relative w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 flex-shrink-0"
               >
                 {/* Image container — overflow-hidden is scoped here so it does NOT clip the X button */}
-                <div className="absolute inset-0 rounded-[8px] bg-white border border-brand-primary/15 overflow-hidden">
+                <div className="absolute inset-0 rounded-[8px] bg-white border border-brand-line overflow-hidden">
                   <img
                     src={card.card_bg_image || card.image || '/placeholder.svg'}
                     alt={card.name}

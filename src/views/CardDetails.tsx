@@ -272,7 +272,7 @@ export default function CardDetails() {
       <div className="min-h-screen bg-white pt-24 md:pt-28">
         <Navigation />
         <div className="container mx-auto px-4 py-20 text-center">
-          <h1 className="text-2xl font-serif font-normal text-brand-ink mb-4">Card not found</h1>
+          <h1 className="text-2xl font-serif font-semibold text-brand-ink mb-4">Card not found</h1>
           <Link to="/cards">
             <Button>Back to Cards</Button>
           </Link>
@@ -326,7 +326,7 @@ export default function CardDetails() {
             Back to Cards
           </Button>
         </div>
-        <div className="text-xs text-brand-primary/70">
+        <div className="text-xs text-brand-muted">
           <Link to="/" className="hover:text-brand-primary" onClick={() => trackCardDetailsBreadcrumbClicked('Home', card.seo_card_alias)}>Home</Link>
           {' / '}
           <Link to="/cards" className="hover:text-brand-primary" onClick={() => trackCardDetailsBreadcrumbClicked('Cards', card.seo_card_alias)}>Cards</Link>
@@ -338,7 +338,7 @@ export default function CardDetails() {
       {/* Hero Section */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden py-12 md:py-20 sm-hero-bg border-t border-brand-primary/10"
+        className="pp-on-dark relative overflow-hidden py-12 md:py-20 bg-brand-ink"
       >
         <div className="section-shell">
           <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-8 items-center">
@@ -357,10 +357,10 @@ export default function CardDetails() {
             </div>
 
             {/* Card Info */}
-            <div className="text-brand-text space-y-6 animate-fade-in w-full">
+            <div className="text-white/80 space-y-6 animate-fade-in w-full">
               <div className="space-y-3">
-                <p className="sm-eyebrow">Card overview</p>
-                <h1 className="font-serif font-normal text-brand-ink text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em]">{card.name}</h1>
+                <p className="sm-eyebrow text-white/80">Card overview</p>
+                <h1 className="font-serif font-semibold text-white text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em]">{card.name}</h1>
                 <div className="flex items-center gap-3 flex-wrap">
                   <Badge variant="secondary" className="sm-chip">
                     {card.card_type}
@@ -373,7 +373,7 @@ export default function CardDetails() {
                       </Badge>
                     ) : null;
                   })()}
-                  {card.banks?.name && <span className="text-sm text-brand-primary/70">{card.banks.name}</span>}
+                  {card.banks?.name && <span className="text-sm text-white/80">{card.banks.name}</span>}
                 </div>
               </div>
 
@@ -381,10 +381,10 @@ export default function CardDetails() {
               <div className="space-y-2">
                 {topUSPs.slice(0, 2).map((usp, index) => (
                   <div key={index} className="flex items-start gap-2">
-                    <span className="text-brand-primary mt-1">✓</span>
+                    <span className="text-white mt-1">✓</span>
                     <div>
-                      <p className="font-semibold text-brand-ink">{usp.header}</p>
-                      <p className="text-sm text-brand-text">{usp.description}</p>
+                      <p className="font-semibold text-white">{usp.header}</p>
+                      <p className="text-sm text-white/80">{usp.description}</p>
                     </div>
                   </div>
                 ))}
@@ -412,6 +412,7 @@ export default function CardDetails() {
                 <Button
                   size="lg"
                   variant="outline"
+                  className="border-white text-white hover:bg-white/10"
                   onClick={() => {
                     setShowEligibilityDialog(true);
                     analytics.trackCardAction('Check Eligibility', card.name);
@@ -437,8 +438,8 @@ export default function CardDetails() {
                     trackCardDetailsCompareClicked(card.seo_card_alias, card.name);
                   }}
                   className={isSelected(card.seo_card_alias)
-                    ? "border border-brand-primary/30 bg-brand-primary/10 text-brand-primary hover:bg-brand-primary/10"
-                    : "border border-brand-primary/30 text-brand-primary hover:bg-brand-primary/5"
+                    ? "border border-brand-primary bg-brand-primary text-white hover:bg-brand-primary-hover"
+                    : "border border-white text-white hover:bg-white/10"
                   }
                 >
                   {isSelected(card.seo_card_alias) ? (
@@ -461,7 +462,7 @@ export default function CardDetails() {
 
       {/* Sticky Apply Now Button - Mobile Optimized */}
       {showFixedCTA && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-brand-primary/10 p-3 sm:p-4 z-50 safe-area-inset-bottom">
+        <div className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-brand-line p-3 sm:p-4 z-50 safe-area-inset-bottom">
           <div className="container mx-auto px-3 sm:px-4 flex gap-2 sm:gap-3">
             {isApplyDisabled(card) ? (
               <Button
@@ -493,7 +494,7 @@ export default function CardDetails() {
               }}
               className={`touch-target h-12 sm:h-14 px-4 sm:px-6 ${isSelected(card.seo_card_alias)
                 ? ""
-                : "border border-brand-primary/50 text-brand-primary hover:bg-brand-primary/5"
+                : "border border-brand-primary text-brand-primary hover:bg-brand-surface"
                 }`}
             >
               {isSelected(card.seo_card_alias) ? (
@@ -514,7 +515,7 @@ export default function CardDetails() {
 
       {/* Quick Navigation - Visible on all devices when scrolled */}
       {showFixedCTA && (
-        <div className="fixed top-[64px] sm:top-[72px] md:top-20 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-brand-primary/10 z-40">
+        <div className="fixed top-[64px] sm:top-[72px] md:top-20 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-brand-line z-40">
           <div className="container mx-auto px-3 sm:px-4">
             <div className="flex gap-1.5 sm:gap-2 overflow-x-auto py-2.5 sm:py-3 scrollbar-hide -mx-3 px-3 sm:mx-0 sm:px-0">
               {[
@@ -529,8 +530,8 @@ export default function CardDetails() {
                   key={section.id}
                   onClick={() => scrollToSection(section.ref, section.id)}
                   className={`flex-shrink-0 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium rounded-full whitespace-nowrap transition-colors duration-200 touch-target ${activeSection === section.id
-                    ? 'bg-brand-primary/10 text-brand-primary'
-                    : 'text-brand-text hover:text-brand-primary hover:bg-brand-primary/5'
+                    ? 'bg-brand-primary text-white'
+                    : 'text-brand-text hover:text-brand-primary hover:bg-brand-surface'
                     }`}
                 >
                   {section.label}
@@ -546,17 +547,17 @@ export default function CardDetails() {
         <div className="grid lg:grid-cols-2 gap-6" ref={feesRef}>
           {/* Fees */}
           <div>
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-4">Fees</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-4">Fees</h2>
             <section className="sm-card p-6" id="fees">
               <div className="space-y-4">
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3 pb-4 border-b border-brand-primary/10">
+                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3 pb-4 border-b border-brand-line">
                   <div>
-                    <p className="text-xs text-brand-primary/70 mb-1">Joining Fee</p>
-                    <span className="text-2xl font-serif font-normal text-brand-ink">{jf.inline}</span>
+                    <p className="text-xs text-brand-muted mb-1">Joining Fee</p>
+                    <span className="text-2xl font-serif font-semibold text-brand-ink">{jf.inline}</span>
                   </div>
                   {card.joining_fee_offset && (
-                    <div className="bg-brand-primary/5 border border-brand-primary/15 rounded-panel px-4 py-2.5 max-w-full md:max-w-sm">
-                      <p className="text-xs font-medium text-brand-primary leading-relaxed">
+                    <div className="bg-brand-surface border border-brand-line rounded-panel px-4 py-2.5 max-w-full md:max-w-sm">
+                      <p className="text-xs font-medium text-brand-ink leading-relaxed">
                         {card.joining_fee_offset}
                       </p>
                     </div>
@@ -564,11 +565,11 @@ export default function CardDetails() {
                 </div>
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3">
                   <div>
-                    <p className="text-xs text-brand-primary/70 mb-1">Annual Fee</p>
-                    <span className="text-2xl font-serif font-normal text-brand-ink">{af.inline}</span>
+                    <p className="text-xs text-brand-muted mb-1">Annual Fee</p>
+                    <span className="text-2xl font-serif font-semibold text-brand-ink">{af.inline}</span>
                   </div>
                   {card.annual_fee_waiver && (
-                    <div className="bg-brand-primary/5 border border-brand-primary/15 rounded-panel px-4 py-2.5 max-w-full md:max-w-sm">
+                    <div className="bg-brand-surface border border-brand-line rounded-panel px-4 py-2.5 max-w-full md:max-w-sm">
                       <p className="sm-eyebrow mb-1">Waiver</p>
                       <p className="text-xs text-brand-text leading-relaxed">
                         {card.annual_fee_waiver}
@@ -582,24 +583,24 @@ export default function CardDetails() {
 
           {/* Eligibility */}
           <div>
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-4">Eligibility</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-4">Eligibility</h2>
             <section className="sm-card p-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-brand-primary/70 mb-2">Age</p>
-                  <p className="text-xl font-serif font-normal text-brand-ink">{card.min_age}-{card.max_age} years</p>
+                  <p className="text-xs text-brand-muted mb-2">Age</p>
+                  <p className="text-xl font-serif font-semibold text-brand-ink">{card.min_age}-{card.max_age} years</p>
                 </div>
                 <div>
-                  <p className="text-xs text-brand-primary/70 mb-2">Credit Score</p>
-                  <p className="text-xl font-serif font-normal text-brand-ink">{card.crif}+</p>
+                  <p className="text-xs text-brand-muted mb-2">Credit Score</p>
+                  <p className="text-xl font-serif font-semibold text-brand-ink">{card.crif}+</p>
                 </div>
                 <div>
-                  <p className="text-xs text-brand-primary/70 mb-2">Min Income</p>
-                  <p className="text-xl font-serif font-normal text-brand-ink">₹{card.income_salaried} LPA</p>
+                  <p className="text-xs text-brand-muted mb-2">Min Income</p>
+                  <p className="text-xl font-serif font-semibold text-brand-ink">₹{card.income_salaried} LPA</p>
                 </div>
                 <div>
-                  <p className="text-xs text-brand-primary/70 mb-2">Employment</p>
-                  <p className="text-xl font-serif font-normal text-brand-ink capitalize">{card.employment_type}</p>
+                  <p className="text-xs text-brand-muted mb-2">Employment</p>
+                  <p className="text-xl font-serif font-semibold text-brand-ink capitalize">{card.employment_type}</p>
                 </div>
               </div>
             </section>
@@ -609,7 +610,7 @@ export default function CardDetails() {
         {/* All Benefits - Improved layout */}
         {sortedUSPs.length > 2 && (
           <section className="animate-fade-in" ref={benefitsRef} id="benefits">
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">Key Benefits</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">Key Benefits</h2>
             <div className="grid md:grid-cols-2 gap-4">
               {sortedUSPs.slice(2).map((usp, index) => (
                 <div
@@ -618,10 +619,10 @@ export default function CardDetails() {
                 >
                   <div className="flex items-start gap-3">
                     <div className="sm-icon-chip flex-shrink-0 mt-1">
-                      <span className="text-brand-primary text-sm">✓</span>
+                      <span className="text-brand-accent text-sm">✓</span>
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-serif font-normal text-brand-ink text-xl mb-1.5">{usp.header}</h3>
+                      <h3 className="font-serif font-semibold text-brand-ink text-xl mb-1.5">{usp.header}</h3>
                       <p className="text-sm text-brand-text leading-relaxed">{usp.description}</p>
                     </div>
                   </div>
@@ -634,7 +635,7 @@ export default function CardDetails() {
         {/* Best For */}
         {card.tags && card.tags.length > 0 && (
           <section>
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">Best For</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">Best For</h2>
             <div className="flex flex-wrap gap-3">
               {card.tags.map((tag) => (
                 <span
@@ -650,34 +651,34 @@ export default function CardDetails() {
 
         {/* Rewards & Redemption - Aligned with Design System */}
         <section ref={rewardsRef} id="rewards">
-          <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">Rewards & Redemption</h2>
+          <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">Rewards & Redemption</h2>
           <div className="sm-card p-6 md:p-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="sm-icon-chip">
-                <Gift className="w-4 h-4 text-brand-primary" strokeWidth={1.5} />
+                <Gift className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
               </div>
             </div>
 
             <div className="space-y-6">
               {/* Reward Conversion Rate */}
-              <div className="bg-white border border-brand-primary/10 rounded-panel p-6">
+              <div className="bg-white border border-brand-line rounded-panel p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Award className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />
-                  <p className="text-xs font-medium text-brand-primary/70">Reward Conversion Rate</p>
+                  <Award className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
+                  <p className="text-xs font-medium text-brand-muted">Reward Conversion Rate</p>
                 </div>
-                <p className="text-3xl font-serif font-normal text-brand-ink">
+                <p className="text-3xl font-serif font-semibold text-brand-ink">
                   {card.reward_conversion_rate}
                 </p>
               </div>
 
               {/* Redemption Options & Catalogue - Single Aligned Section */}
-              <div className="bg-white border border-brand-primary/10 rounded-panel p-6 space-y-4">
+              <div className="bg-white border border-brand-line rounded-panel p-6 space-y-4">
                 {/* Redemption Options */}
                 {card.redemption_options && (
                   <div>
                     <div className="flex items-center gap-2 mb-3">
-                      <Sparkles className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />
-                      <h3 className="font-serif font-normal text-brand-ink text-xl">Redemption Options</h3>
+                      <Sparkles className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
+                      <h3 className="font-serif font-semibold text-brand-ink text-xl">Redemption Options</h3>
                     </div>
                     <div
                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(card.redemption_options) }}
@@ -692,16 +693,16 @@ export default function CardDetails() {
 
                 {/* Redemption Catalogue */}
                 {card.redemption_catalogue && card.redemption_catalogue !== 'N/A' && (
-                  <div className={card.redemption_options ? 'pt-4 border-t border-brand-primary/10' : ''}>
+                  <div className={card.redemption_options ? 'pt-4 border-t border-brand-line' : ''}>
                     <div className="flex items-center gap-2 mb-3">
-                      <ExternalLink className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />
-                      <h3 className="font-serif font-normal text-brand-ink text-xl">Redemption Catalogue</h3>
+                      <ExternalLink className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
+                      <h3 className="font-serif font-semibold text-brand-ink text-xl">Redemption Catalogue</h3>
                     </div>
                     <a
                       href={card.redemption_catalogue}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-brand-primary hover:text-brand-light transition-colors font-medium"
+                      className="inline-flex items-center gap-2 text-brand-primary hover:text-brand-primary-hover transition-colors font-medium"
                     >
                       View Redemption Catalogue
                       <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
@@ -716,7 +717,7 @@ export default function CardDetails() {
         {/* Fee Structure */}
         {card.bank_fee_structure && (
           <section ref={feeStructureRef} id="fee-structure">
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">Fee Structure</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">Fee Structure</h2>
             <div className="sm-card p-4 md:p-6">
               <Accordion type="single" collapsible>
                 <AccordionItem value="forex">
@@ -765,7 +766,7 @@ export default function CardDetails() {
 
         {/* Exclusions */}
         <section>
-          <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">Exclusions</h2>
+          <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">Exclusions</h2>
           <div className="grid md:grid-cols-2 gap-6">
             <Accordion type="single" collapsible className="sm-card overflow-hidden">
               <AccordionItem value="earnings">
@@ -797,7 +798,7 @@ export default function CardDetails() {
         {/* All Card Benefits - With Horizontal Scroll Categories */}
         {card.product_benefits && card.product_benefits.length > 0 && (
           <section className="animate-fade-in" ref={allBenefitsRef} id="all-benefits">
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-6">All Card Benefits</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-6">All Card Benefits</h2>
 
             {/* Horizontal Scrollable Category Pills */}
             <div className="relative mb-6">
@@ -825,8 +826,8 @@ export default function CardDetails() {
                         key={category}
                         onClick={() => setSelectedBenefitCategory(category)}
                         className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors border ${isActive
-                          ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/30'
-                          : 'bg-white text-brand-text hover:bg-brand-primary/5 border-brand-primary/15'
+                          ? 'bg-brand-primary text-white border-brand-primary'
+                          : 'bg-white text-brand-text hover:bg-brand-surface border-brand-line'
                           }`}
                       >
                         <span>{formattedCategory}</span>
@@ -846,15 +847,15 @@ export default function CardDetails() {
                 filteredBenefits.map((benefit, index) => (
                   <div
                     key={index}
-                    className="bg-white border border-brand-primary/15 rounded-panel overflow-hidden"
+                    className="bg-white border border-brand-line rounded-panel overflow-hidden"
                   >
                     <div className="p-6">
                       <div className="flex items-start gap-4">
                         <div className="sm-icon-chip flex-shrink-0">
-                          <span className="text-brand-primary text-sm font-semibold">✓</span>
+                          <span className="text-brand-accent text-sm font-semibold">✓</span>
                         </div>
                         <div className="flex-1">
-                          <h3 className="font-serif font-normal text-xl text-brand-ink mb-3">{benefit.sub_type}</h3>
+                          <h3 className="font-serif font-semibold text-xl text-brand-ink mb-3">{benefit.sub_type}</h3>
                           <div
                             dangerouslySetInnerHTML={{ __html: sanitizeHtml(benefit.html_text) }}
                             className="prose prose-sm max-w-none text-brand-text 
@@ -869,7 +870,7 @@ export default function CardDetails() {
                   </div>
                 ))
               ) : (
-                <div className="text-center py-8 text-sm text-brand-primary/70">
+                <div className="text-center py-8 text-sm text-brand-muted">
                   No benefits found in this category
                 </div>
               )}
@@ -878,39 +879,39 @@ export default function CardDetails() {
         )}
 
         {/* How to Apply - Enhanced */}
-        <section className="relative overflow-hidden bg-white border border-brand-primary/15 rounded-card p-6 sm:p-8 lg:p-10">
+        <section className="relative overflow-hidden bg-white border border-brand-line rounded-card p-6 sm:p-8 lg:p-10">
 
           <div className="text-center mb-6 sm:mb-8">
             <p className="sm-eyebrow mb-2">Fast Approval</p>
-            <h2 className="font-serif font-normal text-brand-ink text-3xl md:text-4xl mb-2">Ready to Get Started?</h2>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-2">Ready to Get Started?</h2>
             <p className="text-sm sm:text-base text-brand-text">Apply now and get instant decision in 60 seconds</p>
           </div>
 
           <div className="grid gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8 max-w-4xl mx-auto md:grid-cols-3">
-            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-primary/15 rounded-card p-4 sm:p-6">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-primary/5 text-brand-primary rounded-full flex items-center justify-center font-serif font-normal text-3xl">
+            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-line rounded-card p-4 sm:p-6">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-surface text-brand-accent rounded-full flex items-center justify-center font-serif font-semibold text-3xl">
                 1
               </div>
               <div className="text-left md:text-center">
-                <p className="font-serif font-normal text-brand-ink mb-1 text-xl">Click Apply Now</p>
+                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Click Apply Now</p>
                 <p className="text-sm text-brand-text">Start your application</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-primary/15 rounded-card p-4 sm:p-6">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-primary/5 text-brand-primary rounded-full flex items-center justify-center font-serif font-normal text-3xl">
+            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-line rounded-card p-4 sm:p-6">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-surface text-brand-accent rounded-full flex items-center justify-center font-serif font-semibold text-3xl">
                 2
               </div>
               <div className="text-left md:text-center">
-                <p className="font-serif font-normal text-brand-ink mb-1 text-xl">Complete KYC Details</p>
+                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Complete KYC Details</p>
                 <p className="text-sm text-brand-text">Submit your documents</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-primary/15 rounded-card p-4 sm:p-6">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-primary/5 text-brand-primary rounded-full flex items-center justify-center font-serif font-normal text-3xl">
+            <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-line rounded-card p-4 sm:p-6">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 bg-brand-surface text-brand-accent rounded-full flex items-center justify-center font-serif font-semibold text-3xl">
                 3
               </div>
               <div className="text-left md:text-center">
-                <p className="font-serif font-normal text-brand-ink mb-1 text-xl">Get Instant Decision</p>
+                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Get Instant Decision</p>
                 <p className="text-sm text-brand-text">Approval in 60 seconds</p>
               </div>
             </div>
@@ -943,13 +944,13 @@ export default function CardDetails() {
                   }
                 }
               }}
-              className="w-full px-6 py-5 flex items-center justify-between hover:bg-brand-primary/5 transition-colors group"
+              className="w-full px-6 py-5 flex items-center justify-between hover:bg-brand-surface transition-colors group"
             >
-              <h2 className="font-serif font-normal text-brand-ink text-xl md:text-2xl">Terms & Conditions</h2>
-              <ChevronDown className="w-5 h-5 text-brand-primary transition-transform rotate-180" strokeWidth={1.5} />
+              <h2 className="font-serif font-semibold text-brand-ink text-xl md:text-2xl">Terms & Conditions</h2>
+              <ChevronDown className="w-5 h-5 text-brand-accent transition-transform rotate-180" strokeWidth={1.5} />
             </button>
             <div className="px-6 pb-6">
-              <div className="pt-4 border-t border-brand-primary/10">
+              <div className="pt-4 border-t border-brand-line">
                 <p className="text-sm text-brand-text whitespace-pre-line leading-relaxed">{card.tnc}</p>
               </div>
             </div>

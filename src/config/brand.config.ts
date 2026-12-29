@@ -26,15 +26,16 @@ export interface BrandConfig {
 }
 
 export const brandConfig: BrandConfig = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'Steady Money',
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'PiePay',
   tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Find Your Perfect Credit Card',
-  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/steadymoney-logo.webp',
-  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/steadymoney-favicon.png',
-  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@steadymoney.in',
-  phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '9203994949',
-  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.steadymoney.in/en/contact-us',
+  // PiePay cart mark (official asset from piepay.in, unaltered); the name is shown as text beside it.
+  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/piepay-icon.png',
+  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/piepay-icon.png',
+  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@piepay.in',
+  phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '7316914268',
+  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.piepay.in/contact-us',
   analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgba(255, 255, 255, 0.9)',
+  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--pp-background) / 0.9)',
   colors: {
     primaryHue: process.env.NEXT_PUBLIC_PRIMARY_HUE || '165',
     primarySaturation: process.env.NEXT_PUBLIC_PRIMARY_SAT || '63%',

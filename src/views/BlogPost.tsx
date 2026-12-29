@@ -59,7 +59,7 @@ const BlogPost = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white px-4">
         <div className="text-center">
-          <h1 className="font-serif font-normal text-3xl sm:text-4xl mb-4 text-brand-ink">Blog post not found</h1>
+          <h1 className="font-serif font-semibold text-3xl sm:text-4xl mb-4 text-brand-ink">Blog post not found</h1>
           <Button onClick={() => router.push('/')} size="lg">Go back home</Button>
         </div>
       </div>
@@ -107,7 +107,7 @@ const BlogPost = () => {
       if (trimmed.startsWith('# ')) {
         flushList();
         elements.push(
-          <h1 key={`h1-${index}`} className="text-3xl md:text-4xl font-serif font-normal mt-10 mb-6 text-brand-ink leading-tight">
+          <h1 key={`h1-${index}`} className="text-3xl md:text-4xl font-serif font-semibold mt-10 mb-6 text-brand-ink leading-tight">
             {trimmed.slice(2)}
           </h1>
         );
@@ -117,8 +117,8 @@ const BlogPost = () => {
         flushList();
         elements.push(
           <div key={`h2-container-${index}`} className="mt-12 mb-6">
-            <div className="h-px bg-brand-primary/10 mb-8" />
-            <h2 className="font-serif font-normal text-2xl md:text-3xl text-brand-ink leading-tight">
+            <div className="h-px bg-brand-surface mb-8" />
+            <h2 className="font-serif font-semibold text-2xl md:text-3xl text-brand-ink leading-tight">
               {trimmed.slice(3)}
             </h2>
           </div>
@@ -128,7 +128,7 @@ const BlogPost = () => {
       else if (trimmed.startsWith('### ')) {
         flushList();
         elements.push(
-          <h3 key={`h3-${index}`} className="font-serif font-normal text-xl md:text-2xl mt-10 mb-5 text-brand-ink leading-tight">
+          <h3 key={`h3-${index}`} className="font-serif font-semibold text-xl md:text-2xl mt-10 mb-5 text-brand-ink leading-tight">
             {trimmed.slice(4)}
           </h3>
         );
@@ -142,7 +142,7 @@ const BlogPost = () => {
         listItems.push(
           <li key={`li-${index}`} className="flex gap-3 items-start group">
             <div className="flex-shrink-0 mt-1">
-              <CheckCircle2 className="w-5 h-5 text-brand-primary" strokeWidth={1.5} />
+              <CheckCircle2 className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />
             </div>
             <span className="text-[15px] sm:text-base leading-[1.8] text-brand-text">
               {trimmed.slice(2)}
@@ -159,8 +159,8 @@ const BlogPost = () => {
         const content = trimmed.replace(/^\d+\.\s*/, '');
         listItems.push(
           <li key={`num-${index}`} className="flex gap-3 items-start group">
-            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-brand-primary/5 flex items-center justify-center mt-0.5">
-              <span className="text-xs font-semibold text-brand-primary">{listItems.length + 1}</span>
+            <div className="flex-shrink-0 w-6 h-6 rounded-full bg-brand-surface flex items-center justify-center mt-0.5">
+              <span className="text-xs font-semibold text-brand-accent">{listItems.length + 1}</span>
             </div>
             <span className="text-[15px] sm:text-base leading-[1.8] text-brand-text">
               {content}
@@ -202,12 +202,12 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero image (clean, no overlay) */}
-      <div className="relative h-[40vh] sm:h-[45vh] md:h-[400px] overflow-hidden bg-brand-primary/5">
+      <div className="relative h-[40vh] sm:h-[45vh] md:h-[400px] overflow-hidden bg-brand-surface">
         <img src={blog.image} alt={blog.title} className="w-full h-full object-cover" />
 
         <button
           onClick={() => router.push('/')}
-          className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 text-brand-ink bg-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border border-brand-primary/15 hover:bg-brand-primary/5 touch-target transition-colors group"
+          className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 text-brand-ink bg-white px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border border-brand-line hover:bg-brand-surface touch-target transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-brand-primary group-hover:-translate-x-0.5 transition-transform" strokeWidth={1.5} />
           <span className="text-sm sm:text-base font-medium">Back</span>
@@ -219,10 +219,10 @@ const BlogPost = () => {
         <div className="sm-chip mb-4">
           {blog.category}
         </div>
-        <h1 className="font-serif font-normal text-3xl sm:text-4xl md:text-5xl text-brand-ink mb-4 leading-tight tracking-[-0.025em]">
+        <h1 className="font-serif font-semibold text-3xl sm:text-4xl md:text-5xl text-brand-ink mb-4 leading-tight tracking-[-0.025em]">
           {blog.title}
         </h1>
-        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-brand-primary/70 text-xs sm:text-sm">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-brand-muted text-xs sm:text-sm">
           <div className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.5} />
             <span>{blog.date}</span>
@@ -254,13 +254,13 @@ const BlogPost = () => {
         </div>
 
         {/* Tags Section - Modern Pills */}
-        <div className="mt-12 pt-8 border-t border-brand-primary/10">
+        <div className="mt-12 pt-8 border-t border-brand-line">
           <p className="sm-eyebrow mb-4">Topics</p>
           <div className="flex flex-wrap gap-2">
             {blog.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center bg-brand-primary/5 text-brand-primary px-4 py-2 rounded-full text-sm font-medium"
+                className="inline-flex items-center bg-brand-surface text-brand-ink px-4 py-2 rounded-full text-sm font-medium"
               >
                 #{tag}
               </span>
@@ -269,10 +269,10 @@ const BlogPost = () => {
         </div>
 
         {/* Author Card - Premium Design */}
-        <div className="mt-10 p-5 sm:p-6 bg-white rounded-panel border border-brand-primary/15">
+        <div className="mt-10 p-5 sm:p-6 bg-white rounded-panel border border-brand-line">
           <p className="sm-eyebrow mb-2">Written by</p>
-          <p className="font-serif font-normal text-xl md:text-2xl text-brand-ink mb-1">{blog.author}</p>
-          <p className="text-sm text-brand-primary/70">Financial Content Specialist</p>
+          <p className="font-serif font-semibold text-xl md:text-2xl text-brand-ink mb-1">{blog.author}</p>
+          <p className="text-sm text-brand-muted">Financial Content Specialist</p>
         </div>
 
         {/* Back to Home CTA - Full Width Premium Button */}
@@ -291,7 +291,7 @@ const BlogPost = () => {
       {/* Sticky Quick Action Bar - Bottom Glassmorphic */}
       {showStickyBar && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-4 duration-300">
-          <div className="flex items-center gap-2 bg-white/90 backdrop-blur-xl px-4 py-3 rounded-full border border-brand-primary/15">
+          <div className="flex items-center gap-2 bg-white/90 backdrop-blur-xl px-4 py-3 rounded-full border border-brand-line">
             {/* Back Button */}
             <button
               onClick={() => router.push('/')}
@@ -302,7 +302,7 @@ const BlogPost = () => {
             </button>
 
             {/* Divider */}
-            <div className="h-6 w-px bg-brand-primary/10" />
+            <div className="h-6 w-px bg-brand-surface" />
 
             {/* Share Button */}
             <button
@@ -314,13 +314,13 @@ const BlogPost = () => {
             </button>
 
             {/* Divider */}
-            {showScrollTop && <div className="h-6 w-px bg-brand-primary/10" />}
+            {showScrollTop && <div className="h-6 w-px bg-brand-surface" />}
 
             {/* Scroll to Top - Only shows after scrolling further */}
             {showScrollTop && (
               <button
                 onClick={scrollToTop}
-                className="flex items-center justify-center w-10 h-10 rounded-full bg-brand-primary text-white hover:bg-brand-light transition-colors touch-target"
+                className="flex items-center justify-center w-10 h-10 rounded-full bg-brand-primary text-white hover:bg-brand-primary-hover transition-colors touch-target"
                 aria-label="Scroll to top"
               >
                 <ArrowUp className="w-5 h-5" strokeWidth={1.5} />

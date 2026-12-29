@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Sans, Playfair_Display } from "next/font/google";
+import { Noto_Sans } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Analytics } from "@/components/Analytics";
@@ -8,24 +8,21 @@ import { SEOTags } from "@/components/SEOTags";
 
 const notoSans = Noto_Sans({
     subsets: ["latin"],
-    weight: ["300", "400", "500", "600"],
+    weight: ["300", "400", "500", "600", "700"],
     variable: "--font-sans",
-});
-const playfair = Playfair_Display({
-    subsets: ["latin"],
-    weight: ["400"],
-    style: ["normal", "italic"],
-    variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
     title: `${brandConfig.name} - ${brandConfig.tagline}`,
     description: brandConfig.tagline,
-    icons: {
-        icon: brandConfig.favicon,
-        shortcut: brandConfig.favicon,
-        apple: brandConfig.favicon,
-    },
+    // Only set when a PiePay favicon is supplied
+    ...(brandConfig.favicon && {
+        icons: {
+            icon: brandConfig.favicon,
+            shortcut: brandConfig.favicon,
+            apple: brandConfig.favicon,
+        },
+    }),
 };
 
 export default function RootLayout({
@@ -35,7 +32,7 @@ export default function RootLayout({
 }>) {
     return (
         // Font variables sit on <html> so the :root --sm-font-* tokens can resolve them
-        <html lang="en" className={`${notoSans.variable} ${playfair.variable}`}>
+        <html lang="en" className={notoSans.variable}>
             <body className="font-sans">
                 <SEOTags />
                 <Analytics />

@@ -125,7 +125,7 @@ const MobileMenuOverlay = ({
   };
 
   const mobileLinkClass =
-    "block rounded-panel border border-brand-primary/15 px-5 py-4 text-base font-medium text-brand-ink hover:border-brand-primary/30 hover:bg-brand-primary/5 transition-colors";
+    "block rounded-panel border border-brand-line px-5 py-4 text-base font-medium text-brand-ink hover:border-brand-line-strong hover:bg-brand-surface transition-colors";
 
   const content = (
     <>
@@ -150,9 +150,9 @@ const MobileMenuOverlay = ({
           onClick={handleDialogClick}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 pt-4 pb-3 border-b border-brand-primary/10">
+          <div className="flex items-center justify-between px-6 pt-4 pb-3 border-b border-brand-line">
             <div className="flex items-center gap-3 min-w-0">
-              <img src={logoSrc} alt={brandConfig.name} className="h-9 w-auto flex-shrink-0 object-contain" />
+              {logoSrc && <img src={logoSrc} alt="" className="h-9 w-auto flex-shrink-0 object-contain" />}
               <span className="font-serif text-lg text-brand-ink truncate">
                 {brandConfig.name}
               </span>
@@ -200,14 +200,14 @@ const MobileMenuOverlay = ({
                       <Link
                         key={tool.to}
                         to={tool.to}
-                        className="block rounded-panel border border-brand-primary/15 px-5 py-4 hover:border-brand-primary/30 hover:bg-brand-primary/5 transition-colors"
+                        className="block rounded-panel border border-brand-line px-5 py-4 hover:border-brand-line-strong hover:bg-brand-surface transition-colors"
                         onClick={() => { trackNavToolSelected(tool.label); onClose(); }}
                       >
                         <div className="font-medium text-brand-ink">
                           {tool.label}
                         </div>
                         {tool.description && (
-                          <p className="text-xs text-brand-primary/70 mt-1">
+                          <p className="text-xs text-brand-muted mt-1">
                             {tool.description}
                           </p>
                         )}
@@ -235,8 +235,8 @@ const MobileMenuOverlay = ({
             </Link>
           </div>
 
-          <div className="px-6 py-4 border-t border-brand-primary/10 bg-white">
-            <p className="text-center text-xs text-brand-primary/70">
+          <div className="px-6 py-4 border-t border-brand-line bg-white">
+            <p className="text-center text-xs text-brand-muted">
               Tap outside or press Esc to close
             </p>
           </div>
@@ -291,7 +291,6 @@ const Navigation = () => {
   const navLinks: MobileNavItem[] = useMemo(() => ([
     { label: 'Home', to: '/', action: () => { analytics.trackMenuClick('Home'); trackNavHomeClicked('home'); } },
     { label: 'Discover', to: '/cards', action: () => { analytics.trackMenuClick('Discover'); trackNavDiscoverClicked('discover'); } },
-    // About is hidden until Steady Money supplies its own content
   ]), []);
 
   const toolLinks: MobileNavItem[] = useMemo(() => ([
@@ -315,7 +314,7 @@ const Navigation = () => {
   const navActiveClass = "text-brand-primary";
 
   return <nav
-    className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-brand-primary/10 overflow-visible will-change-transform"
+    className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-brand-line overflow-visible will-change-transform"
     style={{
       ...style,
       '--nav-height': navHeight,
@@ -325,8 +324,9 @@ const Navigation = () => {
     <div className="container mx-auto overflow-visible">
       <div className="flex h-[72px] items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 min-w-0" onClick={() => trackNavLogoClicked()}>
-          <img src={brandConfig.logo} alt={brandConfig.name} className="h-10 w-auto flex-shrink-0 object-contain" />
-          <span className="font-serif text-xl text-brand-ink hidden sm:inline">{brandConfig.name}</span>
+          {/* Mark is decorative: the name beside it carries the accessible label */}
+          {brandConfig.logo && <img src={brandConfig.logo} alt="" className="h-12 w-auto -mr-1 flex-shrink-0 object-contain" />}
+          <span className="font-sans font-semibold text-xl text-brand-ink">{brandConfig.name}</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -353,16 +353,16 @@ const Navigation = () => {
               <ChevronDown className="w-4 h-4" strokeWidth={1.5} />
             </button>
 
-            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full right-0 mt-2 w-72 bg-white border border-brand-primary/10 rounded-panel py-2 z-[100]">
+            <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 absolute top-full right-0 mt-2 w-72 bg-white border border-brand-line rounded-panel py-2 z-[100]">
               {toolLinks.map(tool => (
                 <Link
                   key={tool.to}
                   to={tool.to!}
-                  className="block px-4 py-2.5 text-brand-ink hover:bg-brand-primary/5 transition-colors"
+                  className="block px-4 py-2.5 text-brand-ink hover:bg-brand-surface transition-colors"
                   onClick={tool.action}
                 >
                   <div className="text-sm font-medium">{tool.label}</div>
-                  <div className="text-xs text-brand-primary/70">{tool.description}</div>
+                  <div className="text-xs text-brand-muted">{tool.description}</div>
                 </Link>
               ))}
             </div>

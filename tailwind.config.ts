@@ -106,15 +106,21 @@ export default {
           500: "hsl(var(--info-500))",
           700: "hsl(var(--info-700))",
         },
-        // Steady Money palette. Tints via opacity modifiers, e.g. border-brand-primary/10, bg-brand-primary/5
+        // PiePay palette — values live in src/app/globals.css (--pp-*). Opacity modifiers work, e.g. bg-brand-ink/30.
         brand: {
-          primary: "#135343",
-          light: "#047857",
-          ink: "#1D1333",
-          text: "#505856",
-          success: "#047857",
-          warning: "#B45309",
-          error: "#B91C1C",
+          primary: "rgb(var(--pp-primary) / <alpha-value>)",
+          "primary-hover": "rgb(var(--pp-primary-hover) / <alpha-value>)",
+          background: "rgb(var(--pp-background) / <alpha-value>)",
+          surface: "rgb(var(--pp-surface) / <alpha-value>)",
+          ink: "rgb(var(--pp-ink) / <alpha-value>)",
+          positive: "rgb(var(--pp-positive) / <alpha-value>)",
+          text: "rgb(var(--pp-text) / <alpha-value>)",
+          muted: "rgb(var(--pp-muted) / <alpha-value>)",
+          line: "rgb(var(--pp-line) / <alpha-value>)",
+          "line-strong": "rgb(var(--pp-line-strong) / <alpha-value>)",
+          accent: "rgb(var(--pp-accent) / <alpha-value>)",
+          warning: "rgb(var(--pp-warning) / <alpha-value>)",
+          error: "rgb(var(--pp-error) / <alpha-value>)",
         },
       },
       backgroundImage: {
@@ -137,7 +143,8 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', '"Playfair Display"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        // Headings use the sans family too (the serif was Steady Money's style). Swap here if PiePay supplies a heading font.
+        serif: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
         // No monospace face in the brand; numeric inputs use the UI sans
         mono: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
       },

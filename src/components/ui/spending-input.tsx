@@ -79,7 +79,7 @@ export const SpendingInput = ({
   const percentage = ((localValue - min) / (max - min)) * 100;
 
   return (
-    <div className={cn("mb-6 sm:mb-8 p-4 sm:p-6 bg-white rounded-card border border-brand-primary/15 transition-all duration-300", isFocused && "border-brand-primary/30", className)}>
+    <div className={cn("mb-6 sm:mb-8 p-4 sm:p-6 bg-white rounded-card border border-brand-line transition-all duration-300", isFocused && "border-brand-primary", className)}>
       <label className="block mb-3 sm:mb-4">
         <span className="text-base sm:text-lg font-medium text-brand-ink">
           {question} <span className="text-xl sm:text-2xl ml-1 sm:ml-2">{emoji}</span>
@@ -99,7 +99,7 @@ export const SpendingInput = ({
           onFocus={handleFocus}
           onBlur={handleBlur}
           className={cn(
-            "w-full pr-3 sm:pr-4 py-3 sm:py-4 text-xl sm:text-2xl font-serif font-normal text-brand-ink border border-brand-primary/20 rounded-[8px] focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all duration-300 touch-target",
+            "w-full pr-3 sm:pr-4 py-3 sm:py-4 text-xl sm:text-2xl font-serif font-semibold text-brand-ink border border-brand-line-strong rounded-[8px] focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 transition-all duration-300 touch-target",
             (showRupee && showCurrency) ? "pl-10 sm:pl-12" : "pl-3 sm:pl-4"
           )}
           placeholder="0"
@@ -122,7 +122,7 @@ export const SpendingInput = ({
           value={localValue}
           onChange={handleSliderChange}
           style={{
-            background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${percentage}%, rgba(19, 83, 67, 0.1) ${percentage}%, rgba(19, 83, 67, 0.1) 100%)`
+            background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${percentage}%, rgb(var(--pp-surface)) ${percentage}%, rgb(var(--pp-surface)) 100%)`
           }}
           className="w-full h-2.5 sm:h-2 rounded-full appearance-none cursor-pointer touch-target
                    [&::-webkit-slider-thumb]:appearance-none

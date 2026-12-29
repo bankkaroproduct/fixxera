@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://steadymoney.bankkaro.com';
+export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000' // set NEXT_PUBLIC_APP_URL before deploying;
 
 export const isWhitelabelDomain = (): boolean => {
   if (typeof window === 'undefined') return false;

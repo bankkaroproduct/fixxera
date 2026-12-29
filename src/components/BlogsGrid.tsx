@@ -30,13 +30,13 @@ const BlogsGrid = () => {
       {/* Search and filter bar */}
       <div className="flex flex-col sm:flex-row gap-4 mb-8">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-primary/70" strokeWidth={1.5} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" strokeWidth={1.5} />
           <input
             type="text"
             placeholder="Search articles..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-11 pl-9 pr-4 rounded-[8px] border border-brand-primary/20 bg-white text-sm text-brand-ink placeholder:text-brand-primary/70 focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
+            className="w-full h-11 pl-9 pr-4 rounded-[8px] border border-brand-line-strong bg-white text-sm text-brand-ink placeholder:text-brand-muted focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10"
           />
         </div>
 
@@ -48,7 +48,7 @@ const BlogsGrid = () => {
               className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
                 selectedCategory === cat
                   ? "bg-brand-primary text-white border border-brand-primary"
-                  : "bg-white text-brand-text border border-brand-primary/15 hover:bg-brand-primary/5"
+                  : "bg-white text-brand-text border border-brand-line hover:bg-brand-surface"
               }`}
             >
               {cat}
@@ -59,8 +59,8 @@ const BlogsGrid = () => {
 
       {filtered.length === 0 && (
         <div className="text-center py-20 text-brand-text">
-          <p className="font-serif font-normal text-xl text-brand-ink">No articles found</p>
-          <p className="text-sm mt-1 text-brand-primary/70">Try a different search term or category</p>
+          <p className="font-serif font-semibold text-xl text-brand-ink">No articles found</p>
+          <p className="text-sm mt-1 text-brand-muted">Try a different search term or category</p>
         </div>
       )}
 
@@ -85,14 +85,14 @@ const BlogsGrid = () => {
             <div className="inline-flex items-center gap-1.5 sm-eyebrow mb-3">
               Featured Article
             </div>
-            <h2 className="font-serif font-normal text-xl sm:text-2xl lg:text-3xl text-brand-ink mb-3 group-hover:text-brand-primary transition-colors leading-tight">
+            <h2 className="font-serif font-semibold text-xl sm:text-2xl lg:text-3xl text-brand-ink mb-3 group-hover:text-brand-primary transition-colors leading-tight">
               {featured.title}
             </h2>
             <p className="text-brand-text text-sm sm:text-base leading-relaxed mb-4 line-clamp-3">
               {featured.excerpt}
             </p>
 
-            <div className="flex items-center gap-4 text-xs text-brand-primary/70 mb-5">
+            <div className="flex items-center gap-4 text-xs text-brand-muted mb-5">
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" strokeWidth={1.5} />
                 <span>{featured.date}</span>
@@ -105,7 +105,7 @@ const BlogsGrid = () => {
 
             <div className="flex flex-wrap gap-2 mb-5">
               {featured.tags.map((tag) => (
-                <span key={tag} className="bg-brand-primary/5 text-brand-primary px-3 py-1 rounded-full text-xs font-medium">
+                <span key={tag} className="bg-brand-surface text-brand-ink px-3 py-1 rounded-full text-xs font-medium">
                   #{tag}
                 </span>
               ))}
@@ -140,7 +140,7 @@ const BlogsGrid = () => {
               </div>
 
               <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center gap-3 text-xs text-brand-primary/70 mb-3">
+                <div className="flex items-center gap-3 text-xs text-brand-muted mb-3">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5" strokeWidth={1.5} />
                     <span>{blog.date}</span>
@@ -151,7 +151,7 @@ const BlogsGrid = () => {
                   </div>
                 </div>
 
-                <h3 className="font-serif font-normal text-xl text-brand-ink group-hover:text-brand-primary transition-colors mb-2 leading-snug line-clamp-2 flex-1">
+                <h3 className="font-serif font-semibold text-xl text-brand-ink group-hover:text-brand-primary transition-colors mb-2 leading-snug line-clamp-2 flex-1">
                   {blog.title}
                 </h3>
 
@@ -159,7 +159,7 @@ const BlogsGrid = () => {
                   {blog.excerpt}
                 </p>
 
-                <div className="flex items-center justify-between pt-3 border-t border-brand-primary/10 mt-auto">
+                <div className="flex items-center justify-between pt-3 border-t border-brand-line mt-auto">
                   <span className="text-xs font-semibold text-brand-ink">{blog.author}</span>
                   <div className="flex items-center gap-1 text-brand-primary text-xs font-semibold group-hover:gap-1.5 transition-all">
                     Read

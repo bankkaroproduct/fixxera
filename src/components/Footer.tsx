@@ -42,7 +42,7 @@ const Footer = () => {
       content: (
         <div className="space-y-4">
           <div>
-            <div className="text-sm text-brand-primary/70 leading-relaxed mb-4">
+            <div className="text-sm text-brand-muted leading-relaxed mb-4">
               Helping users make smarter credit card decisions with personalized recommendations, detailed comparisons, and expert insights.
             </div>
             <div
@@ -64,7 +64,7 @@ const Footer = () => {
       id: "links",
       title: "Quick Links",
       content: (
-        <ul className="space-y-3 text-sm text-brand-primary/70">
+        <ul className="space-y-3 text-sm text-brand-muted">
           <li><Link to="/" className="hover:text-brand-primary transition-colors" onClick={() => { analytics.trackFooterClick('Home'); trackFooterQuickLinkClicked('Home'); }}>Home</Link></li>
           <li><Link to="/cards" className="hover:text-brand-primary transition-colors" onClick={() => { analytics.trackFooterClick('Discover Cards'); trackFooterQuickLinkClicked('Discover Cards'); }}>Discover Cards</Link></li>
           <li><Link to="/card-genius" className="hover:text-brand-primary transition-colors" onClick={() => { analytics.trackFooterClick('AI Card Genius'); trackFooterQuickLinkClicked('AI Card Genius'); }}>AI Card Genius</Link></li>
@@ -78,7 +78,7 @@ const Footer = () => {
       id: "contact",
       title: "Get In Touch",
       content: (
-        <div className="space-y-3 text-sm text-brand-primary/70">
+        <div className="space-y-3 text-sm text-brand-muted">
           <p>Have questions? We're here to help!</p>
           <p>
             <span className="sm-caption block mb-0.5">Email Support</span>
@@ -93,14 +93,14 @@ const Footer = () => {
               Contact Us <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </a>
           </p>
-          <p>Available 24/7 to assist you with your credit card queries.</p>
+          <p>Available Mon–Sat, 9:00 AM to 11:59 PM to assist you with your credit card queries.</p>
         </div>
       )
     }
   ]), []);
 
   return (
-    <footer ref={footerRef} className="bg-white border-t border-brand-primary/10 text-brand-text pt-16 lg:pt-20 pb-8 sm:pb-10 safe-area-inset-bottom">
+    <footer ref={footerRef} className="bg-white border-t border-brand-line text-brand-text pt-16 lg:pt-20 pb-8 sm:pb-10 safe-area-inset-bottom">
       <div className="section-shell">
         {/* Desktop: 3-column grid */}
         <div className="hidden md:grid md:grid-cols-3 gap-10 lg:gap-12 mb-10 lg:mb-12">
@@ -117,7 +117,7 @@ const Footer = () => {
           {sections.map(section => {
             const isOpen = openSection === section.id;
             return (
-              <div key={section.id} className="border border-brand-primary/10 rounded-panel bg-white overflow-hidden">
+              <div key={section.id} className="border border-brand-line rounded-panel bg-white overflow-hidden">
                 <button
                   className="w-full flex items-center justify-between px-4 py-3.5 touch-target"
                   onClick={() => setOpenSection(isOpen ? null : section.id)}
@@ -125,7 +125,7 @@ const Footer = () => {
                   aria-controls={`footer-section-${section.id}`}
                 >
                   <span className="sm-eyebrow">{section.title}</span>
-                  <ChevronDown strokeWidth={1.5} className={`w-4 h-4 sm:w-5 sm:h-5 text-brand-primary transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown strokeWidth={1.5} className={`w-4 h-4 sm:w-5 sm:h-5 text-brand-accent transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isOpen && (
                   <div id={`footer-section-${section.id}`} className="px-4 pb-4 animate-accordion-down">
@@ -138,11 +138,11 @@ const Footer = () => {
         </div>
 
         {/* Copyright & Legal Links */}
-        <div className="border-t border-brand-primary/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
-          <p className="text-xs text-brand-primary/70 text-center sm:text-left">
+        <div className="border-t border-brand-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+          <p className="text-xs text-brand-muted text-center sm:text-left">
             © {new Date().getFullYear()} Pouring Pounds India Pvt. Ltd. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm text-brand-primary/70">
+          <div className="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm text-brand-muted">
             <a href="https://bankkaro.com/privacy-policy" target="_blank" className="hover:text-brand-primary transition-colors" onClick={() => trackFooterPrivacyPolicyClicked()}>Privacy Policy</a>
             <span className="hidden sm:inline">•</span>
             <a href="https://bankkaro.com/terms-conditions" target="_blank" className="hover:text-brand-primary transition-colors" onClick={() => trackFooterTermsClicked()}>Terms of Service</a>
