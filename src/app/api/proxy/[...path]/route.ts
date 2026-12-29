@@ -74,7 +74,7 @@ async function proxyRequest(
   try {
     const response = await fetch(targetUrl, init);
     const rawText = await response.text();
-    console.log(`[proxy] upstream ${response.status} for ${joinedPath}:`, rawText);
+    console.log(`[proxy] upstream ${response.status} for ${joinedPath}`);
     let data: unknown;
     try { data = stripCommission(rawText); } catch { data = { _raw: rawText }; }
     return NextResponse.json(data, { status: response.status });

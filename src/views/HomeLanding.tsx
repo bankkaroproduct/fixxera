@@ -6,6 +6,7 @@ import Navigation from "@/components/Navigation";
 import AdvisorToolsGrid from "@/components/AdvisorToolsGrid";
 import Footer from "@/components/Footer";
 import TopCards from "@/components/TopCards";
+import { usePriorityCards } from "@/hooks/usePriorityCards";
 import HeroCards from "@/components/HeroCards";
 import HowItWorks from "@/components/HowItWorks";
 import HomeFaq from "@/components/HomeFaq";
@@ -27,7 +28,8 @@ const SHORTCUTS = [
 ];
 
 // ── Page ─────────────────────────────────────────────────────────────────────
-const HomeLanding = () => {
+const HomeLanding = ({ preloadedCards }: { preloadedCards: any[] | null }) => {
+  const cards = usePriorityCards(preloadedCards);
   const [query, setQuery] = useState("");
   const router = useRouter();
 
@@ -94,12 +96,12 @@ const HomeLanding = () => {
               </ul>
             </div>
 
-            <HeroCards />
+            <HeroCards cards={cards} />
           </div>
         </section>
 
         {/* ── Top cards row ── */}
-        <TopCards />
+        <TopCards cards={cards} />
 
         {/* ── Tools ── */}
         <AdvisorToolsGrid />

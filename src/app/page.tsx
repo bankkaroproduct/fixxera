@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import HomeLanding from "@/views/HomeLanding";
 import { brandConfig } from "@/config/brand.config";
+import { getHomeCards } from "@/lib/homeCards.server";
 import { SITE_URL } from "@/lib/seoUtils";
 
 export const metadata: Metadata = {
@@ -12,10 +13,15 @@ export const metadata: Metadata = {
   alternates: { canonical: SITE_URL },
 };
 
-export default function Home() {
+/** Rebuild the page in the background at most every 10 minutes, so visitors never wait on the card feed. */
+export const revalidate = 600;
+
+export default async function Home() {
+  const cards = await getHomeCards();
+
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <HomeLanding />
+      <HomeLanding preloadedCards={cards} />
     </Suspense>
   );
 }

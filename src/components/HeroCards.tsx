@@ -1,5 +1,5 @@
 "use client";
-import { usePriorityCards } from "@/hooks/usePriorityCards";
+import Image from "next/image";
 import { Link } from "@/components/Link";
 
 const CARD_COUNT = 3;
@@ -10,8 +10,8 @@ const LAYER_GAP = 95;
 const EXCLUDED = ["hsbc-cashback-credit-card"];
 
 /** First cards in the feed as an isometric stack, echoing the Fixerra mark. Desktop only; stays empty if the feed fails. */
-export default function HeroCards() {
-  const cards = usePriorityCards()?.filter((c) => c.image && !EXCLUDED.includes(c.seo_card_alias)).slice(0, CARD_COUNT) ?? [];
+export default function HeroCards({ cards: all }: { cards: any[] | null }) {
+  const cards = all?.filter((c) => c.image && !EXCLUDED.includes(c.seo_card_alias)).slice(0, CARD_COUNT) ?? [];
 
   return (
     <div className="relative hidden lg:flex items-center justify-center h-[440px]">
@@ -30,7 +30,7 @@ export default function HeroCards() {
               boxShadow: "-1px 1px 0 rgb(255 255 255 / .35), -14px 14px 30px rgb(0 0 0 / .35)",
             }}
           >
-            <img src={card.image} alt="" className="w-full h-full object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
+            <Image src={card.image} alt="" fill sizes="330px" className="object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />
           </Link>
         ))}
       </div>

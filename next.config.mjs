@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     reactStrictMode: true,
+    images: {
+        // Card art from the partner feed: up to 425 KB as supplied, a few KB once resized
+        remotePatterns: [{ protocol: 'https', hostname: 'd2sriifpjiqv0p.cloudfront.net' }],
+        minimumCacheTTL: 60 * 60 * 24 * 30,
+    },
     async headers() {
         return [
             {

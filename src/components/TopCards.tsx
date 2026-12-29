@@ -1,41 +1,16 @@
 "use client";
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/Link";
-import { usePriorityCards } from "@/hooks/usePriorityCards";
+import { CARD_COUNT, inTab, TABS, type Tab } from "@/lib/homeCards";
 import { feeCalc } from "@/lib/feeUtils";
 import { analytics } from "@/services/analytics";
 import { trackListingApplyNowClicked, trackPicksCardDetailsClicked, trackPicksTabSelected } from "@/services/journeyTrack";
 import { getCardStatus, isApplyDisabled } from "@/utils/cardStatus";
 import { redirectToCardApplication } from "@/utils/redirectHandler";
 
-const CARD_COUNT = 8;
 const TRACKING_SOURCE = "home_top_cards";
-
-type Tab = {
-  id: string;
-  label: string;
-  /** Tag id in the partner feed; omitted for tabs that are not a spend category. */
-  tagId?: number;
-  seeAll: string;
-};
-
-const TABS: Tab[] = [
-  { id: "all", label: "All", seeAll: "/cards" },
-  { id: "free", label: "Lifetime Free", seeAll: "/cards?fee=free" },
-  { id: "shopping", label: "Shopping", tagId: 2, seeAll: "/cards?category=shopping" },
-  { id: "travel", label: "Travel", tagId: 12, seeAll: "/cards?category=travel" },
-  { id: "dining", label: "Dining", tagId: 6, seeAll: "/cards?category=dining" },
-  { id: "grocery", label: "Grocery", tagId: 7, seeAll: "/cards?category=grocery" },
-  { id: "fuel", label: "Fuel", tagId: 1, seeAll: "/cards?category=fuel" },
-  { id: "utility", label: "Utility Bills", tagId: 14, seeAll: "/cards?category=utility" },
-];
-
-const inTab = (card: any, tab: Tab): boolean => {
-  if (tab.id === "free") return getCardStatus(card) === "lifetime_free";
-  if (tab.tagId) return Array.isArray(card.tags) && card.tags.some((t: any) => Number(t?.id) === tab.tagId);
-  return true;
-};
 
 /** The card's lead benefit, preferring one that belongs to the open tab's category. */
 const getTopBenefit = (card: any, tagId?: number): string => {
@@ -62,13 +37,15 @@ function TopCardTile({ card, tab }: { card: any; tab: Tab }) {
   return (
     <li className={`${TILE_WIDTH} sm-card sm-card-hover overflow-hidden flex flex-col`}>
       <div className="relative h-40 bg-brand-surface flex items-center justify-center overflow-hidden">
-        <img
+        <Image
           src={card.image || card.card_bg_image || "/placeholder.svg"}
           alt={name}
-          loading="lazy"
-          className="w-full h-full object-contain p-5"
+          fill
+          sizes="260px"
+          className="object-contain p-5"
           onError={(e) => {
             e.currentTarget.onerror = null;
+            e.currentTarget.srcset = "";
             e.currentTarget.src = "/placeholder.svg";
           }}
         />
@@ -110,8 +87,7 @@ function TopCardTile({ card, tab }: { card: any; tab: Tab }) {
   );
 }
 
-export default function TopCards() {
-  const cards = usePriorityCards();
+export default function TopCards({ cards }: { cards: any[] | null }) {
   const [tab, setTab] = useState<Tab>(TABS[0]);
   const rowRef = useRef<HTMLUListElement>(null);
 
