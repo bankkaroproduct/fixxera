@@ -9,7 +9,6 @@ import TopCards from "@/components/TopCards";
 import HeroCards from "@/components/HeroCards";
 import HowItWorks from "@/components/HowItWorks";
 import HomeFaq from "@/components/HomeFaq";
-import { usePriorityCards } from "@/hooks/usePriorityCards";
 import { Link } from "@/components/Link";
 import {
   trackHomePageView,
@@ -31,7 +30,6 @@ const SHORTCUTS = [
 const HomeLanding = () => {
   const [query, setQuery] = useState("");
   const router = useRouter();
-  const cards = usePriorityCards();
 
   useEffect(() => {
     trackHomePageView();
@@ -60,7 +58,7 @@ const HomeLanding = () => {
               </h1>
 
               <p className="text-lg md:text-xl text-white/85 text-balance mb-8">
-                Compare fees, rewards and lounge access{cards?.length ? ` on ${cards.length} cards` : ""}.
+                See what each card could save you in a year, before you apply.
               </p>
 
               <div className="flex items-center gap-2 max-w-[560px] bg-white rounded-panel p-1.5">
