@@ -1,33 +1,57 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/Link";
-import { brandConfig } from "@/config/brand.config";
+import { usePriorityCards } from "@/hooks/usePriorityCards";
 import { feeCalc } from "@/lib/feeUtils";
 import { analytics } from "@/services/analytics";
-import { cardService } from "@/services/cardService";
-import { trackListingApplyNowClicked, trackPicksCardDetailsClicked } from "@/services/journeyTrack";
-import { CARD_STATUS_LABEL, getCardStatus, isApplyDisabled } from "@/utils/cardStatus";
+import { trackListingApplyNowClicked, trackPicksCardDetailsClicked, trackPicksTabSelected } from "@/services/journeyTrack";
+import { getCardStatus, isApplyDisabled } from "@/utils/cardStatus";
 import { redirectToCardApplication } from "@/utils/redirectHandler";
 
-/** Fixerra has not supplied a curated list, so show the first cards in the partner feed's own priority order. */
-const CARD_COUNT = 6;
-
+const CARD_COUNT = 8;
 const TRACKING_SOURCE = "home_top_cards";
 
-const getTopBenefit = (card: any): string => {
+type Tab = {
+  id: string;
+  label: string;
+  /** Tag id in the partner feed; omitted for tabs that are not a spend category. */
+  tagId?: number;
+  seeAll: string;
+};
+
+const TABS: Tab[] = [
+  { id: "all", label: "All", seeAll: "/cards" },
+  { id: "free", label: "Lifetime Free", seeAll: "/cards?fee=free" },
+  { id: "shopping", label: "Shopping", tagId: 2, seeAll: "/cards?category=shopping" },
+  { id: "travel", label: "Travel", tagId: 12, seeAll: "/cards?category=travel" },
+  { id: "dining", label: "Dining", tagId: 6, seeAll: "/cards?category=dining" },
+  { id: "grocery", label: "Grocery", tagId: 7, seeAll: "/cards?category=grocery" },
+  { id: "fuel", label: "Fuel", tagId: 1, seeAll: "/cards?category=fuel" },
+  { id: "utility", label: "Utility Bills", tagId: 14, seeAll: "/cards?category=utility" },
+];
+
+const inTab = (card: any, tab: Tab): boolean => {
+  if (tab.id === "free") return getCardStatus(card) === "lifetime_free";
+  if (tab.tagId) return Array.isArray(card.tags) && card.tags.some((t: any) => Number(t?.id) === tab.tagId);
+  return true;
+};
+
+/** The card's lead benefit, preferring one that belongs to the open tab's category. */
+const getTopBenefit = (card: any, tagId?: number): string => {
   const usps = Array.isArray(card.product_usps) ? card.product_usps : [];
-  const top = [...usps].sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99))[0];
+  const sorted = [...usps].sort((a, b) => (a.priority ?? 99) - (b.priority ?? 99));
+  const top = (tagId && sorted.find((u) => Number(u.tag_id) === tagId)) || sorted[0];
   return (top?.sub_description || top?.header || "").trim();
 };
 
-const TILE_WIDTH = "w-[78vw] max-w-[300px] flex-shrink-0 snap-start";
+/** Swipeable row on phones and tablets, grid on desktop. */
+const TILE_WIDTH = "w-[78vw] max-w-[300px] flex-shrink-0 snap-start lg:w-auto lg:max-w-none";
 
-function TopCardTile({ card }: { card: any }) {
+function TopCardTile({ card, tab }: { card: any; tab: Tab }) {
   const name = card.name.trim();
   const alias = card.seo_card_alias;
-  const status = getCardStatus(card);
-  const benefit = getTopBenefit(card);
+  const benefit = getTopBenefit(card, tab.tagId);
 
   const handleApply = () => {
     analytics.trackCardAction("Apply Now", name);
@@ -41,25 +65,25 @@ function TopCardTile({ card }: { card: any }) {
         <img
           src={card.image || card.card_bg_image || "/placeholder.svg"}
           alt={name}
+          loading="lazy"
           className="w-full h-full object-contain p-5"
           onError={(e) => {
             e.currentTarget.onerror = null;
             e.currentTarget.src = "/placeholder.svg";
           }}
         />
-        {status && (
-          <span className="absolute bottom-3 right-3 sm-chip !bg-white border border-brand-line">
-            {CARD_STATUS_LABEL[status]}
-          </span>
-        )}
       </div>
 
       <div className="p-5 flex flex-col flex-1 gap-3">
         <h3 className="font-serif font-semibold text-lg text-brand-ink leading-snug line-clamp-2">{name}</h3>
         {benefit && <p className="text-sm text-brand-text line-clamp-2">{benefit}</p>}
-        <p className="text-xs text-brand-muted">
-          Joining {feeCalc(card.joining_fee_text).display} · Annual {feeCalc(card.annual_fee_text).display}
-        </p>
+        {getCardStatus(card) === "lifetime_free" ? (
+          <p className="text-sm font-semibold text-brand-positive">Lifetime free</p>
+        ) : (
+          <p className="text-sm text-brand-muted">
+            Joining {feeCalc(card.joining_fee_text).display} · Annual {feeCalc(card.annual_fee_text).display}
+          </p>
+        )}
 
         <div className="flex gap-2 mt-auto pt-1">
           <Link
@@ -87,78 +111,74 @@ function TopCardTile({ card }: { card: any }) {
 }
 
 export default function TopCards() {
-  const [cards, setCards] = useState<any[] | null>(null);
-  const [canScroll, setCanScroll] = useState({ left: false, right: false });
+  const cards = usePriorityCards();
+  const [tab, setTab] = useState<Tab>(TABS[0]);
   const rowRef = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    let active = true;
-    cardService
-      .getPriorityCards()
-      .then((all) => {
-        if (!active) return;
-        setCards(all.filter((c) => c?.name && c?.seo_card_alias).slice(0, CARD_COUNT));
-      })
-      .catch(() => active && setCards([]));
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const updateCanScroll = () => {
-    const row = rowRef.current;
-    if (!row) return;
-    setCanScroll({
-      left: row.scrollLeft > 4,
-      right: row.scrollLeft + row.clientWidth < row.scrollWidth - 4,
-    });
-  };
-
-  useEffect(() => {
-    updateCanScroll();
-    window.addEventListener("resize", updateCanScroll);
-    return () => window.removeEventListener("resize", updateCanScroll);
-  }, [cards]);
-
-  const scroll = (direction: 1 | -1) =>
-    rowRef.current?.scrollBy({ left: direction * rowRef.current.clientWidth * 0.8, behavior: "smooth" });
 
   // Nothing to show (feed failed or returned no cards): hide the section.
   if (cards?.length === 0) return null;
 
+  const tabs = cards ? TABS.filter((t) => cards.some((c) => inTab(c, t))) : TABS;
+  const visible = cards?.filter((c) => inTab(c, tab)).slice(0, CARD_COUNT);
+
+  const selectTab = (next: Tab) => {
+    setTab(next);
+    trackPicksTabSelected(next.label);
+    rowRef.current?.scrollTo({ left: 0 });
+  };
+
   return (
-    <section aria-labelledby="top-cards-heading" className="sm-section !bg-brand-page !py-12 md:!py-16">
+    <section aria-labelledby="top-cards-heading" className="sm-section !bg-brand-page !py-12 md:!py-20">
       <div className="container">
-        <div className="flex items-center justify-between gap-4 mb-6 md:mb-8">
-          <h2 id="top-cards-heading" className="font-serif font-semibold text-2xl md:text-4xl text-brand-ink">
-            Explore cards on {brandConfig.name}
-          </h2>
-          {(canScroll.left || canScroll.right) && (
-            <div className="hidden md:flex gap-2 flex-shrink-0">
-              <button type="button" className="sm-icon-btn disabled:opacity-40" aria-label="Previous cards" disabled={!canScroll.left} onClick={() => scroll(-1)}>
-                <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
-              </button>
-              <button type="button" className="sm-icon-btn disabled:opacity-40" aria-label="More cards" disabled={!canScroll.right} onClick={() => scroll(1)}>
-                <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
-              </button>
-            </div>
-          )}
+        <div className="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 id="top-cards-heading" className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
+              Top cards
+            </h2>
+            <p className="mt-2 text-base text-brand-text">Choose a category to see what each card gives you and what it costs.</p>
+          </div>
+          <Link to={tab.seeAll} className="hidden md:inline-flex items-center gap-1 flex-shrink-0 text-sm font-semibold text-brand-primary hover:underline underline-offset-4">
+            See all{tab.id === "all" ? "" : ` ${tab.label.toLowerCase()}`} cards <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+          </Link>
+        </div>
+
+        <div role="group" aria-label="Filter top cards" className="flex gap-2 overflow-x-auto scrollbar-hide mb-6 md:mb-8 p-1 -m-1">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              aria-pressed={t.id === tab.id}
+              onClick={() => selectTab(t)}
+              className={`px-4 h-11 rounded-md border text-sm font-medium whitespace-nowrap flex-shrink-0 transition-colors ${
+                t.id === tab.id
+                  ? "bg-brand-primary text-white border-brand-primary"
+                  : "bg-white text-brand-text border-brand-line hover:border-brand-primary hover:text-brand-primary"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
 
         <ul
           ref={rowRef}
-          onScroll={updateCanScroll}
           aria-busy={cards === null}
-          className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
+          className="flex lg:grid lg:grid-cols-4 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-hide pb-2"
         >
-          {cards
-            ? cards.map((card) => <TopCardTile key={card.seo_card_alias} card={card} />)
-            : Array.from({ length: 5 }).map((_, i) => (
+          {visible
+            ? visible.map((card) => <TopCardTile key={card.seo_card_alias} card={card} tab={tab} />)
+            : Array.from({ length: CARD_COUNT }).map((_, i) => (
                 <li key={i} aria-hidden className={`${TILE_WIDTH} sm-card h-[372px] animate-pulse overflow-hidden`}>
                   <div className="h-40 bg-brand-surface" />
                 </li>
               ))}
         </ul>
+
+        <div className="mt-6 md:hidden">
+          <Link to={tab.seeAll} className="sm-btn-secondary w-full">
+            See all{tab.id === "all" ? "" : ` ${tab.label.toLowerCase()}`} cards
+          </Link>
+        </div>
       </div>
     </section>
   );

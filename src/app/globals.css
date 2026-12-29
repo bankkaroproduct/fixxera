@@ -12,11 +12,12 @@
        Stored as "R G B" triplets so Tailwind opacity modifiers work
        (see tailwind.config.ts → colors.brand).                           */
     --brand-primary:    31 124 58;    /* #1F7C3A  links, active states, highlights */
-    --brand-lime:       120 197 28;   /* #78C51C  CTA gradient start only */
     --brand-page:       252 253 249;  /* #FCFDF9  page */
     --brand-background: 255 255 255;  /* #FFFFFF  cards, inputs, menus */
     --brand-surface:    243 247 232;  /* #F3F7E8  sections, light panels */
     --brand-ink:        41 44 37;     /* #292C25  headings; dark header on card detail */
+    --brand-deep:       0 76 51;      /* #004C33  dark green from the logo mark; hero background */
+    --brand-tint:       185 214 107;  /* light green of the logo tile; highlight on --brand-deep only */
     --brand-lavender:   120 120 217;  /* #7878D9  small label backgrounds only, at 60% */
     --brand-positive:   31 124 58;    /* savings and "Lifetime Free" */
 
@@ -43,9 +44,7 @@
     --sm-muted: rgb(var(--brand-muted));
     --sm-error: rgb(var(--brand-error));
     --sm-warning: rgb(var(--brand-warning));
-    /* Lime is held to the button's left padding so white label text always sits on #1F7C3A (5.2:1).
-       Fixerra's own button runs the gradient full width, where white on lime is 2.1:1. */
-    --sm-cta-gradient: linear-gradient(94deg, rgb(var(--brand-lime)) 0, rgb(var(--brand-primary)) 24px);
+    --sm-cta-gradient: rgb(var(--brand-primary)); /* solid: white on the lime end of Fixerra's gradient is only 2.1:1 */
 
     --sm-font-serif: var(--font-sans), "Archivo", system-ui, sans-serif; /* headings: sans */
     --sm-font-sans: var(--font-sans), "Archivo", system-ui, sans-serif;
@@ -133,7 +132,7 @@
 
     /* Gradients — flat brand */
     --gradient-primary: linear-gradient(0deg, rgb(var(--brand-background)), rgb(var(--brand-background)));
-    --gradient-accent: var(--sm-cta-gradient);
+    --gradient-accent: linear-gradient(0deg, rgb(var(--brand-primary)), rgb(var(--brand-primary)));
     --gradient-hero: radial-gradient(ellipse at center, rgb(var(--brand-surface)) 0%, transparent 70%);
     --gradient-card: linear-gradient(0deg, rgb(var(--brand-background)), rgb(var(--brand-background)));
     --gradient-shimmer: linear-gradient(90deg, rgb(var(--brand-background) / 0) 0%, rgb(var(--brand-background) / 0.4) 50%, rgb(var(--brand-background) / 0) 100%);

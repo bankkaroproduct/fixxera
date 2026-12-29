@@ -473,7 +473,7 @@ export default function CardDetails() {
                 size="lg"
                 onClick={handleApply}
               >
-                <span className="hidden xs:inline">Apply Now - Instant Decision</span>
+                <span className="hidden xs:inline">Apply Now</span>
                 <span className="xs:hidden">Apply Now</span>
                 <ExternalLink className="ml-1.5 sm:ml-2 w-4 h-4" strokeWidth={1.5} />
               </Button>
@@ -877,9 +877,8 @@ export default function CardDetails() {
         <section className="relative overflow-hidden bg-white border border-brand-line rounded-card p-6 sm:p-8 lg:p-10">
 
           <div className="text-center mb-6 sm:mb-8">
-            <p className="sm-eyebrow mb-2">Fast Approval</p>
-            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-2">Ready to Get Started?</h2>
-            <p className="text-sm sm:text-base text-brand-text">Apply now and get instant decision in 60 seconds</p>
+            <h2 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl mb-2">How to apply</h2>
+            <p className="text-sm sm:text-base text-brand-text">You'll complete the application on the issuer's site.</p>
           </div>
 
           <div className="grid gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8 max-w-4xl mx-auto md:grid-cols-3">
@@ -889,7 +888,7 @@ export default function CardDetails() {
               </div>
               <div className="text-left md:text-center">
                 <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Click Apply Now</p>
-                <p className="text-sm text-brand-text">Start your application</p>
+                <p className="text-sm text-brand-text">We'll take you to the issuer's site</p>
               </div>
             </div>
             <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-line rounded-card p-4 sm:p-6">
@@ -897,8 +896,8 @@ export default function CardDetails() {
                 2
               </div>
               <div className="text-left md:text-center">
-                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Complete KYC Details</p>
-                <p className="text-sm text-brand-text">Submit your documents</p>
+                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Fill in your details</p>
+                <p className="text-sm text-brand-text">Keep your PAN and address proof ready</p>
               </div>
             </div>
             <div className="flex items-center gap-4 md:flex-col md:text-center md:items-center bg-white border border-brand-line rounded-card p-4 sm:p-6">
@@ -906,8 +905,8 @@ export default function CardDetails() {
                 3
               </div>
               <div className="text-left md:text-center">
-                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Get Instant Decision</p>
-                <p className="text-sm text-brand-text">Approval in 60 seconds</p>
+                <p className="font-serif font-semibold text-brand-ink mb-1 text-xl">Wait for the decision</p>
+                <p className="text-sm text-brand-text">The issuer reviews and decides</p>
               </div>
             </div>
           </div>
@@ -918,7 +917,7 @@ export default function CardDetails() {
               </Button>
             ) : (
               <Button size="lg" onClick={handleApply} className="w-full sm:w-auto px-8 touch-target">
-                Apply Now - Get Instant Decision
+                Apply Now
                 <ExternalLink className="ml-2 w-5 h-5" strokeWidth={1.5} />
               </Button>
             )}

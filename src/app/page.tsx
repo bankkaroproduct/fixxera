@@ -5,9 +5,9 @@ import { brandConfig } from "@/config/brand.config";
 import { SITE_URL } from "@/lib/seoUtils";
 
 export const metadata: Metadata = {
-  title: `${brandConfig.name} — Credit Card Expert`,
+  title: `Compare Credit Cards in India | ${brandConfig.name}`,
   description:
-    `Compare credit cards on ${brandConfig.name}. Find cards for rewards, travel, cashback, and lifestyle.`,
+    `Compare credit cards on ${brandConfig.name}. See fees, rewards, lounge access and estimated savings, then apply with the issuer.`,
   robots: "index, follow",
   alternates: { canonical: SITE_URL },
 };

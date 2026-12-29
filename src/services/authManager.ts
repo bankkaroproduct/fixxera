@@ -1,6 +1,7 @@
 class AuthManager {
   private token: string | null = null;
   private expiresAt: Date | null = null;
+  private pending: Promise<string> | null = null;
   private readonly tokenUrl: string;
 
   constructor() {
@@ -13,6 +14,14 @@ class AuthManager {
       return this.token;
     }
 
+    // Callers that arrive while a request is in flight share it (/api/token allows 10 requests a minute)
+    this.pending ??= this.fetchToken().finally(() => {
+      this.pending = null;
+    });
+    return this.pending;
+  }
+
+  private async fetchToken(): Promise<string> {
     try {
       const response = await fetch(this.tokenUrl, {
         method: 'POST',
@@ -30,7 +39,7 @@ class AuthManager {
       if (data.status === 'success' && data.data.jwttoken) {
         this.token = data.data.jwttoken;
         this.expiresAt = new Date(data.data.expiresAt);
-        return this.token;
+        return data.data.jwttoken;
       }
 
       throw new Error('Invalid token response');

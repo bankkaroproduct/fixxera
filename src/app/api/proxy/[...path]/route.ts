@@ -11,6 +11,14 @@ const BK_API_ROUTE_MAP: Record<string, string> = {
   'cg-eligiblity': 'cg-eligiblity',
 };
 
+/** Internal payout fields (bk_commission, commission_percent, ...) that must never reach the browser. */
+const isCommissionField = (key: string) => /commission/i.test(key) && key !== 'commissionable';
+
+const stripCommission = (text: string): unknown =>
+  JSON.parse(text, function (this: unknown, key, value) {
+    return !Array.isArray(this) && isCommissionField(key) ? undefined : value;
+  });
+
 async function proxyRequest(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
@@ -31,7 +39,7 @@ async function proxyRequest(
         fetchInit.headers = { 'Content-Type': 'application/json' };
       }
       const response = await fetch(targetUrl, fetchInit);
-      const data = await response.json().catch(() => ({}));
+      const data = await response.text().then(stripCommission).catch(() => ({}));
       return NextResponse.json(data, { status: response.status });
     } catch (error) {
       console.error('BK API proxy error:', error);
@@ -68,7 +76,7 @@ async function proxyRequest(
     const rawText = await response.text();
     console.log(`[proxy] upstream ${response.status} for ${joinedPath}:`, rawText);
     let data: unknown;
-    try { data = JSON.parse(rawText); } catch { data = { _raw: rawText }; }
+    try { data = stripCommission(rawText); } catch { data = { _raw: rawText }; }
     return NextResponse.json(data, { status: response.status });
   } catch (error) {
     console.error('Partner API proxy error:', error);

@@ -43,7 +43,7 @@ const Footer = () => {
         <div className="space-y-4">
           <div>
             <div className="text-sm text-brand-muted leading-relaxed mb-4">
-              Helping users make smarter credit card decisions with personalized recommendations, detailed comparisons, and expert insights.
+              Compare credit cards by fees, rewards and estimated savings, then apply on the issuer's site.
             </div>
             <div
               className="flex items-center gap-2 cursor-pointer"
@@ -79,7 +79,7 @@ const Footer = () => {
       title: "Get In Touch",
       content: (
         <div className="space-y-3 text-sm text-brand-muted">
-          <p>Have questions? We're here to help!</p>
+          <p>Questions about a card or this site? Write to us.</p>
           <p>
             <span className="sm-caption block mb-0.5">Email Support</span>
             <a href={`mailto:${brandConfig.email}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterEmailClicked(brandConfig.email)}>{brandConfig.email}</a>

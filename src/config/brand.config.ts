@@ -35,7 +35,7 @@ export const brandConfig: BrandConfig = {
   phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '',
   contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.fixerra.in',
   analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--brand-page) / 0.9)',
+  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--brand-page))',
   colors: {
     primaryHue: process.env.NEXT_PUBLIC_PRIMARY_HUE || '165',
     primarySaturation: process.env.NEXT_PUBLIC_PRIMARY_SAT || '63%',

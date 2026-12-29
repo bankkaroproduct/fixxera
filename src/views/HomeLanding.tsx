@@ -6,8 +6,11 @@ import Navigation from "@/components/Navigation";
 import AdvisorToolsGrid from "@/components/AdvisorToolsGrid";
 import Footer from "@/components/Footer";
 import TopCards from "@/components/TopCards";
+import HeroCards from "@/components/HeroCards";
+import HowItWorks from "@/components/HowItWorks";
+import HomeFaq from "@/components/HomeFaq";
+import { usePriorityCards } from "@/hooks/usePriorityCards";
 import { Link } from "@/components/Link";
-import { brandConfig } from "@/config/brand.config";
 import {
   trackHomePageView,
   trackHeroSearchBarFocused,
@@ -16,10 +19,19 @@ import {
   trackHeroExploreAllCardsClicked,
 } from "@/services/journeyTrack";
 
+const SHORTCUTS = [
+  { label: "All cards", to: "/cards" },
+  { label: "Lifetime free", to: "/cards?fee=free" },
+  { label: "Travel", to: "/cards?category=travel" },
+  { label: "Shopping", to: "/cards?category=shopping" },
+  { label: "Fuel", to: "/cards?category=fuel" },
+];
+
 // ── Page ─────────────────────────────────────────────────────────────────────
 const HomeLanding = () => {
   const [query, setQuery] = useState("");
   const router = useRouter();
+  const cards = usePriorityCards();
 
   useEffect(() => {
     trackHomePageView();
@@ -40,53 +52,51 @@ const HomeLanding = () => {
 
       <main className="flex-1">
         {/* ── Hero ── */}
-        <section className="sm-hero-bg relative overflow-hidden flex items-center min-h-[560px] pt-[152px] pb-20 lg:pb-28">
-          <div className="container relative z-10 flex flex-col items-center text-center max-w-[896px] mx-auto">
-            <p className="sm-eyebrow mb-5">
-              Credit Cards on {brandConfig.name}
-            </p>
+        <section className="brand-on-dark bg-brand-deep overflow-hidden pt-[72px]">
+          <div className="container grid lg:grid-cols-2 items-center gap-8 py-14 lg:py-16">
+            <div>
+              <h1 className="font-serif font-semibold text-[42px] leading-[1.05] md:text-[64px] tracking-[-0.03em] text-balance !text-white mb-6">
+                Find the credit card that fits <span className="text-brand-tint">how you spend</span>
+              </h1>
 
-            <h1 className="font-serif font-semibold text-4xl leading-[45px] md:text-5xl md:leading-tight lg:text-[56px] tracking-[-0.025em] text-brand-ink mb-6">
-              Build Wealth Through{" "}
-              <em className="sm-accent">Smarter</em> Credit Cards
-            </h1>
+              <p className="text-lg md:text-xl text-white/85 text-balance mb-8">
+                Compare fees, rewards and lounge access{cards?.length ? ` on ${cards.length} cards` : ""}.
+              </p>
 
-            <p className="text-base text-brand-text mb-10 max-w-[672px]">
-              Learn which cards work best for you. No bias. No spam.
-            </p>
-
-            {/* Search bar */}
-            <div className="w-full max-w-lg">
-              <div className="flex items-center gap-2 bg-white rounded-md p-1.5 border border-brand-line-strong focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-colors">
-                <div className="relative flex-1">
-                  <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-accent" />
+              <div className="flex items-center gap-2 max-w-[560px] bg-white rounded-panel p-1.5">
+                <div className="relative flex-1 min-w-0">
+                  <Search strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-brand-muted" />
                   <input
                     value={query}
                     onChange={(e) => { setQuery(e.target.value); trackSearchQueryTyped(e.target.value); }}
                     onFocus={() => trackHeroSearchBarFocused()}
                     onKeyDown={handleKeyDown}
-                    placeholder="Search by card name or bank…"
-                    className="w-full pl-11 pr-2 h-11 text-sm text-brand-ink bg-transparent outline-none placeholder:text-brand-muted"
+                    aria-label="Search by card name or bank"
+                    placeholder="Search card or bank"
+                    className="w-full pl-11 pr-2 h-12 text-base text-brand-ink bg-transparent rounded-md !outline-none placeholder:text-brand-muted"
                   />
                 </div>
-                <button
-                  onClick={handleSearch}
-                  className="sm-btn-primary flex-shrink-0 !px-6 sm:!px-8"
-                >
+                <button onClick={handleSearch} className="sm-btn-primary flex-shrink-0 h-12 !px-6">
                   Search
                 </button>
               </div>
 
-              <div className="mt-5 flex justify-center">
-                <Link
-                  to="/cards"
-                  className="sm-btn-secondary"
-                  onClick={() => trackHeroExploreAllCardsClicked('hero')}
-                >
-                  Explore All Cards →
-                </Link>
-              </div>
+              <ul aria-label="Browse cards" className="mt-5 flex flex-wrap gap-2 max-w-[560px]">
+                {SHORTCUTS.map((s) => (
+                  <li key={s.to}>
+                    <Link
+                      to={s.to}
+                      className="inline-flex items-center h-11 px-4 rounded-md border border-white/30 text-sm font-medium text-white hover:bg-white hover:text-brand-deep transition-colors"
+                      onClick={() => trackHeroExploreAllCardsClicked(`hero_${s.label.toLowerCase().replace(/ /g, "_")}`)}
+                    >
+                      {s.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            <HeroCards />
           </div>
         </section>
 
@@ -95,6 +105,10 @@ const HomeLanding = () => {
 
         {/* ── Tools ── */}
         <AdvisorToolsGrid />
+
+        <HowItWorks />
+
+        <HomeFaq />
       </main>
 
       <Footer />

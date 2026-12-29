@@ -1,5 +1,4 @@
 "use client";
-import { brandConfig } from "@/config/brand.config";
 import { ArrowRight, Sparkles, Swords, LayoutGrid } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "@/components/Link";
@@ -15,7 +14,8 @@ const tools = [
     icon: Sparkles,
     title: "Super Card Genius",
     description:
-      "Get AI-powered recommendations for the perfect credit card based on your spending habits.",
+      "Enter what you spend each month and see cards ranked by estimated yearly savings.",
+    cta: "Enter my spends",
     to: "/card-genius",
     onTrack: () => trackHomepageSuperCardGeniusClicked("Super Card Genius", "tools_section"),
   },
@@ -23,7 +23,8 @@ const tools = [
     icon: Swords,
     title: "Beat My Card",
     description:
-      "Find a better card than the one you already have — compare benefits, fees, and rewards instantly.",
+      "Choose the card you have now and see whether another one would save you more.",
+    cta: "Check my card",
     to: "/beat-my-card",
     onTrack: () => trackHomepageBeatMyCardClicked("Beat My Card", "tools_section"),
   },
@@ -31,7 +32,8 @@ const tools = [
     icon: LayoutGrid,
     title: "Category Card Genius",
     description:
-      "Discover the best credit card for any spending category — fuel, travel, groceries, and more.",
+      "Pick one category, such as fuel or groceries, and see the top three cards for it.",
+    cta: "Choose a category",
     to: "/card-genius-category",
     onTrack: () => trackHomepageCategoryCardGeniusClicked("Category Card Genius", "tools_section"),
   },
@@ -61,14 +63,11 @@ const AdvisorToolsGrid = () => {
     <section ref={sectionRef} className="sm-section">
       <div className="container">
         <div className="text-center mb-12">
-          <p className="sm-eyebrow mb-3">
-            {brandConfig.name} Toolkit
-          </p>
           <h2 className="font-serif font-semibold text-3xl md:text-4xl text-brand-ink">
-            Powerful Financial Tools
+            Not sure which card to pick?
           </h2>
           <p className="mt-4 text-base text-brand-text max-w-[672px] mx-auto">
-            Everything you need to make smarter credit card decisions.
+            Start with your spending, the card you already have, or a single category.
           </p>
         </div>
 
@@ -94,7 +93,7 @@ const AdvisorToolsGrid = () => {
               </p>
 
               <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary group-hover:gap-2 transition-all">
-                Try Now <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                {tool.cta} <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </span>
             </Link>
           ))}

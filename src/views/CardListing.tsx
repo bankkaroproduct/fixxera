@@ -160,7 +160,7 @@ const CardListing = () => {
   const [filters, setFilters] = useState({
     banks_ids: [] as number[],
     card_networks: [] as string[],
-    annualFees: "",
+    annualFees: searchParams.get("fee") === "free" ? "free" : "",
     credit_score: "",
     sort_by: "priority",
     // Empty string by default, can be "recommended", "annual_savings", or "annual_fees"

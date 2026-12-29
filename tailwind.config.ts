@@ -112,6 +112,8 @@ export default {
           "primary-hover": "rgb(var(--brand-primary-hover) / <alpha-value>)",
           page: "rgb(var(--brand-page) / <alpha-value>)",
           background: "rgb(var(--brand-background) / <alpha-value>)",
+          deep: "rgb(var(--brand-deep) / <alpha-value>)",
+          tint: "rgb(var(--brand-tint) / <alpha-value>)",
           surface: "rgb(var(--brand-surface) / <alpha-value>)",
           ink: "rgb(var(--brand-ink) / <alpha-value>)",
           positive: "rgb(var(--brand-positive) / <alpha-value>)",

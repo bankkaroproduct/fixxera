@@ -831,18 +831,18 @@ const BeatMyCard = () => {
     const trustSignals = [
       {
         icon: <Shield className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
-        title: '100% Secure',
-        subtitle: 'Your data stays encrypted'
+        title: 'Estimated savings',
+        subtitle: 'Based on the spends you entered'
       },
       {
         icon: <Zap className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
-        title: 'Instant Approval',
-        subtitle: 'Decision in 60 seconds'
+        title: 'The issuer decides',
+        subtitle: 'Approval depends on their checks'
       },
       {
         icon: <CheckCircle2 className="w-5 h-5 text-brand-accent" strokeWidth={1.5} />,
-        title: 'Zero Joining Fee',
-        subtitle: 'Free application & cancellation'
+        title: 'Check the terms',
+        subtitle: 'Confirm fees before you apply'
       }
     ];
 
