@@ -95,7 +95,6 @@ export default function CardDetails() {
   const [showFixedCTA, setShowFixedCTA] = useState(false);
   const [selectedBenefitCategory, setSelectedBenefitCategory] = useState<string>('All');
   const [showEligibilityDialog, setShowEligibilityDialog] = useState(false);
-  const [eligibilitySubmitted, setEligibilitySubmitted] = useState(false);
   const [isComparePanelOpen, setIsComparePanelOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const { toggleCard, isSelected, startComparisonWith } = useComparison();
@@ -247,11 +246,7 @@ export default function CardDetails() {
     if (!card) return;
     analytics.trackCardAction('Apply Now', card.name);
     trackCardDetailsApplyNowClicked(card.seo_card_alias, card.name);
-    if (eligibilitySubmitted) {
-      await redirectToCardApplication(card);
-      return;
-    }
-    setShowEligibilityDialog(true);
+    await redirectToCardApplication(card);
   };
 
   if (loading) {
@@ -961,14 +956,7 @@ export default function CardDetails() {
       {/* Eligibility Dialog */}
       <EligibilityDialog
         open={showEligibilityDialog}
-        onOpenChange={(open) => {
-          setShowEligibilityDialog(open);
-          if (!open && !eligibilitySubmitted) {
-            toast.error('Please complete eligibility check to apply for a card.');
-          }
-        }}
-        onEligibilityComplete={() => setEligibilitySubmitted(true)}
-        onEligibilityReset={() => setEligibilitySubmitted(false)}
+        onOpenChange={setShowEligibilityDialog}
         cardAlias={alias || ''}
         cardName={card.name}
         networkUrl={card.network_url || card.card_apply_link || ''}

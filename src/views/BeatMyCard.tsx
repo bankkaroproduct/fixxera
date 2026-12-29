@@ -14,7 +14,6 @@ import { trackBmcApplyNowClicked, trackBmcPageView, trackBmcCardSelected, trackB
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import EligibilityDialog from "@/components/EligibilityDialog";
 import { getCardStatus, isApplyDisabled, CARD_STATUS_LABEL } from '@/utils/cardStatus';
 interface CategorySavings {
   category: string;
@@ -233,8 +232,6 @@ const BeatMyCard = () => {
   const [userCardData, setUserCardData] = useState<Card | null>(null);
   const [geniusCardData, setGeniusCardData] = useState<Card | null>(null);
   const [categorySavings, setCategorySavings] = useState<CategorySavings[]>([]);
-  const [pendingApplyCard, setPendingApplyCard] = useState<any>(null);
-  const [applyEligibilityDone, setApplyEligibilityDone] = useState(false);
   const resultsViewTracked = useRef(false);
   useEffect(() => {
     trackBmcPageView('beat_my_card');
@@ -307,11 +304,7 @@ const BeatMyCard = () => {
     analytics.trackCardAction('Apply Now', card.name);
     analytics.trackBeatSelect(card.name);
     trackBmcApplyNowClicked(selectedCard?.name, card.seo_card_alias, card.name);
-    if (applyEligibilityDone) {
-      await redirectToCardApplication(card);
-      return;
-    }
-    setPendingApplyCard(card);
+    await redirectToCardApplication(card);
   };
   const calculateResults = async () => {
     if (!selectedCard) {
@@ -1130,22 +1123,6 @@ const BeatMyCard = () => {
             </section>
           </div>
         </div>
-        <EligibilityDialog
-          open={!!pendingApplyCard}
-          onOpenChange={(open) => {
-            if (!open) {
-              if (!applyEligibilityDone) {
-                toast.error('Please complete eligibility check to apply for a card.');
-              }
-              setPendingApplyCard(null);
-            }
-          }}
-          onEligibilityComplete={() => setApplyEligibilityDone(true)}
-          onEligibilityReset={() => setApplyEligibilityDone(false)}
-          cardAlias={pendingApplyCard?.seo_card_alias || pendingApplyCard?.card_alias || ''}
-          cardName={pendingApplyCard?.name || pendingApplyCard?.card_name || ''}
-          networkUrl={pendingApplyCard?.network_url || pendingApplyCard?.cg_network_url || pendingApplyCard?.ck_store_url || pendingApplyCard?.card_apply_link || ''}
-        />
         <Footer />
       </>
     );

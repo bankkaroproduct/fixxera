@@ -46,9 +46,10 @@ export interface RedirectParams {
 /**
  * Opens the redirect interstitial page in a new tab
  * @param params - Redirect parameters including bank and card details
+ * @param targetWindow - Tab already opened during the click, to load the page in instead of opening a new one
  * @returns Window object of the newly opened tab, or null if blocked
  */
-export const openRedirectInterstitial = (params: RedirectParams): Window | null => {
+export const openRedirectInterstitial = (params: RedirectParams, targetWindow?: Window): Window | null => {
   const { bankName, bankLogo, cardName, cardId } = params;
   const normalizedNetworkUrl = (() => {
     if (!params.networkUrl) return '';
@@ -114,6 +115,11 @@ export const openRedirectInterstitial = (params: RedirectParams): Window | null 
 
   // Open in new tab - NEVER modify the current page
   try {
+    if (targetWindow) {
+      targetWindow.location.replace(interstitialUrl);
+      return targetWindow;
+    }
+
     // 'noopener' prevents the new tab from accessing window.opener (stops tabnapping attacks).
     // We intentionally do NOT add 'noreferrer' here because noreferrer implies noopener AND
     // forces window.open to return null even for same-origin URLs, which breaks popup-blocked
@@ -281,6 +287,15 @@ export const redirectToCardApplication = async (card: any, overrides: Partial<Re
     return false;
   }
 
+  // Open the tab now, while the click still counts as a user gesture. Safari blocks
+  // window.open() once we have awaited the tracking calls below.
+  const applyWindow = window.open('', '_blank');
+  if (!applyWindow) {
+    toast.error('Please allow pop-ups for this site to continue to the application.');
+    return false;
+  }
+  applyWindow.opener = null; // same tabnapping protection as 'noopener'
+
   // Import here to avoid circular dependency
   const { getTrackedLink, trackRedirectToUrl } = await import('@/services/journeyTrack');
 
@@ -300,9 +315,15 @@ export const redirectToCardApplication = async (card: any, overrides: Partial<Re
     networkUrl: finalUrl,
     bankName: overrides.bankName ?? extractBankName(card),
     bankLogo: overrides.bankLogo ?? extractBankLogo(card),
-    cardName: overrides.cardName ?? card?.name ?? 'Credit Card',
+    cardName: overrides.cardName ?? card?.name ?? card?.card_name ?? 'Credit Card',
     cardId: overrides.cardId ?? card?.id
-  });
+  }, applyWindow);
 
-  return Boolean(windowRef);
+  if (!windowRef) {
+    applyWindow.close();
+    toast.error('Application link is not available for this card. Please check back later.');
+    return false;
+  }
+
+  return true;
 };

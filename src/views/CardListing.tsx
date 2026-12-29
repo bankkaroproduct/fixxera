@@ -46,7 +46,6 @@ import {
   trackComparePanelViewed,
   trackCompareNowClicked,
 } from "@/services/journeyTrack";
-import EligibilityDialog from "@/components/EligibilityDialog";
 import { feeCalc } from "@/lib/feeUtils";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -140,8 +139,6 @@ const CardListing = () => {
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
   const [eligibilitySubmitted, setEligibilitySubmitted] = useState(false);
   const [eligibleCardAliases, setEligibleCardAliases] = useState<string[]>([]);
-  const [pendingApplyCard, setPendingApplyCard] = useState<any>(null);
-  const [applyEligibilityDone, setApplyEligibilityDone] = useState(false);
   const [showGeniusDialog, setShowGeniusDialog] = useState(false);
   const [geniusSpendingData, setGeniusSpendingData] = useState<SpendingData | null>(null);
   const [cardSavings, setCardSavings] = useState<Record<string, Record<string, number>>>({});
@@ -764,11 +761,7 @@ const CardListing = () => {
   const handleApplyClick = async (card: any) => {
     analytics.trackCardAction('Apply Now', card.name);
     trackListingApplyNowClicked(card.seo_card_alias);
-    if (applyEligibilityDone) {
-      await redirectToCardApplication(card);
-      return;
-    }
-    setPendingApplyCard(card);
+    await redirectToCardApplication(card);
   };
 
   // Filter sidebar component
@@ -1542,25 +1535,6 @@ const CardListing = () => {
 
     {/* Genius Dialog */}
     <GeniusDialog open={showGeniusDialog} onOpenChange={setShowGeniusDialog} category={filters.category} onSubmit={handleGeniusSubmit} />
-
-    {/* Eligibility Dialog for Apply Now */}
-    <EligibilityDialog
-      open={!!pendingApplyCard}
-      onOpenChange={(open) => {
-        if (!open) {
-          if (!applyEligibilityDone) {
-            toast.error('Please complete eligibility check to apply for a card.');
-          }
-          setPendingApplyCard(null);
-        }
-      }}
-      onEligibilityComplete={() => setApplyEligibilityDone(true)}
-      onEligibilityReset={() => setApplyEligibilityDone(false)}
-      cardAlias={pendingApplyCard?.seo_card_alias || pendingApplyCard?.card_alias || getCardAlias(pendingApplyCard) || ''}
-      cardName={pendingApplyCard?.name || pendingApplyCard?.card_name || ''}
-      networkUrl={pendingApplyCard?.network_url || pendingApplyCard?.cg_network_url || pendingApplyCard?.ck_store_url || pendingApplyCard?.card_apply_link || ''}
-      initialValues={eligibilitySubmitted ? eligibility : undefined}
-    />
 
 {/* Comparison Pill - visible on mobile & desktop */}
     <ComparePill />

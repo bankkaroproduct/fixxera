@@ -19,7 +19,6 @@ import {
   trackScgResultCardClicked,
   trackScgResetClicked,
 } from "@/services/journeyTrack";
-import EligibilityDialog from "@/components/EligibilityDialog";
 import { enrichCardGeniusResults, CardGeniusResult } from "@/lib/cardGenius";
 import { getCardStatus, isApplyDisabled, CARD_STATUS_LABEL } from "@/utils/cardStatus";
 import { feeCalc } from "@/lib/feeUtils";
@@ -246,10 +245,6 @@ const CardGenius = () => {
   const [breakdownView, setBreakdownView] = useState<'yearly' | 'monthly'>('yearly');
   const [showWelcomeDialog, setShowWelcomeDialog] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-
-  // Apply Now eligibility gate
-  const [pendingApplyCard, setPendingApplyCard] = useState<any>(null);
-  const [applyEligibilityDone, setApplyEligibilityDone] = useState(false);
 
   // Eligibility states
   const [eligibilityOpen, setEligibilityOpen] = useState(false);
@@ -479,11 +474,7 @@ const CardGenius = () => {
   const handleApplyFromDetail = async () => {
     if (!selectedCard) return;
     trackScgApplyNowClicked(selectedCard.card_name, selectedCard.seo_card_alias);
-    if (applyEligibilityDone) {
-      await redirectToCardApplication(selectedCard);
-      return;
-    }
-    setPendingApplyCard(selectedCard);
+    await redirectToCardApplication(selectedCard);
   };
   const handleCardSelect = (card: CardGeniusResult, position?: number) => {
     trackScgResultCardClicked(card.seo_card_alias, card.card_name, position);
@@ -500,11 +491,7 @@ const CardGenius = () => {
       event.preventDefault();
     }
     trackScgApplyNowClicked(card.card_name, card.seo_card_alias);
-    if (applyEligibilityDone) {
-      await redirectToCardApplication(card);
-      return;
-    }
-    setPendingApplyCard(card);
+    await redirectToCardApplication(card);
   };
   const handlePrev = () => {
     if (currentStep > 0) {
@@ -791,22 +778,6 @@ const CardGenius = () => {
             </Button>
           )}
         </main>
-        <EligibilityDialog
-          open={!!pendingApplyCard}
-          onOpenChange={(open) => {
-            if (!open) {
-              if (!applyEligibilityDone) {
-                toast({ title: "Eligibility Required", description: "Please complete eligibility check to apply for a card.", variant: "destructive" });
-              }
-              setPendingApplyCard(null);
-            }
-          }}
-          onEligibilityComplete={() => setApplyEligibilityDone(true)}
-          onEligibilityReset={() => setApplyEligibilityDone(false)}
-          cardAlias={pendingApplyCard?.seo_card_alias || pendingApplyCard?.card_alias || ''}
-          cardName={pendingApplyCard?.card_name || pendingApplyCard?.name || ''}
-          networkUrl={pendingApplyCard?.network_url || pendingApplyCard?.cg_network_url || pendingApplyCard?.ck_store_url || pendingApplyCard?.card_apply_link || ''}
-        />
         <Footer />
       </div>;
     }
@@ -1764,22 +1735,6 @@ const CardGenius = () => {
         </div>
       </main>
     </div>
-    <EligibilityDialog
-      open={!!pendingApplyCard}
-      onOpenChange={(open) => {
-        if (!open) {
-          if (!applyEligibilityDone) {
-            toast({ title: "Eligibility Required", description: "Please complete eligibility check to apply for a card.", variant: "destructive" });
-          }
-          setPendingApplyCard(null);
-        }
-      }}
-      onEligibilityComplete={() => setApplyEligibilityDone(true)}
-      onEligibilityReset={() => setApplyEligibilityDone(false)}
-      cardAlias={pendingApplyCard?.seo_card_alias || pendingApplyCard?.card_alias || ''}
-      cardName={pendingApplyCard?.card_name || pendingApplyCard?.name || ''}
-      networkUrl={pendingApplyCard?.network_url || pendingApplyCard?.cg_network_url || pendingApplyCard?.ck_store_url || pendingApplyCard?.card_apply_link || ''}
-    />
     <Footer />
   </>;
 };
