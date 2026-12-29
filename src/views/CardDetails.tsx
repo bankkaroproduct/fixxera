@@ -251,7 +251,7 @@ export default function CardDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white pt-24 md:pt-28">
+      <div className="min-h-screen bg-brand-page pt-24 md:pt-28">
         <Navigation />
         <div className="container mx-auto px-4 py-20">
           <div className="flex items-center justify-center">
@@ -264,7 +264,7 @@ export default function CardDetails() {
 
   if (!card) {
     return (
-      <div className="min-h-screen bg-white pt-24 md:pt-28">
+      <div className="min-h-screen bg-brand-page pt-24 md:pt-28">
         <Navigation />
         <div className="container mx-auto px-4 py-20 text-center">
           <h1 className="text-2xl font-serif font-semibold text-brand-ink mb-4">Card not found</h1>
@@ -301,7 +301,7 @@ export default function CardDetails() {
     : card.product_benefits?.filter(b => b.benefit_type === selectedBenefitCategory);
 
   return (
-    <div className="min-h-screen bg-white pt-24 md:pt-28">
+    <div className="min-h-screen bg-brand-page pt-24 md:pt-28">
       <Navigation />
 
       {/* Back Button & Breadcrumb */}
@@ -333,7 +333,7 @@ export default function CardDetails() {
       {/* Hero Section */}
       <section
         ref={heroRef}
-        className="pp-on-dark relative overflow-hidden py-12 md:py-20 bg-brand-ink"
+        className="brand-on-dark relative overflow-hidden py-12 md:py-20 bg-brand-ink"
       >
         <div className="section-shell">
           <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-8 items-center">
@@ -820,7 +820,7 @@ export default function CardDetails() {
                       <button
                         key={category}
                         onClick={() => setSelectedBenefitCategory(category)}
-                        className={`px-5 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors border ${isActive
+                        className={`px-5 py-2.5 rounded-md text-sm font-medium whitespace-nowrap transition-colors border ${isActive
                           ? 'bg-brand-primary text-white border-brand-primary'
                           : 'bg-white text-brand-text hover:bg-brand-surface border-brand-line'
                           }`}

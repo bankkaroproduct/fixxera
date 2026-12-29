@@ -122,7 +122,7 @@ export const SpendingInput = ({
           value={localValue}
           onChange={handleSliderChange}
           style={{
-            background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${percentage}%, rgb(var(--pp-surface)) ${percentage}%, rgb(var(--pp-surface)) 100%)`
+            background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${percentage}%, rgb(var(--brand-surface)) ${percentage}%, rgb(var(--brand-surface)) 100%)`
           }}
           className="w-full h-2.5 sm:h-2 rounded-full appearance-none cursor-pointer touch-target
                    [&::-webkit-slider-thumb]:appearance-none

@@ -106,21 +106,22 @@ export default {
           500: "hsl(var(--info-500))",
           700: "hsl(var(--info-700))",
         },
-        // PiePay palette — values live in src/app/globals.css (--pp-*). Opacity modifiers work, e.g. bg-brand-ink/30.
+        // Fixerra palette — values live in src/app/globals.css (--brand-*). Opacity modifiers work, e.g. bg-brand-ink/30.
         brand: {
-          primary: "rgb(var(--pp-primary) / <alpha-value>)",
-          "primary-hover": "rgb(var(--pp-primary-hover) / <alpha-value>)",
-          background: "rgb(var(--pp-background) / <alpha-value>)",
-          surface: "rgb(var(--pp-surface) / <alpha-value>)",
-          ink: "rgb(var(--pp-ink) / <alpha-value>)",
-          positive: "rgb(var(--pp-positive) / <alpha-value>)",
-          text: "rgb(var(--pp-text) / <alpha-value>)",
-          muted: "rgb(var(--pp-muted) / <alpha-value>)",
-          line: "rgb(var(--pp-line) / <alpha-value>)",
-          "line-strong": "rgb(var(--pp-line-strong) / <alpha-value>)",
-          accent: "rgb(var(--pp-accent) / <alpha-value>)",
-          warning: "rgb(var(--pp-warning) / <alpha-value>)",
-          error: "rgb(var(--pp-error) / <alpha-value>)",
+          primary: "rgb(var(--brand-primary) / <alpha-value>)",
+          "primary-hover": "rgb(var(--brand-primary-hover) / <alpha-value>)",
+          page: "rgb(var(--brand-page) / <alpha-value>)",
+          background: "rgb(var(--brand-background) / <alpha-value>)",
+          surface: "rgb(var(--brand-surface) / <alpha-value>)",
+          ink: "rgb(var(--brand-ink) / <alpha-value>)",
+          positive: "rgb(var(--brand-positive) / <alpha-value>)",
+          text: "rgb(var(--brand-text) / <alpha-value>)",
+          muted: "rgb(var(--brand-muted) / <alpha-value>)",
+          line: "rgb(var(--brand-line) / <alpha-value>)",
+          "line-strong": "rgb(var(--brand-line-strong) / <alpha-value>)",
+          accent: "rgb(var(--brand-accent) / <alpha-value>)",
+          warning: "rgb(var(--brand-warning) / <alpha-value>)",
+          error: "rgb(var(--brand-error) / <alpha-value>)",
         },
       },
       backgroundImage: {
@@ -142,11 +143,11 @@ export default {
         'card-hover': 'var(--shadow-card-hover)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
-        // Headings use the sans family too (the serif was Steady Money's style). Swap here if PiePay supplies a heading font.
-        serif: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
+        // Headings use Archivo too
+        serif: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
         // No monospace face in the brand; numeric inputs use the UI sans
-        mono: ['var(--font-sans)', '"Noto Sans"', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-sans)', '"Archivo"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

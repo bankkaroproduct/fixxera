@@ -152,10 +152,7 @@ const MobileMenuOverlay = ({
           {/* Header */}
           <div className="flex items-center justify-between px-6 pt-4 pb-3 border-b border-brand-line">
             <div className="flex items-center gap-3 min-w-0">
-              {logoSrc && <img src={logoSrc} alt="" className="h-9 w-auto flex-shrink-0 object-contain" />}
-              <span className="font-serif text-lg text-brand-ink truncate">
-                {brandConfig.name}
-              </span>
+              <img src={logoSrc} alt={brandConfig.name} className="h-9 w-auto flex-shrink-0 object-contain" />
             </div>
             <button
               ref={firstFocusRef}
@@ -324,9 +321,8 @@ const Navigation = () => {
     <div className="container mx-auto overflow-visible">
       <div className="flex h-[72px] items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-2.5 min-w-0" onClick={() => trackNavLogoClicked()}>
-          {/* Mark is decorative: the name beside it carries the accessible label */}
-          {brandConfig.logo && <img src={brandConfig.logo} alt="" className="h-12 w-auto -mr-1 flex-shrink-0 object-contain" />}
-          <span className="font-sans font-semibold text-xl text-brand-ink">{brandConfig.name}</span>
+          {/* Full lockup (icon + wordmark); never retype the name beside it */}
+          <img src={brandConfig.logo} alt={brandConfig.name} className="h-9 w-auto flex-shrink-0 object-contain" />
         </Link>
 
         {/* Desktop Navigation */}

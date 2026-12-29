@@ -45,7 +45,7 @@ const BlogsGrid = () => {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap ${
                 selectedCategory === cat
                   ? "bg-brand-primary text-white border border-brand-primary"
                   : "bg-white text-brand-text border border-brand-line hover:bg-brand-surface"

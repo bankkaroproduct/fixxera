@@ -57,7 +57,7 @@ const BlogPost = () => {
 
   if (!blog) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white px-4">
+      <div className="min-h-screen flex items-center justify-center bg-brand-page px-4">
         <div className="text-center">
           <h1 className="font-serif font-semibold text-3xl sm:text-4xl mb-4 text-brand-ink">Blog post not found</h1>
           <Button onClick={() => router.push('/')} size="lg">Go back home</Button>
@@ -200,7 +200,7 @@ const BlogPost = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-brand-page">
       {/* Hero image (clean, no overlay) */}
       <div className="relative h-[40vh] sm:h-[45vh] md:h-[400px] overflow-hidden bg-brand-surface">
         <img src={blog.image} alt={blog.title} className="w-full h-full object-cover" />

@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/seoUtils";
 export const metadata: Metadata = {
   title: `${brandConfig.name} — Credit Card Expert`,
   description:
-    `Expert credit card recommendations by ${brandConfig.name}. Discover India's best credit cards for rewards, travel, cashback, and lifestyle.`,
+    `Compare credit cards on ${brandConfig.name}. Find cards for rewards, travel, cashback, and lifestyle.`,
   robots: "index, follow",
   alternates: { canonical: SITE_URL },
 };

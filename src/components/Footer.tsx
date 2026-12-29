@@ -84,16 +84,17 @@ const Footer = () => {
             <span className="sm-caption block mb-0.5">Email Support</span>
             <a href={`mailto:${brandConfig.email}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterEmailClicked(brandConfig.email)}>{brandConfig.email}</a>
           </p>
-          <p>
-            <span className="sm-caption block mb-0.5">Contact Support</span>
-            <a href={`tel:+91${brandConfig.phone}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterQuickLinkClicked('Contact Support Phone')}>{brandConfig.phone}</a>
-          </p>
+          {brandConfig.phone && (
+            <p>
+              <span className="sm-caption block mb-0.5">Contact Support</span>
+              <a href={`tel:+91${brandConfig.phone}`} className="hover:text-brand-primary transition-colors" onClick={() => trackFooterQuickLinkClicked('Contact Support Phone')}>{brandConfig.phone}</a>
+            </p>
+          )}
           <p>
             <a href={brandConfig.contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-primary font-medium hover:underline underline-offset-4" onClick={() => trackFooterQuickLinkClicked('Contact Us')}>
-              Contact Us <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
+              Visit {brandConfig.name} <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />
             </a>
           </p>
-          <p>Available Mon–Sat, 9:00 AM to 11:59 PM to assist you with your credit card queries.</p>
         </div>
       )
     }

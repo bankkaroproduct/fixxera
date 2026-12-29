@@ -801,7 +801,7 @@ const CardListing = () => {
           id: 'travel',
           label: 'Travel',
           icon: Plane
-        }].map(cat => <label key={cat.id} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-full bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        }].map(cat => <label key={cat.id} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="radio" name="category" className="accent-brand-primary w-5 h-5" checked={filters.category === cat.id} onChange={() => handleFilterChange('category', cat.id)} />
           <cat.icon className="w-4 h-4 text-brand-accent" strokeWidth={1.5} />
           <span className="text-sm text-brand-text flex-1">{cat.label}</span>
@@ -834,7 +834,7 @@ const CardListing = () => {
         }, {
           label: '₹5,001+',
           value: '5001+'
-        }].map(fee => <label key={fee.value} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-full bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        }].map(fee => <label key={fee.value} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="radio" name="annualFee" className="accent-brand-primary w-5 h-5" checked={filters.annualFees === fee.value} onChange={() => handleFilterChange('annualFees', fee.value)} />
           <span className="text-sm text-brand-text">{fee.label}</span>
         </label>)}
@@ -876,7 +876,7 @@ const CardListing = () => {
         <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 space-y-2 pl-1">
-        {['VISA', 'Mastercard', 'RuPay', 'AmericanExpress'].map(network => <label key={network} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-full bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        {['VISA', 'Mastercard', 'RuPay', 'AmericanExpress'].map(network => <label key={network} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="checkbox" className="accent-brand-primary w-5 h-5" checked={filters.card_networks.includes(network)} onChange={e => {
             if (e.target.checked) {
               trackFilterNetworkSelected(network);
@@ -899,7 +899,7 @@ const CardListing = () => {
         <ChevronDown className="w-4 h-4 text-brand-accent transition-transform ui-expanded:rotate-180" strokeWidth={1.5} />
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-2 space-y-2 pl-1 max-h-80 overflow-y-auto pr-1">
-        {bankOptions.map(bank => <label key={bank.name} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-full bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
+        {bankOptions.map(bank => <label key={bank.name} className="filter-option flex items-center gap-3 cursor-pointer px-4 py-3 transition-colors touch-target rounded-md bg-white border-brand-line hover:border-brand-line-strong hover:bg-brand-surface has-[:checked]:bg-brand-surface has-[:checked]:border-brand-primary">
           <input type="checkbox" className="accent-brand-primary w-5 h-5" checked={selectedBanks.includes(bank.name)} onChange={e => toggleBank(bank.name, e.target.checked)} />
           <span className="text-sm text-brand-text flex-1">{bank.name}</span>
           <span className="text-xs text-brand-muted">{bank.count}</span>
@@ -908,16 +908,16 @@ const CardListing = () => {
     </Collapsible>}
 
   </div>;
-  return <div className="min-h-screen bg-white">
+  return <div className="min-h-screen bg-brand-page">
     <Navigation />
 
     {/* Hero Search */}
-    <section ref={heroRef} className="hero-card-listing sm-hero-bg pt-24 sm:pt-28 pb-8 sm:pb-12 bg-white">
+    <section ref={heroRef} className="hero-card-listing sm-hero-bg pt-24 sm:pt-28 pb-8 sm:pb-12">
       <div className="section-shell">
         {/* Mobile & Desktop unified layout */}
         <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8 space-y-2 sm:space-y-3 px-4 hero-card-listing-header">
           <h1 className="hero-card-listing-title font-serif font-semibold text-brand-ink text-4xl md:text-5xl lg:text-[56px] leading-tight tracking-[-0.025em]">
-            Discover India's Best Credit&nbsp;Cards
+            Discover India's Credit&nbsp;Cards
           </h1>
         </div>
 
@@ -935,7 +935,7 @@ const CardListing = () => {
                   trackDiscoverSearchQueryTyped(e.target.value);
                 }}
                 onKeyDown={e => e.key === 'Enter' && handleSearch()}
-                className="hero-card-listing-input pl-10 sm:pl-12 pr-10 sm:pr-12 h-12 sm:h-14 text-sm sm:text-base rounded-full bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 touch-target"
+                className="hero-card-listing-input pl-10 sm:pl-12 pr-10 sm:pr-12 h-12 sm:h-14 text-sm sm:text-base rounded-md bg-white border-brand-line-strong focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 touch-target"
               />
               {searchQuery && (
                 <button onClick={() => {
@@ -961,7 +961,7 @@ const CardListing = () => {
 
 
     {/* Main Content */}
-    <section className="flex-1 overflow-hidden bg-white border-t border-brand-line">
+    <section className="flex-1 overflow-hidden bg-brand-page border-t border-brand-line">
       <div className="section-shell h-full flex flex-col">
         <div className="flex flex-col lg:flex-row gap-8 h-full overflow-visible py-6">
           {/* Desktop Filters Sidebar */}
@@ -969,7 +969,7 @@ const CardListing = () => {
             <div className="bg-white rounded-panel border border-brand-line p-6 sticky top-28">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-serif font-semibold text-xl md:text-2xl text-brand-ink">Filters</h2>
-                <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs rounded-full text-brand-primary hover:bg-brand-surface">
+                <Button variant="ghost" size="sm" onClick={clearFilters} className="text-xs rounded-md text-brand-primary hover:bg-brand-surface">
                   Clear All
                 </Button>
               </div>
@@ -1361,7 +1361,7 @@ const CardListing = () => {
                           const saving = categorySavings[String(card.id)] ?? categorySavings[cardKey];
                           if (saving) return null;
                         }
-                        return <Badge className="absolute bottom-3 right-3 sm-chip bg-white border border-brand-line hover:bg-white z-10">{CARD_STATUS_LABEL[status]}</Badge>;
+                        return <Badge className="absolute bottom-3 right-3 sm-chip bg-white text-brand-ink border border-brand-line hover:bg-white z-10">{CARD_STATUS_LABEL[status]}</Badge>;
                       })()}
 
                       <img src={card.card_bg_image || card.image || '/placeholder.svg'} alt={card.name} className="w-full h-full object-contain scale-110" onClick={() => trackCardClicked(getCardAlias(card) || card.seo_card_alias, card.name, card.banks?.name, index)} onError={e => {

@@ -608,7 +608,7 @@ const BeatMyCard = () => {
   if (step === 'select') {
     return <>
       <Navigation />
-      <div className="min-h-screen bg-white pt-20 sm:pt-24 pb-12 sm:pb-16">
+      <div className="min-h-screen bg-brand-page pt-20 sm:pt-24 pb-12 sm:pb-16">
         <div className="section-shell">
           {/* Header with Home Button */}
           <div className="flex items-center justify-between mb-6 sm:mb-8">
@@ -655,7 +655,7 @@ const BeatMyCard = () => {
     const progress = (currentStep + 1) / questions.length * 100;
     return <>
       <Navigation />
-      <div className="min-h-screen bg-white pt-24 pb-16">
+      <div className="min-h-screen bg-brand-page pt-24 pb-16">
         <div className="container mx-auto px-4 py-8">
           {/* Header with Navigation */}
           <div className="flex items-center justify-between mb-8">
@@ -849,7 +849,7 @@ const BeatMyCard = () => {
     return (
       <>
         <Navigation />
-        <div className="min-h-screen bg-white pt-24 pb-16">
+        <div className="min-h-screen bg-brand-page pt-24 pb-16">
           <div className="section-shell max-w-6xl mx-auto space-y-10">
             <div className="flex items-center justify-between">
               <Button
@@ -1130,7 +1130,7 @@ const BeatMyCard = () => {
 
   // Loading state for results
   if (step === 'results' && (!userCardData || !geniusCardData)) {
-    return <div className="min-h-screen bg-white flex items-center justify-center">
+    return <div className="min-h-screen bg-brand-page flex items-center justify-center">
       <div className="text-center">
         <Loader2 className="w-16 h-16 animate-spin text-brand-accent mx-auto mb-4" strokeWidth={1.5} />
         <p className="text-lg text-brand-text">Loading comparison results...</p>
@@ -1138,7 +1138,7 @@ const BeatMyCard = () => {
     </div>;
   }
 
-  return <div className="min-h-screen bg-white flex items-center justify-center">
+  return <div className="min-h-screen bg-brand-page flex items-center justify-center">
     <div className="text-center max-w-md">
       <p className="text-lg text-brand-text mb-4">Something went wrong</p>
       <Button onClick={() => {

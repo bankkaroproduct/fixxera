@@ -52,7 +52,7 @@ export default function EligibilityResultDialog({
     if (open && isEligible) {
       // Trigger confetti for eligible result
       const duration = 2000;
-      const confettiColors = ['--pp-primary', '--pp-ink'].map(themeHex).filter(Boolean);
+      const confettiColors = ['--brand-primary', '--brand-ink'].map(themeHex).filter(Boolean);
       const end = Date.now() + duration;
 
       const frame = () => {

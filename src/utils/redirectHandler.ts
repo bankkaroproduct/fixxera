@@ -233,7 +233,7 @@ const cleanUrl = (rawUrl: string): string => {
 
     // Replace known placeholders with actual values
     let url = rawUrl.trim()
-      .replace('{user_id}', partnerName)  // e.g. 'piepay'
+      .replace('{user_id}', partnerName)  // e.g. 'fixerra'
       .replace('{click_id}', clickId);    // insert actual click_id
 
     // Remove any remaining unfilled placeholders

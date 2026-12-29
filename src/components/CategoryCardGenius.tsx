@@ -520,7 +520,7 @@ useEffect(() => {
       handleViewDetails(card);
     }
   };
-  return <><section className="pt-28 sm:pt-32 pb-12 sm:pb-20 bg-white">
+  return <><section className="pt-28 sm:pt-32 pb-12 sm:pb-20 bg-brand-page">
     <div className="section-shell">
       {/* Header - Always visible */}
       <div className="text-center mb-8 sm:mb-12">

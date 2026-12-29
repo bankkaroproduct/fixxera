@@ -583,7 +583,7 @@ const CardGenius = () => {
       const totalLoungeValue = Number(selectedCard.airport_lounge_value || 0);
       const milestoneValue = Number(selectedCard.milestone_benefits_only || 0);
       const joiningFeeValue = feeCalc(selectedCard.joining_fee_text).withGST;
-      return <div className="min-h-screen bg-white">
+      return <div className="min-h-screen bg-brand-page">
         <Navigation />
         <main className="section-shell mx-auto pt-24 pb-16 max-w-4xl space-y-6">
           <button onClick={() => setSelectedCard(null)} className="inline-flex items-center text-sm font-medium text-brand-primary hover:text-brand-primary-hover transition-colors gap-2">
@@ -702,7 +702,7 @@ const CardGenius = () => {
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-4 sm:px-5 py-2.5 rounded-full text-sm font-medium transition-colors border inline-flex items-center justify-center whitespace-nowrap ${isActive ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-text border-brand-line hover:border-brand-line-strong hover:bg-brand-surface'}`}
+                    className={`px-4 sm:px-5 py-2.5 rounded-md text-sm font-medium transition-colors border inline-flex items-center justify-center whitespace-nowrap ${isActive ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-text border-brand-line hover:border-brand-line-strong hover:bg-brand-surface'}`}
                   >
                     {label}
                   </button>
@@ -712,11 +712,11 @@ const CardGenius = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="font-serif font-semibold text-xl text-brand-ink">Savings Breakdown</h3>
-              <div className="flex gap-2 bg-brand-surface border border-brand-line rounded-full p-1">
-                <button onClick={() => setBreakdownView('yearly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'yearly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
+              <div className="flex gap-2 bg-brand-surface border border-brand-line rounded-md p-1">
+                <button onClick={() => setBreakdownView('yearly')} className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${breakdownView === 'yearly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
                   Yearly
                 </button>
-                <button onClick={() => setBreakdownView('monthly')} className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${breakdownView === 'monthly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
+                <button onClick={() => setBreakdownView('monthly')} className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${breakdownView === 'monthly' ? 'bg-brand-primary border border-brand-primary text-white' : 'border border-transparent text-brand-muted'}`}>
                   Monthly
                 </button>
               </div>
@@ -783,7 +783,7 @@ const CardGenius = () => {
     }
 
     if (!results || results.length === 0) {
-      return <div className="min-h-screen bg-white flex flex-col items-center justify-center px-4 text-center">
+      return <div className="min-h-screen bg-brand-page flex flex-col items-center justify-center px-4 text-center">
         <Navigation />
         <div className="max-w-xl mt-16">
           <h1 className="font-serif font-semibold text-brand-ink text-3xl md:text-4xl leading-tight mb-4">We couldn't find matching cards</h1>
@@ -834,7 +834,7 @@ const CardGenius = () => {
       .map(([key]) => key);
 
     // Results list view
-    return <div className="min-h-screen bg-white">
+    return <div className="min-h-screen bg-brand-page">
       <Navigation />
 
       <main className="section-shell max-w-6xl mx-auto pt-24 pb-16 space-y-8">
@@ -864,13 +864,13 @@ const CardGenius = () => {
         </div>
 
         <div className="flex flex-wrap gap-2 items-center">
-          <Button variant={showLifetimeFreeOnly ? "default" : "outline"} size="sm" className="rounded-full px-4 py-1 text-xs font-medium" onClick={() => setShowLifetimeFreeOnly(!showLifetimeFreeOnly)}>
+          <Button variant={showLifetimeFreeOnly ? "default" : "outline"} size="sm" className="rounded-md px-4 py-1 text-xs font-medium" onClick={() => setShowLifetimeFreeOnly(!showLifetimeFreeOnly)}>
             Lifetime Free Cards
           </Button>
 
           <Popover open={eligibilityOpen} onOpenChange={setEligibilityOpen}>
             <PopoverTrigger asChild>
-              <Button size="sm" variant={eligibilityApplied ? "default" : "outline"} className="rounded-full px-4 py-1 text-xs font-medium gap-2" >
+              <Button size="sm" variant={eligibilityApplied ? "default" : "outline"} className="rounded-md px-4 py-1 text-xs font-medium gap-2" >
                 <CheckCircle2 className="w-4 h-4" strokeWidth={1.5} />
                 {eligibilityApplied ? "Eligibility Applied" : "Check Eligibility"}
               </Button>
@@ -1554,7 +1554,7 @@ const CardGenius = () => {
   }
   return <>
     <Navigation />
-    <div className="min-h-screen bg-white pt-32 md:pt-36">{/* Added padding for nav + progress bar */}
+    <div className="min-h-screen bg-brand-page pt-32 md:pt-36">{/* Added padding for nav + progress bar */}
       {/* Welcome Dialog */}
       <Dialog open={showWelcomeDialog} onOpenChange={setShowWelcomeDialog}>
         <DialogContent className="sm:max-w-lg w-[92vw] sm:w-auto max-h-[90vh] overflow-y-auto rounded-card p-6 sm:p-8">

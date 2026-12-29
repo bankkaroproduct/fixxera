@@ -26,16 +26,16 @@ export interface BrandConfig {
 }
 
 export const brandConfig: BrandConfig = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'PiePay',
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || 'Fixerra',
   tagline: process.env.NEXT_PUBLIC_BRAND_TAGLINE || 'Find Your Perfect Credit Card',
-  // PiePay cart mark (official asset from piepay.in, unaltered); the name is shown as text beside it.
-  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/piepay-icon.png',
-  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/piepay-icon.png',
-  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@piepay.in',
-  phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '7316914268',
-  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.piepay.in/contact-us',
+  // Official lockup (icon + wordmark) from fixerra.in, resized only. Swap for an SVG when Fixerra supplies one.
+  logo: process.env.NEXT_PUBLIC_BRAND_LOGO || '/fixerra-logo.png',
+  favicon: process.env.NEXT_PUBLIC_BRAND_FAVICON || '/favicon.ico',
+  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || 'support@fixerra.in',
+  phone: process.env.NEXT_PUBLIC_BRAND_PHONE || '',
+  contactUrl: process.env.NEXT_PUBLIC_BRAND_CONTACT_URL || 'https://www.fixerra.in',
   analyticsId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '',
-  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--pp-background) / 0.9)',
+  headerBgColor: process.env.NEXT_PUBLIC_HEADER_BG_COLOR || 'rgb(var(--brand-page) / 0.9)',
   colors: {
     primaryHue: process.env.NEXT_PUBLIC_PRIMARY_HUE || '165',
     primarySaturation: process.env.NEXT_PUBLIC_PRIMARY_SAT || '63%',

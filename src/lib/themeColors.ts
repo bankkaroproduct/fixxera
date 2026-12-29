@@ -1,5 +1,5 @@
 /**
- * Read a PiePay theme token (defined in src/app/globals.css as an "R G B" triplet)
+ * Read a theme token (defined in src/app/globals.css as an "R G B" triplet)
  * and return it as a hex string, for libraries that need literal colours (e.g. canvas-confetti).
  * Keeps components free of hardcoded hex values.
  */

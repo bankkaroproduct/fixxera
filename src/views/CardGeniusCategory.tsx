@@ -10,7 +10,7 @@ const CardGeniusCategory = () => {
     trackCcgPageView('category_card_genius');
   }, []);
 
-  return <div className="min-h-screen bg-white">
+  return <div className="min-h-screen bg-brand-page">
     <Navigation />
     <CategoryCardGenius />
     <Footer />

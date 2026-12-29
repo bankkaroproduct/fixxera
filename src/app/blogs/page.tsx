@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function BlogsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-brand-page">
       <Navigation />
 
       {/* Hero header */}

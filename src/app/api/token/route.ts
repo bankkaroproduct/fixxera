@@ -21,7 +21,6 @@ const ALLOWED_ORIGINS = [
     'http://localhost:3001',
     'http://localhost:3004',
     'https://bankkaro.com',
-    'https://piepay.vercel.app',
 ].filter(Boolean) as string[];
 
 export async function POST(request: NextRequest) {

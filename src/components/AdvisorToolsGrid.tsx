@@ -93,7 +93,7 @@ const AdvisorToolsGrid = () => {
                 {tool.description}
               </p>
 
-              <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-brand-primary group-hover:gap-2 transition-all">
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary group-hover:gap-2 transition-all">
                 Try Now <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </span>
             </Link>

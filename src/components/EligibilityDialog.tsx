@@ -360,13 +360,13 @@ export default function EligibilityDialog({
                 aria-invalid={!!errors.empStatus}
                 className="grid grid-cols-1 sm:grid-cols-2 gap-3"
               >
-                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-line hover:bg-brand-surface transition-colors">
+                <div className="flex items-center space-x-2 h-11 px-4 rounded-md border border-brand-line hover:bg-brand-surface transition-colors">
                   <RadioGroupItem value="salaried" id="salaried" className="border-brand-line-strong text-brand-primary" />
                   <Label htmlFor="salaried" className="font-normal text-sm text-brand-text cursor-pointer flex-1">
                     Salaried
                   </Label>
                 </div>
-                <div className="flex items-center space-x-2 h-11 px-4 rounded-full border border-brand-line hover:bg-brand-surface transition-colors">
+                <div className="flex items-center space-x-2 h-11 px-4 rounded-md border border-brand-line hover:bg-brand-surface transition-colors">
                   <RadioGroupItem value="self_employed" id="self-employed" className="border-brand-line-strong text-brand-primary" />
                   <Label htmlFor="self-employed" className="font-normal text-sm text-brand-text cursor-pointer flex-1">
                     Self-employed

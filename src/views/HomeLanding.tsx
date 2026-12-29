@@ -7,6 +7,7 @@ import AdvisorToolsGrid from "@/components/AdvisorToolsGrid";
 import Footer from "@/components/Footer";
 import TopCards from "@/components/TopCards";
 import { Link } from "@/components/Link";
+import { brandConfig } from "@/config/brand.config";
 import {
   trackHomePageView,
   trackHeroSearchBarFocused,
@@ -34,7 +35,7 @@ const HomeLanding = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-brand-page">
       <Navigation />
 
       <main className="flex-1">
@@ -42,7 +43,7 @@ const HomeLanding = () => {
         <section className="sm-hero-bg relative overflow-hidden flex items-center min-h-[560px] pt-[152px] pb-20 lg:pb-28">
           <div className="container relative z-10 flex flex-col items-center text-center max-w-[896px] mx-auto">
             <p className="sm-eyebrow mb-5">
-              India's Trusted Card Advisor
+              Credit Cards on {brandConfig.name}
             </p>
 
             <h1 className="font-serif font-semibold text-4xl leading-[45px] md:text-5xl md:leading-tight lg:text-[56px] tracking-[-0.025em] text-brand-ink mb-6">
@@ -56,7 +57,7 @@ const HomeLanding = () => {
 
             {/* Search bar */}
             <div className="w-full max-w-lg">
-              <div className="flex items-center gap-2 bg-white rounded-full p-1.5 border border-brand-line-strong focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-colors">
+              <div className="flex items-center gap-2 bg-white rounded-md p-1.5 border border-brand-line-strong focus-within:border-brand-primary focus-within:ring-2 focus-within:ring-brand-primary/10 transition-colors">
                 <div className="relative flex-1">
                   <Search strokeWidth={1.5} className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-brand-accent" />
                   <input

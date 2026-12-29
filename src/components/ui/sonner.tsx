@@ -5,7 +5,7 @@ type ToasterProps = React.ComponentProps<typeof Sonner>;
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="light" /* PiePay is light-only */
+      theme="light" /* light-only site */
       className="toaster group"
       toastOptions={{
         classNames: {

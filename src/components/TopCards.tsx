@@ -10,15 +10,8 @@ import { trackListingApplyNowClicked, trackPicksCardDetailsClicked } from "@/ser
 import { CARD_STATUS_LABEL, getCardStatus, isApplyDisabled } from "@/utils/cardStatus";
 import { redirectToCardApplication } from "@/utils/redirectHandler";
 
-/** Cards PiePay recommends in its app, in PiePay's order. Any card missing from the partner feed is skipped. */
-const TOP_CARD_ALIASES = [
-  "sbi-cashback-credit-card",
-  "swiggy-ornge-hdfc-credit-card", // listed by PiePay as "Swiggy HDFC Bank Credit Card"
-  "flipkart-sbi-credit-card",
-  "icici-amazon-pay-credit-card", // not in the partner feed as of Dec 2026
-  "axis-flipkart-credit-card",
-  "hdfc-millenia-credit-card",
-];
+/** Fixerra has not supplied a curated list, so show the first cards in the partner feed's own priority order. */
+const CARD_COUNT = 6;
 
 const TRACKING_SOURCE = "home_top_cards";
 
@@ -104,8 +97,7 @@ export default function TopCards() {
       .getPriorityCards()
       .then((all) => {
         if (!active) return;
-        const byAlias = new Map(all.map((c) => [c.seo_card_alias, c]));
-        setCards(TOP_CARD_ALIASES.map((alias) => byAlias.get(alias)).filter(Boolean));
+        setCards(all.filter((c) => c?.name && c?.seo_card_alias).slice(0, CARD_COUNT));
       })
       .catch(() => active && setCards([]));
     return () => {
@@ -131,15 +123,15 @@ export default function TopCards() {
   const scroll = (direction: 1 | -1) =>
     rowRef.current?.scrollBy({ left: direction * rowRef.current.clientWidth * 0.8, behavior: "smooth" });
 
-  // Nothing to show (feed failed or none of the cards are available): hide the section.
+  // Nothing to show (feed failed or returned no cards): hide the section.
   if (cards?.length === 0) return null;
 
   return (
-    <section aria-labelledby="top-cards-heading" className="sm-section !py-12 md:!py-16">
+    <section aria-labelledby="top-cards-heading" className="sm-section !bg-brand-page !py-12 md:!py-16">
       <div className="container">
         <div className="flex items-center justify-between gap-4 mb-6 md:mb-8">
           <h2 id="top-cards-heading" className="font-serif font-semibold text-2xl md:text-4xl text-brand-ink">
-            Top cards to earn with {brandConfig.name}
+            Explore cards on {brandConfig.name}
           </h2>
           {(canScroll.left || canScroll.right) && (
             <div className="hidden md:flex gap-2 flex-shrink-0">

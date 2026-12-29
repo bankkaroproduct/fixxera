@@ -5,15 +5,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-sans transition-all duration-200 focus-visible:outline-none focus-visible:shadow-glow disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[8px] font-sans transition-all duration-200 focus-visible:outline-none focus-visible:shadow-glow disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        // Primary CTA: brand gradient pill, 12px uppercase
-        default: "bg-brand-primary text-white text-xs font-semibold uppercase tracking-[0.12em] hover:shadow-glow",
-        destructive: "bg-brand-error text-white text-xs font-semibold uppercase tracking-[0.12em] hover:shadow-glow",
-        // Secondary: outline pill, 14px sentence case
-        outline: "border border-brand-primary bg-transparent text-brand-text text-sm font-normal hover:bg-brand-surface",
+        // Primary CTA: brand gradient, 8px radius
+        default: "bg-gradient-accent text-white text-sm font-semibold hover:shadow-glow",
+        destructive: "bg-brand-error text-white text-sm font-semibold hover:shadow-glow",
+        // Secondary: outline, 14px
+        outline: "border border-brand-primary bg-transparent text-brand-text text-sm font-semibold hover:bg-brand-surface",
         secondary: "bg-brand-surface text-brand-primary text-sm font-medium hover:bg-brand-surface",
         ghost: "text-brand-text text-sm hover:bg-brand-surface hover:text-brand-primary",
         link: "text-brand-primary text-sm underline-offset-4 hover:underline",
