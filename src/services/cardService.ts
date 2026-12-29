@@ -29,7 +29,7 @@ export interface SpendingData {
   offline_grocery?: number;
 }
 
-// Shared by the homepage sections so the full card list is only downloaded once.
+// Kept so returning to the homepage doesn't download the full card list again.
 let priorityCards: Promise<any[]> | null = null;
 
 export const cardService = {
